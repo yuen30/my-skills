@@ -145,4 +145,4 @@ client.AssertModelMissing(&post)
 ```
 
 - Fake values change between tests. Assert against values the test set, or read them from the returned models (`user.Email`).
-- Database assertions (`AssertModelExists`, `AssertModelMissing`) are covered in the testing guide.
+- Database assertions (`AssertModelExists`, `AssertModelMissing`) are covered in [testing.md](testing.md).

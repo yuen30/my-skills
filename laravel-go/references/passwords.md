@@ -86,7 +86,7 @@ return web.RedirectRoute("login")
 
 ## Customizing the reset email
 
-Default: `auth.ResetPasswordEmail` mailable, subject "Reset your password", Laravel's mail layout.
+Default: `auth.ResetPasswordEmail` mailable, subject "Reset your password", Laravel's [mail](mail.md) layout.
 
 - Wording only: `laravel vendor:publish auth reset-password` copies the view to `resources/views/vendor/auth/reset-password.html`. View gets `.URL` and `.Minutes`.
 - Own subject or mailable: `auth.SendResetLinkWith` in place of `SendResetLink`. Same rules: called only for an existing user without a link in the last minute.

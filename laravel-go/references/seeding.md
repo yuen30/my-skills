@@ -78,4 +78,4 @@ laravel db:seed --database reporting
 
 ## Tests
 
-For seeding inside tests (per test, or once per test database copy), see the testing guide's "seeding the database" section at laravel.com/go/docs/testing.
+For seeding inside tests (per test, or once per test database copy), see [testing.md](testing.md).

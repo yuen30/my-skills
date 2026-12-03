@@ -177,7 +177,7 @@ Steps are matched by name.
   - A running step finishes, and no new step starts.
   - It dispatches `workflow.RunCancelled`.
   - It returns false if the run is missing or already ended.
-- Store the ID on a model: a nullable `uuid`/36-char column plus a field `OnboardingRunID *workflow.RunID \`db:"onboarding_run_id"\``.
+- Store the ID on a model: a nullable `uuid`/36-char column plus a field `` OnboardingRunID *workflow.RunID `db:"onboarding_run_id"` ``.
 
 | Command | Does |
 |---|---|

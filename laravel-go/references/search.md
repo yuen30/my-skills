@@ -184,4 +184,4 @@ type Engine interface {
 - Use `discard` if most tests do not search. A searching test then sets `database` again with `laraveltest.Env`. `discard` never calls the embedder.
 - Put dedicated-engine and semantic tests in a `//go:build integration` file. Set `SEARCH_ENGINE` and a dedicated `SEARCH_PREFIX` (`test_blog_`), and run with `go test -tags integration ./...`.
 
-> NOTE: On MySQL/MariaDB, full-text search cannot see uncommitted rows, and refreshed tests never commit. Insert those rows with `laraveltest.SeedOnce`. See the testing guide.
+> NOTE: On MySQL/MariaDB, full-text search cannot see uncommitted rows, and refreshed tests never commit. Insert those rows with `laraveltest.SeedOnce`. See [testing.md](testing.md).

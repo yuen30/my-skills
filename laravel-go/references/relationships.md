@@ -64,7 +64,7 @@ Declare on both models. Create the join table in a migration ([migrations.md](mi
 
 ## Has one of many
 
-`LatestOrder *Order \`model:"has_one,of_many=latest"\``
+`` LatestOrder *Order `model:"has_one,of_many=latest"` ``
 
 | `of_many` | Picks |
 |---|---|
@@ -254,7 +254,7 @@ func (*Video) commentable() {}
 ### Many-to-many polymorphic
 
 - Join table `taggables`: `ForeignID("tag_id")...`, `Morphs("taggable")`, `Unique("tag_id", "taggable_type", "taggable_id")`.
-- `Tags []Tag \`model:"morph_to_many,name=taggable"\`` on each taggable. `Posts []Post \`model:"morphed_by_many,name=taggable"\`` per type on `Tag`.
+- `` Tags []Tag `model:"morph_to_many,name=taggable"` `` on each taggable. `` Posts []Post `model:"morphed_by_many,name=taggable"` `` per type on `Tag`.
 - Default table = `name` plural (`taggables`). Tag column = `tag_id`. Override with `table`, `related_column` (morph_to_many), `parent_column` (morphed_by_many).
 - No interface and no `Morphs` entry needed.
 - Behaves like `belongs_to_many`, including join-row element types. `Attach`/`Detach`/`Sync`/`Toggle`/`UpdateJoinRow`/`CreateRelated` set `taggable_type`, so a post's sync never touches video tags.

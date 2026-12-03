@@ -5,7 +5,7 @@ Email the user a signed link, check it when opened, keep unverified users out of
 ## Setup
 
 - `User` fields read by name: `Email` (address) and `EmailVerifiedAt *time.Time` (nullable `email_verified_at`, set on verify). New apps have both.
-- Links go through mail to `MailAddress()`:
+- Links go through [mail](mail.md) to `MailAddress()`:
 
 ```go
 func (u User) MailAddress() mail.Address {

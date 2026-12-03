@@ -42,6 +42,20 @@ Never guess signatures from memory or from Laravel PHP. This skill holds install
 | Sessions, drivers, cookies, encryption, CSRF token, excluding routes, subdomains | [state.md](references/state.md) |
 | Debug mode, returning errors, HTTP errors, invalid input, panics, error pages, custom handler | [errors.md](references/errors.md) |
 | Logging config, request context, `slog`, Sentry, tracing, redaction, spans, exporters | [observability.md](references/observability.md) |
+| Database config, raw queries, transactions, replicas, time precision | [database.md](references/database.md) |
+| Query builder, pagination | [queries.md](references/queries.md) · [pagination.md](references/pagination.md) |
+| Schema builder, migrations, seeding | [schema.md](references/schema.md) · [migrations.md](references/migrations.md) · [seeding.md](references/seeding.md) |
+| Models, relationships, factories | [models.md](references/models.md) · [relationships.md](references/relationships.md) · [factories.md](references/factories.md) |
+| Redis, cache, search | [redis.md](references/redis.md) · [cache.md](references/cache.md) · [search.md](references/search.md) |
+| Login, sessions guard, API guards, policies, email verification | [authentication.md](references/authentication.md) · [authorization.md](references/authorization.md) · [verification.md](references/verification.md) |
+| Hashing, encryption, password reset, social login | [hashing.md](references/hashing.md) · [encryption.md](references/encryption.md) · [passwords.md](references/passwords.md) · [social-login.md](references/social-login.md) |
+| Mail, SMS, notifications, Slack | [mail.md](references/mail.md) · [sms.md](references/sms.md) · [notifications.md](references/notifications.md) · [slack.md](references/slack.md) |
+| WebSockets | [websockets.md](references/websockets.md) |
+| Events, queues, workflows, scheduling | [events.md](references/events.md) · [queues.md](references/queues.md) · [workflows.md](references/workflows.md) · [scheduling.md](references/scheduling.md) |
+| Concurrency/tasks, rate limiting, processes, HTTP client | [tasks.md](references/tasks.md) · [rate-limiting.md](references/rate-limiting.md) · [processes.md](references/processes.md) · [http-client.md](references/http-client.md) |
+| Console commands, file storage, feature flags, packages | [console.md](references/console.md) · [storage.md](references/storage.md) · [features.md](references/features.md) · [packages.md](references/packages.md) |
+| Dates and time, strings and numbers, lottery | [time.md](references/time.md) · [strings.md](references/strings.md) · [lottery.md](references/lottery.md) |
+| Test client, assertions, DB in tests, fakes, time travel | [testing.md](references/testing.md) |
 | Build, server files, env, run, health, deploy order, workers, cron, Laravel Cloud | [deployment.md](references/deployment.md) |
 
 ## Critical rules
@@ -70,6 +84,20 @@ Never guess signatures from memory or from Laravel PHP. This skill holds install
 - Live-prop broadcast payloads go to every subscriber. Never include per-user data.
 - A channel callback that returns `true` without checking the user lets guests subscribe.
 - Presence member info comes from the signed-in user, never from request input.
+- Never pass user input to `db.Unprepared`, `db.Raw`, `WhereRaw`, `process.Shell` or schedule `Shell`.
+- Allowlist user-supplied column names. Model column checks panic on typos.
+- Migrations are forward-only. Never edit or rename one that has run.
+- Pass the transaction's `ctx` to writes, dispatches and notifications. `mail.Send` inside a tx needs `db.AfterCommit`.
+- `crypt.Encrypted` fields need `json:"-"`. Secret and hash fields too.
+- Relationships never lazy-load. Load with `With`; reading an unloaded pointer panics.
+- Throttle login attempts. Hash API tokens (SHA-256) before storing them.
+- Social login: find users by provider + ID. Link accounts only by `VerifiedEmail()`.
+- Build Slack text with `slack.Markdownf`. Authorize the clicker inside each Slack action's `Handle`.
+- A native `search` `Options` filter replaces every Laravel filter, tenant filters included.
+- A workflow token is not a secret.
+- Always release cache locks.
+- Read time with `date.Now(ctx)`, never `time.Now()`.
+- In tests, pass `client.Context()`, never `t.Context()` or `context.Background()`.
 
 ## Verify before a PR or hand-off
 
@@ -94,30 +122,13 @@ npm run check          # fix with: npm run check:fix
 
 Official docs under `laravel.com/go/docs`:
 
-- Installation
-- Development
-- Configuration
-- Directory Structure
-- Deployment
-- Request Lifecycle
-- Services
-- The Context
-- Routing
-- Handlers
-- Middleware
-- Requests
-- Validation
-- Responses
-- URL Generation
-- Sessions
-- Cookies
-- CSRF Protection
-- Error Handling
-- Logging
-- Tracing
-- Inertia
-- Views
-- Templates
-- Head Metadata
-- Asset Bundling (Vite)
-- Broadcasting
+- Getting started: Installation, Development, Configuration, Directory Structure, Deployment
+- Architecture: Request Lifecycle, Services, The Context
+- HTTP: Routing, Handlers, Middleware, Requests, Validation, Responses, URL Generation, Sessions, Cookies, CSRF Protection, Error Handling, Logging, Tracing
+- Frontend: Inertia, Views, Templates, Head Metadata, Asset Bundling (Vite)
+- Realtime and async: Broadcasting, WebSockets, Events, Queues, Workflows, Task Scheduling, Concurrency and Tasks, Rate Limiting
+- Database: Database, Query Builder, Pagination, Schema Builder, Migrations, Seeding, Redis, Models, Model Relationships, Model Factories
+- Security: Authentication, Authorization, Email Verification, Encryption, Hashing, Resetting Passwords, Social Login
+- Messaging: Mail, Notifications, Slack, SMS
+- Utilities: Cache, Console, Feature Flags, File Storage, HTTP Client, Package Development, Processes, Search, Dates and Time, Lottery, Strings and Numbers
+- Testing
