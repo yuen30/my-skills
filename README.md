@@ -81,6 +81,7 @@ python3 evals/haiku/run.py --effort low            # ให้ตรง effort �
 |-------|-------------|
 | [abe-framework](./abe-framework/) | Next.js, React, Angular, Astro, React Three Fiber, Go Fiber v3, Hono, Laravel, Filament, Django, Odoo, Frappe — stack detection + per-framework references |
 | [laravel-rust](./laravel-rust/) | Laravel for Rust (new beta framework) — PHP-to-Rust mapping, typed forms and models, handlers, Inertia, queues, testing; official docs first |
+| [laravel-go](./laravel-go/) | Laravel for Go (new beta framework on net/http) — app files first, install, dev, verify, config, services, deploy; PHP-to-Go mapping |
 
 ### Meta / Internal Tooling
 

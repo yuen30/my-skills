@@ -37,6 +37,10 @@
       "files": ["http-status-codes/SKILL.md"]
     },
     {
+      "name": "laravel-go",
+      "files": ["laravel-go/SKILL.md", "laravel-go/references/broadcasting.md", "laravel-go/references/configuration.md", "laravel-go/references/context.md", "laravel-go/references/deployment.md", "laravel-go/references/errors.md", "laravel-go/references/handlers.md", "laravel-go/references/head.md", "laravel-go/references/inertia.md", "laravel-go/references/install-dev.md", "laravel-go/references/lifecycle.md", "laravel-go/references/middleware.md", "laravel-go/references/observability.md", "laravel-go/references/requests.md", "laravel-go/references/routing.md", "laravel-go/references/services.md", "laravel-go/references/state.md", "laravel-go/references/structure.md", "laravel-go/references/urls.md", "laravel-go/references/validation.md", "laravel-go/references/views.md", "laravel-go/references/vite.md"]
+    },
+    {
       "name": "laravel-rust",
       "files": ["laravel-rust/SKILL.md"]
     },
