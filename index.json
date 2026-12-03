@@ -37,6 +37,10 @@
       "files": ["http-status-codes/SKILL.md"]
     },
     {
+      "name": "laravel-rust",
+      "files": ["laravel-rust/SKILL.md"]
+    },
+    {
       "name": "monorepo-scaffold-nextjs-go",
       "files": ["monorepo-scaffold-nextjs-go/SKILL.md", "monorepo-scaffold-nextjs-go/references/adapters.md", "monorepo-scaffold-nextjs-go/references/decision-rules.md", "monorepo-scaffold-nextjs-go/references/init-checklist.md", "monorepo-scaffold-nextjs-go/references/local-dev.md"]
     },
