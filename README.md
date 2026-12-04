@@ -46,10 +46,12 @@ Persona ของ Codex/opencode ใน `my-agent/codex/` และ `my-agent/op
 
 | Skill | Description |
 |-------|-------------|
-| [abe-ui](./abe-ui/) | UI kit skill on Tailwind CSS v4 — shadcn/ui or daisyUI (auto-detect), theming, dark mode, MCP/registry, visual design/aesthetics |
+| [abe-ui](./abe-ui/) | UI kit skill on Tailwind CSS v4 — shadcn/ui or daisyUI (auto-detect), theming, dark mode, visual design/aesthetics |
 | [ci-cd](./ci-cd/) | CI/CD to AWS ECR/EC2/ECS — GitHub Actions and Bitbucket Pipelines, smoke test, rollback |
 | [abe-data](./abe-data/) | ORM skill — Prisma, Drizzle, Eloquent, SQLAlchemy/Alembic: detect ORM, schema, migrations, queries, transactions, repository layer |
-| [project-structure](./project-structure/) | Where code and folders go across stacks — Next.js/React layers, Go Fiber, monorepo, Astro, Django, Odoo, Frappe |
+| [project-structure](./project-structure/) | Where code and folders go across stacks — Next.js/React layers, Go Fiber, monorepo |
+| [frontend-design](./frontend-design/) | Distinctive, production-grade frontend design direction (vendored from a community skills repo, Apache-2.0) |
+| [api-documentation](./api-documentation/) | API documentation workflow — OpenAPI specs, developer guides (vendored from a community skills repo) |
 
 ### Frameworks
 
@@ -57,7 +59,7 @@ Persona ของ Codex/opencode ใน `my-agent/codex/` และ `my-agent/op
 
 | Skill | Description |
 |-------|-------------|
-| [abe-framework](./abe-framework/) | Next.js, React, Angular, Astro, React Three Fiber, Go Fiber v3, Hono, Laravel, Filament, Django, Odoo, Frappe — stack detection + per-framework references |
+| [abe-framework](./abe-framework/) | Stack detection + shared rules; references for Next.js, Astro, Go Fiber v3, Laravel, Filament |
 
 ### Meta / Internal Tooling
 
