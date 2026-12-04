@@ -17,6 +17,35 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
+# --- UI helpers (colors only on a TTY with NO_COLOR unset) ---
+if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
+  C_B=$'\033[1m' C_D=$'\033[2m' C_R=$'\033[0m'
+  C_CY=$'\033[36m' C_GR=$'\033[32m' C_YE=$'\033[33m' C_RE=$'\033[31m'
+else
+  C_B="" C_D="" C_R="" C_CY="" C_GR="" C_YE="" C_RE=""
+fi
+TOTAL_STEPS=7
+STEP_N=0
+step() { STEP_N=$((STEP_N + 1)); printf '\n%s[%d/%d]%s %s%s%s\n' "$C_CY$C_B" "$STEP_N" "$TOTAL_STEPS" "$C_R" "$C_B" "$*" "$C_R"; }
+ok()   { printf '  %s✔%s %s\n' "$C_GR" "$C_R" "$*"; }
+warn() { printf '  %s⚠%s %s\n' "$C_YE" "$C_R" "$*"; }
+fail() { printf '  %s✖%s %s\n' "$C_RE" "$C_R" "$*"; }
+banner() {
+  # Box only ASCII lines; Thai lines get a left bar (combining marks break right borders)
+  printf '%s+----------------------------------------+\n|          my-skills installer           |\n+----------------------------------------+%s\n' "$C_CY$C_B" "$C_R"
+  printf '%s|%s สวัสดีครับ คุณเอฟ ทวีชัย\n' "$C_CY" "$C_R"
+  printf '%s|%s %sF Taweechai%s\n' "$C_CY" "$C_R" "$C_D" "$C_R"
+}
+row() { printf '%s|%s %-28s %9s %s|%s\n' "$C_CY" "$C_R" "$1" "$2" "$C_CY" "$C_R"; }
+summary_box() { # summary_box <rows as "label|value" ...>
+  local line="+----------------------------------------+" r
+  printf '\n%s%s%s\n' "$C_CY$C_B" "$line" "$C_R"
+  for r in "$@"; do row "${r%%|*}" "${r#*|}"; done
+  printf '%s%s%s\n' "$C_CY$C_B" "$line" "$C_R"
+}
+
+banner
+
 SKILLS_DEST="$HOME/.claude/skills"
 CANON_DEST="$HOME/.agents/skills"
 AGENTS_DEST="$HOME/.claude/agents"
@@ -25,6 +54,7 @@ AGENTS_SRC="$SCRIPT_DIR/my-agent/agents"
 mkdir -p "$SKILLS_DEST" "$CANON_DEST" "$AGENTS_DEST"
 
 # --- 1. Restore skills (repo -> ~/.agents/skills/<name>/, symlinked from ~/.claude/skills/<name>) ---
+step "Skills"
 skill_count=0
 current_skills=" "
 for skill_md in "$SCRIPT_DIR"/*/SKILL.md; do
@@ -48,11 +78,14 @@ for skill_md in "$SCRIPT_DIR"/*/SKILL.md; do
   skill_count=$((skill_count + 1))
 done
 
+ok "$skill_count skills copied to $CANON_DEST (symlinked from $SKILLS_DEST)"
+
 # --- 1b. Prune skills this repo installed before but no longer ships ---
 # Candidates come from the manifest of the previous run, so plugin, app-managed
 # (synced/) or skills installed later by `npx skills` are never touched.
 # First run without a manifest: fall back to names that ever had a top-level
 # SKILL.md in this repo's git history.
+step "Prune old skills"
 MANIFEST="$SKILLS_DEST/.my-skills-installed"
 pruned=0
 if [ -f "$MANIFEST" ]; then
@@ -72,6 +105,7 @@ for old in $candidates; do
   fi
 done
 printf '%s\n' $current_skills > "$MANIFEST"
+ok "$pruned old skills pruned"
 
 # Repo checks run before every commit (scripts/check.py)
 if git -C "$SCRIPT_DIR" rev-parse --git-dir >/dev/null 2>&1; then
@@ -79,6 +113,7 @@ if git -C "$SCRIPT_DIR" rev-parse --git-dir >/dev/null 2>&1; then
 fi
 
 # --- 2. Restore Claude persona agent configs (repo backup -> live ~/.claude/agents/) ---
+step "Claude personas"
 agent_count=0
 if [ -d "$AGENTS_SRC" ]; then
   for agent_md in "$AGENTS_SRC"/*.md; do
@@ -90,8 +125,11 @@ if [ -d "$AGENTS_SRC" ]; then
   done
 fi
 
+ok "$agent_count agent files copied to $AGENTS_DEST"
+
 # --- 3. Parked personas (repo my-agent/agents-disabled -> ~/.claude/agents-disabled/) ---
 # Kept installable but inactive; activate with: mv ~/.claude/agents-disabled/<name>.md ~/.claude/agents/
+step "Parked personas"
 parked_count=0
 if [ -d "$SCRIPT_DIR/my-agent/agents-disabled" ]; then
   mkdir -p "$HOME/.claude/agents-disabled"
@@ -105,8 +143,11 @@ if [ -d "$SCRIPT_DIR/my-agent/agents-disabled" ]; then
   done
 fi
 
+ok "$parked_count parked personas copied to ~/.claude/agents-disabled"
+
 # --- 4. Slash commands (repo my-agent/commands -> ~/.claude/commands/) ---
 # Create if missing; leave identical files; overwrite a differing live file, keeping <file>.bak.
+step "Slash commands"
 command_count=0
 if [ -d "$SCRIPT_DIR/my-agent/commands" ]; then
   mkdir -p "$HOME/.claude/commands"
@@ -126,18 +167,32 @@ if [ -d "$SCRIPT_DIR/my-agent/commands" ]; then
   done
 fi
 
-echo "Restore complete:"
-echo "  - Skills copied to $CANON_DEST and symlinked from $SKILLS_DEST: $skill_count"
-echo "  - Old skills pruned from both locations: $pruned"
-echo "  - Agent files copied to $AGENTS_DEST: $agent_count"
-echo "  - Parked personas copied to ~/.claude/agents-disabled: $parked_count"
-echo "  - Commands copied to ~/.claude/commands: $command_count"
+ok "$command_count commands copied to ~/.claude/commands"
 
+step "Codex / opencode personas"
 bash "$SCRIPT_DIR/my-agent/scripts/restore_personas.sh" --force
 
 # Warn-only: report persona skill refs that are not installed (never fails the install)
+step "Persona skill check"
+check="ok"
 if command -v python3 >/dev/null 2>&1; then
-  python3 "$SCRIPT_DIR/my-agent/scripts/check_installed.py" || echo "warning: some persona skills are not installed (see above)"
+  if python3 "$SCRIPT_DIR/my-agent/scripts/check_installed.py"; then
+    ok "all persona skills installed"
+  else
+    warn "warning: some persona skills are not installed (see above)"
+    check="warn"
+  fi
 else
-  echo "note: python3 not found, skipping persona skill check"
+  warn "note: python3 not found, skipping persona skill check"
+  check="skipped"
 fi
+
+summary_box \
+  "Skills|$skill_count" \
+  "Pruned|$pruned" \
+  "Agents|$agent_count" \
+  "Parked|$parked_count" \
+  "Commands|$command_count" \
+  "Persona skill check|$check" \
+  "Elapsed|${SECONDS}s"
+printf '%s|%s เรียบร้อยแล้วครับ คุณเอฟ ขอให้สนุกกับการโค้ดนะครับ\n\n' "$C_CY" "$C_R"
