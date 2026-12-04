@@ -187,6 +187,7 @@ def main():
     ap.add_argument("--runs", type=int, default=1)
     ap.add_argument("--timeout", type=int, default=120)
     ap.add_argument("--target", choices=["persona", "skills"], default="persona")
+    ap.add_argument("--with-stack", action="store_true", help="prefix each prompt with the case's `stack` field")
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args()
     if args.self_test:
@@ -212,7 +213,8 @@ def main():
             gots, skills, errors = [], [], 0
             for _ in range(args.runs):
                 try:
-                    g, skills = run_case(r["prompt"], args.timeout, args.model, agent)
+                    hint = f"Project stack: {r['stack']}\n\n" if args.with_stack and r.get("stack") else ""
+                    g, skills = run_case(hint + r["prompt"], args.timeout, args.model, agent)
                 except Exception as e:  # boundary: record and continue
                     g, errors = None, errors + 1
                     print(f"  error type={type(e).__name__}")
