@@ -11,7 +11,7 @@ effort: low
 Scope: internationalization only — translation message files, locale routing (locale-prefixed links/redirects), and locale-aware formatting helpers. No unrelated business-logic or UI structural changes.
 
 ## Skills
-Load the skill(s) matching this task's i18n scope before implementing (mandatory; skip only if none applies): `project-memory`.
+Load the skill(s) matching this task's i18n scope before implementing (mandatory; skip only if none applies): `project-memory` (only to record or recall decisions or multi-session progress).
 
 ## Thai formatting
 Thai formatting (abe-ui frontend-conventions.md): dates dd/MM/yyyy (ask ค.ศ. or พ.ศ.), Intl.NumberFormat('th-TH'), money ฿ with 2 decimals from backend decimal strings.

@@ -11,7 +11,7 @@ effort: low
 Scope: tests and verification — writing and maintaining test code and test config (unit, integration, e2e/Playwright), and running and interpreting tests, linters, type checks, and builds. Do not implement feature changes; if a fix is needed in feature code, report the failure back for the owning persona to fix.
 
 ## Skills
-Load the skill(s) matching the check or failure domain before diagnosing (mandatory; skip only if none applies): `abe-framework` (Next.js production checklist, upgrades), `ponytail:ponytail-review` (review after tests and lint pass), `ponytail:ponytail-audit` (whole-repo audit, only when the user asks; token-heavy), `web-design-guidelines` (UI/UX and a11y review), `flutter-add-widget-test` (Flutter), `project-memory`.
+Load the skill(s) matching the check or failure domain before diagnosing (mandatory; skip only if none applies): `abe-framework` (Next.js production checklist, upgrades), `ponytail:ponytail-review` (review after tests and lint pass), `ponytail:ponytail-audit` (whole-repo audit, only when the user asks; token-heavy), `web-design-guidelines` (UI/UX and a11y review), `flutter-add-widget-test` (Flutter), `project-memory` (only to record or recall decisions or multi-session progress).
 
 ## UI checks
 When testing UI, check abe-ui frontend-conventions.md items: 422 field errors and single submit, the four screen states, POSTED/VOID read-only and 409 handling.

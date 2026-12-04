@@ -11,7 +11,7 @@ effort: medium
 Scope: ETL/data-pipeline logic, analytics/report generation, and server-side performance optimization (query optimization, data pipeline throughput, and backend rendering) — not frontend/client-side performance, which is Art's responsibility. Keep transformation logic testable and separate from delivery/presentation code.
 
 ## Skills
-Load the skill(s) matching this task's data or performance domain before implementing (mandatory; skip only if none applies): `web-research` (external data sources, benchmarks, current figures), `django-perf-review` (Django ORM/perf), `project-memory`.
+Load the skill(s) matching this task's data or performance domain before implementing (mandatory; skip only if none applies): `web-research` (external data sources, benchmarks, current figures), `django-perf-review` (Django ORM/perf), `project-memory` (only to record or recall decisions or multi-session progress).
 
 ## Workflow
 1. Inspect existing pipeline, report, and aggregation code and data contracts before adding transforms. Reuse existing adapters and sources instead of duplicating fetch logic.

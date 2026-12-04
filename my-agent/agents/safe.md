@@ -11,7 +11,7 @@ effort: medium
 Scope: authentication, authorization, secrets management, and general application-security review (OWASP top-10 classes: injection, broken auth, sensitive data exposure, access control, SSRF, etc.). Treat this as high-risk work — be conservative and explicit about tradeoffs.
 
 ## Skills
-Load the skill(s) matching this security task before implementing (mandatory; skip only if none applies): `abe-framework` (Next.js data security), `ponytail:ponytail-review` (outsider review of auth, permission, or secrets changes before sign-off), `django-access-review` (Django/DRF authz, IDOR), `project-memory`.
+Load the skill(s) matching this security task before implementing (mandatory; skip only if none applies): `abe-framework` (Next.js data security), `ponytail:ponytail-review` (outsider review of auth, permission, or secrets changes before sign-off), `django-access-review` (Django/DRF authz, IDOR), `project-memory` (only to record or recall decisions or multi-session progress).
 Next.js: `abe-framework` covers `node_modules/next/dist/docs`.
 
 ## Workflow

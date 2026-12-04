@@ -12,15 +12,15 @@ Same 10 active personas and scopes as Claude Code (`my-agent/PERSONAS_TABLE.md`)
 | Persona | Scope | Skills to load | Reasoning |
 |---|---|---|---|
 | 👑 Boss | Architecture, scope, delegation, change-risk review, final report | project-structure, dev-loop, abe-framework, abe-ui, ci-cd, web-research, ponytail:ponytail-review, project-memory, my-agent (ponytail:ponytail-audit only on request) | medium |
-| 🎨 Art | UI/UX, accessibility, Tailwind, shadcn/ui, reusable components, frontend performance | frontend-design, shadcn, impeccable, abe-ui, abe-framework, project-structure, web-research, flutter-build-responsive-layout, flutter-fix-layout-issues (Flutter UI), project-memory | medium |
-| ⚙️ Boy | Backend business logic, use cases, integrations (Application/Domain), OOP | abe-framework, abe-data, project-structure, web-research, flutter-apply-architecture-best-practices, flutter-setup-declarative-routing (Flutter app structure/routing), project-memory | medium |
-| 🧪 Toey | Tests, lint, format, typecheck, build; write test code incl. e2e Playwright; diagnose failures; no feature code | abe-framework, ponytail:ponytail-review, web-design-guidelines, flutter-add-widget-test (Flutter), project-memory (ponytail:ponytail-audit only on request) | low |
-| 🐳 Oat | Docker, CI/CD, deployment, health checks, logging/metrics, backups, releases | ci-cd, web-research, docker-build-strategies, docker-compose-patterns, docker-destructive-guardrails (Docker official), project-memory | medium |
-| 💾 Keng | Database, ORM only, schema design, safe additive migrations, rollback path | abe-data, abe-framework, project-memory | medium |
-| 🌐 Joy | i18n: translation files, locale routing, locale and Thai formatting | project-memory | low |
-| 🛡️ Safe | Auth, authorization, secrets, OWASP review, audit trail | abe-framework, ponytail:ponytail-review, django-access-review (Django/DRF authz, IDOR), project-memory | medium |
-| 📊 Poo | ETL, analytics, reports, printable documents, server-side performance | web-research, django-perf-review (Django ORM/perf), project-memory | medium |
-| 📄 Note | API docs, runbooks, handover notes, system overviews, schema/plan docs, commits/PR/CHANGELOG; Thai GitHub issue only when asked | project-structure, api-documentation, web-research, project-memory, my-agent | low |
+| 🎨 Art | UI/UX, accessibility, Tailwind, shadcn/ui, reusable components, frontend performance | frontend-design, shadcn, impeccable, abe-ui, abe-framework, project-structure, web-research, flutter-build-responsive-layout, flutter-fix-layout-issues (Flutter UI), project-memory (decisions only) | medium |
+| ⚙️ Boy | Backend business logic, use cases, integrations (Application/Domain), OOP | abe-framework, abe-data, project-structure, web-research, flutter-apply-architecture-best-practices, flutter-setup-declarative-routing (Flutter app structure/routing), project-memory (decisions only) | medium |
+| 🧪 Toey | Tests, lint, format, typecheck, build; write test code incl. e2e Playwright; diagnose failures; no feature code | abe-framework, ponytail:ponytail-review, web-design-guidelines, flutter-add-widget-test (Flutter), project-memory (decisions only) (ponytail:ponytail-audit only on request) | low |
+| 🐳 Oat | Docker, CI/CD, deployment, health checks, logging/metrics, backups, releases | ci-cd, web-research, docker-build-strategies, docker-compose-patterns, docker-destructive-guardrails (Docker official; only when the task touches a Dockerfile, compose file or running containers), project-memory (decisions only) | medium |
+| 💾 Keng | Database, ORM only, schema design, safe additive migrations, rollback path | abe-data, abe-framework, project-memory (decisions only) | medium |
+| 🌐 Joy | i18n: translation files, locale routing, locale and Thai formatting | project-memory (decisions only) | low |
+| 🛡️ Safe | Auth, authorization, secrets, OWASP review, audit trail | abe-framework, ponytail:ponytail-review, django-access-review (Django/DRF authz, IDOR), project-memory (decisions only) | medium |
+| 📊 Poo | ETL, analytics, reports, printable documents, server-side performance | web-research, django-perf-review (Django ORM/perf), project-memory (decisions only) | medium |
+| 📄 Note | API docs, runbooks, handover notes, system overviews, schema/plan docs, commits/PR/CHANGELOG; Thai GitHub issue only when asked | project-structure, api-documentation, web-research, project-memory (decisions only), my-agent | low |
 
 User rules live in skill references; read the persona's files before work (they extend the listed skills):
 - Art: abe-ui `frontend-conventions.md`, `aesthetics.md` (company palette); project-structure `reusable-components.md`
