@@ -18,7 +18,7 @@ import time
 from collections import defaultdict
 from pathlib import Path
 
-DEFAULT_CASES = "/private/tmp/claude-502/s/775905721477/scratchpad/kept.jsonl"
+DEFAULT_CASES = str(Path.home() / ".agents/evals/routing/kept.jsonl")  # private data, keep out of the repo
 DENIED = [
     "Bash", "Edit", "Write", "NotebookEdit", "WebFetch", "WebSearch", "Agent", "Task",
     "Glob", "Grep", "Read", "Skill",

@@ -12,7 +12,7 @@ Measure whether Boss delegates a user prompt to the right persona, using real pr
 - Docs split rule (Boss step 9, Note scope, commit 4242f84): doc cases 12/12 to Note over 3 runs; full run 29/30, no non-doc case pulled to Note.
 
 ## Open
-- Cases live only in scratchpad (kept.jsonl, kept.v1.jsonl = original labels); private data, keep out of the repo. Move them somewhere durable to rerun.
+- Cases and results live in ~/.agents/evals/routing/ (kept.jsonl = current labels, kept.v1.jsonl = original labels, cases.jsonl = all 300 raw cases); private data, keep out of the repo. Script defaults point there.
 - Results vary run to run (3 strict cases flipped once); score each case over 3 runs before trusting a change.
 - #17 schema markdown: Note 3 of 4 runs, Keng once (Keng/Note overlap).
 - Runner cannot tell `PERSONA=none` from an unparsable reply.

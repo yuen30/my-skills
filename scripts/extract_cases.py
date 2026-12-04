@@ -3,7 +3,7 @@
 import argparse, collections, json, re, sys
 from pathlib import Path
 
-DEFAULT_OUT = "/private/tmp/claude-502/s/775905721477/scratchpad/cases.jsonl"
+DEFAULT_OUT = str(Path.home() / ".agents/evals/routing/cases.jsonl")  # private data, keep out of the repo
 SKIP_PREFIX = ("<system-reminder", "<command-", "<local-command", "<bash-", "<task-notification",
                "<user-prompt-submit-hook", "Caveat: The messages below")
 SKILL_PATH = re.compile(r"/skills/([^/]+)/SKILL\.md$")
