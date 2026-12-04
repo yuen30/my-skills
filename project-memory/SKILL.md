@@ -12,6 +12,7 @@ Keep a short, current note of **what is being worked on and how far it has got**
 ```
 <project-root>/.agents/memory/MEMORY.md          # index: one line per task
 <project-root>/.agents/memory/DECISIONS.md       # answers to ask-first rules, per project
+<project-root>/.agents/memory/archive.md         # done tasks, one line each; not read by default
 <project-root>/.agents/memory/<task>_progress.md # one file per task
 ```
 
@@ -85,4 +86,7 @@ Index line in `MEMORY.md`:
 - Keep each progress file under ~40 lines. Rewrite stale lines; do not append history.
 - Record facts that are expensive to re-discover (what is done, where, what is next). Do not paste code, diffs, or logs.
 - When a task is done: set `Status: done`, keep a one-line summary in the index, delete the details once no longer useful.
+- When `MEMORY.md` passes ~30 lines, move done-task lines to `archive.md` as `- <YYYY-MM-DD> <Task name> — <one-line result> (<commit sha>)` and delete their progress files; git holds the details.
+- Read `archive.md` only when the user asks about past work or a new task builds on an archived one. Do not load it at session start.
+- `DECISIONS.md` keeps no history: each line carries its date and changes only when the user says so.
 - One task per file; name it `<task>_progress.md` in snake_case.
