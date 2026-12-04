@@ -222,8 +222,8 @@ else
   [ "$ext_fail" -eq 0 ] || external="$external, $ext_fail fail"
 fi
 
-# --- Token savers from upstream GitHub: caveman (terse replies, main session + subagents) and token-optimizer ---
-step "Token savers (caveman, token-optimizer)"
+# --- Plugins from upstream GitHub: caveman (terse replies, main session + subagents), token-optimizer, ponytail ---
+step "Plugins (caveman, token-optimizer, ponytail)"
 saver_ok=0 saver_warn=0
 if command -v npx >/dev/null 2>&1; then
   allow_git=()
@@ -239,18 +239,26 @@ if command -v npx >/dev/null 2>&1; then
 else
   warn "npx not found, skipping caveman"; saver_warn=$((saver_warn + 1))
 fi
-TO_ID="token-optimizer@alexgreensh-token-optimizer"
+# Claude Code plugins: "<marketplace GitHub repo> <plugin@marketplace>"
+CLAUDE_PLUGINS=(
+  "alexgreensh/token-optimizer token-optimizer@alexgreensh-token-optimizer"
+  "DietrichGebert/ponytail ponytail@ponytail"
+)
 if command -v claude >/dev/null 2>&1; then
-  if claude plugin list 2>/dev/null | grep -q "$TO_ID"; then
-    ok "token-optimizer already installed (Claude Code)"; saver_ok=$((saver_ok + 1))
-  elif claude plugin marketplace add alexgreensh/token-optimizer >/dev/null 2>&1 \
-       && claude plugin install "$TO_ID" -s user >/dev/null 2>&1; then
-    ok "token-optimizer installed (Claude Code); run /token-optimizer once to set up its hooks"; saver_ok=$((saver_ok + 1))
-  else
-    warn "token-optimizer install failed (Claude Code)"; saver_warn=$((saver_warn + 1))
-  fi
+  installed="$(claude plugin list 2>/dev/null || true)"
+  for line in "${CLAUDE_PLUGINS[@]}"; do
+    read -r repo id <<< "$line"
+    if grep -q "$id" <<< "$installed"; then
+      ok "${id%%@*} already installed (Claude Code)"; saver_ok=$((saver_ok + 1))
+    elif claude plugin marketplace add "$repo" >/dev/null 2>&1 && claude plugin install "$id" -s user >/dev/null 2>&1; then
+      ok "${id%%@*} installed (Claude Code)"; saver_ok=$((saver_ok + 1))
+      [ "${id%%@*}" = "token-optimizer" ] && ok "run /token-optimizer once to set up its hooks"
+    else
+      warn "${id%%@*} install failed (Claude Code)"; saver_warn=$((saver_warn + 1))
+    fi
+  done
 else
-  warn "claude not found, skipping token-optimizer for Claude Code"
+  warn "claude not found, skipping Claude Code plugins"
 fi
 if command -v codex >/dev/null 2>&1; then
   if codex plugin marketplace list 2>/dev/null | grep -q "token-optimizer"; then
@@ -290,7 +298,7 @@ summary_box \
   "Parked|$parked_count" \
   "Commands|$command_count" \
   "External|$external" \
-  "Token savers|$savers" \
+  "Plugins|$savers" \
   "Persona skill check|$check" \
   "Elapsed|${SECONDS}s"
 printf '%s|%s เรียบร้อยแล้วครับ ขอให้สนุกกับการโค้ดนะครับ\n\n' "$C_CY" "$C_R"

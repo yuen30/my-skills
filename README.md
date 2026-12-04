@@ -25,19 +25,10 @@ cd my-skills
 - แทนที่ skill folder ทั้งโฟลเดอร์ (ไฟล์ที่ลบใน repo จะหายจากเครื่องด้วย) และลบ skill ที่ repo เคยติดตั้งแต่เลิกใช้แล้วทั้งสองที่ (จดรายชื่อไว้ที่ `~/.claude/skills/.my-skills-installed`; ไม่แตะ plugin, `synced/` หรือ skill ที่ติดตั้งเองผ่าน `npx skills`)
 - Persona ที่พักไว้ (`my-agent/agents-disabled/`: nine, fah, bank, khun-abe) ถูกคัดลอกไป `~/.claude/agents-disabled/` เท่านั้น ไม่เปิดใช้ — เปิดด้วย `mv ~/.claude/agents-disabled/<name>.md ~/.claude/agents/`
 - ตั้ง `core.hooksPath=.githooks` ให้ repo นี้ — ก่อน commit จะรัน `scripts/check.py` (name/description, ลิงก์ references, `index.json`, persona อ้าง skill ที่มีจริง, ไฟล์ใน skill folder ที่ยังไม่ได้ `git add`)
-- ติดตั้งตัวประหยัด token จาก GitHub ต้นทาง: **caveman** (`npx -y github:JuliusBrussee/caveman -- --only claude --only codex --only opencode`; ตอบสั้นทั้ง session หลักและ subagent) และ **token-optimizer** (Claude Code plugin; Codex เพิ่ม marketplace แล้วติดตั้งใน TUI ด้วย `/plugins`; opencode เตือนให้เพิ่ม `token-optimizer-opencode` ใน `opencode.jsonc` เอง) หลังติดตั้ง token-optimizer ครั้งแรกให้รัน `/token-optimizer` หนึ่งครั้ง
+- ติดตั้ง plugin จาก GitHub ต้นทาง: **ponytail** (Claude Code plugin; โหมด smallest complete change + `ponytail:ponytail-review`/`ponytail:ponytail-audit` ที่ persona เรียก), **caveman** (`npx -y github:JuliusBrussee/caveman -- --only claude --only codex --only opencode`; ตอบสั้นทั้ง session หลักและ subagent) และ **token-optimizer** (Claude Code plugin; Codex เพิ่ม marketplace แล้วติดตั้งใน TUI ด้วย `/plugins`; opencode เตือนให้เพิ่ม `token-optimizer-opencode` ใน `opencode.jsonc` เอง) หลังติดตั้ง token-optimizer ครั้งแรกให้รัน `/token-optimizer` หนึ่งครั้ง
 - Idempotent — รันซ้ำได้ปลอดภัย ไม่มี prompt
 
 แก้ `index.json` อัตโนมัติ: `python3 scripts/check.py --write-index` · skill จาก plugin ที่ persona อ้างได้: `scripts/external-skills.txt`
-
-Plugin ที่ persona เรียกใช้ (`install.sh` ไม่ได้ติดตั้งให้) — ติดตั้งครั้งเดียวต่อเครื่อง:
-
-```bash
-claude plugin marketplace add DietrichGebert/ponytail
-claude plugin install ponytail@ponytail
-```
-
-`ponytail` เปิดโหมด "smallest complete change" อัตโนมัติทุก session/subagent; persona boss/toey/safe เรียก `ponytail:ponytail-review` และ `ponytail:ponytail-audit`
 
 Persona ของ Codex/opencode ใน `my-agent/codex/` และ `my-agent/opencode/` ถูก restore ด้วย `install.sh` เช่นกัน (เฉพาะเครื่องที่มี tool นั้น) ไฟล์ที่ต่างจาก repo จะถูกเขียนทับ และเก็บของเดิมไว้เป็น `<file>.bak`
 
