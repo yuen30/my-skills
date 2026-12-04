@@ -20,7 +20,9 @@ Fewer, non-overlapping skills with references/; personas reference only existing
 - Fix: turn them off in the Desktop app plugin UI. Do not edit plugins.json (app-managed, sync overwrites).
 - Done 2026-12-04: user turned off activecampaign, design, figma, qt-development-skills, unity, fastly-agent-toolkit in the UI; all removed from plugins.json (7 synced plugins still enabled).
 
+## Decided (2026-12-04)
+- vercel and postman plugins: not used; uninstalled (claude plugin uninstall, scope user).
+
 ## Next
 - Confirm a new session no longer loads the 6 plugins above (no mcp__plugin_activecampaign_*, qt-docs, figma tools).
 - Verify skill selection in a real session (headless `claude -p` test was inconclusive).
-- Decide on vercel (37 skills, overlaps abe-framework) and postman (12 skills, API hook) plugins.
