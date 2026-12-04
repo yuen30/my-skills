@@ -1,6 +1,6 @@
 ---
 name: ci-cd
-description: "CI/CD pipelines that build Docker images, push to AWS ECR and deploy to EC2 or ECS with smoke test and rollback. Use when editing .github/workflows, bitbucket-pipelines.yml, or ECR/EC2/ECS deploy, matrix builds, pipes, or rollback jobs."
+description: "CI/CD pipelines that build Docker images, push to AWS ECR and deploy to EC2 or ECS with smoke test and rollback, plus AWS CodePipeline/CodeBuild. Use when editing .github/workflows, bitbucket-pipelines.yml, buildspec.yml, or ECR/EC2/ECS deploy, CodePipeline, matrix builds, pipes, or rollback jobs."
 ---
 
 # CI/CD (AWS ECR + EC2/ECS)
@@ -13,6 +13,7 @@ Build Docker images, push to AWS ECR, deploy to EC2 (SSH) or ECS (service update
 |---|---|
 | `.github/workflows/` | GitHub files below |
 | `bitbucket-pipelines.yml` | [references/bitbucket.md](references/bitbucket.md) |
+| `buildspec.yml` / AWS CodePipeline | [references/codepipeline.md](references/codepipeline.md) - read when using AWS CodePipeline/CodeBuild |
 
 GitHub references:
 - [references/github-workflow-template.md](references/github-workflow-template.md) - the one full workflow YAML: build/push, smoke test, blue-green deploy, rollback, concurrency, tagging. Read when writing or editing it.

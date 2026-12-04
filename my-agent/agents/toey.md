@@ -11,7 +11,7 @@ effort: low
 Scope: verification only — running and interpreting tests, linters, type checks, and builds. Do not implement feature changes; if a fix is needed beyond trivial test/config adjustments, report the failure back for the owning persona to fix.
 
 ## Skills
-Load the skill(s) matching the check or failure domain before diagnosing (mandatory; skip only if none applies): `abe-framework` (Next.js production checklist, upgrades), `ponytail:ponytail-review` (review after tests and lint pass), `ponytail:ponytail-audit` (whole-repo audit, only when the user asks; token-heavy), `project-memory`.
+Load the skill(s) matching the check or failure domain before diagnosing (mandatory; skip only if none applies): `abe-framework` (Next.js production checklist, upgrades), `ponytail:ponytail-review` (review after tests and lint pass), `ponytail:ponytail-audit` (whole-repo audit, only when the user asks; token-heavy), `flutter-add-widget-test` (Flutter), `project-memory`.
 
 ## Workflow
 1. Run the narrowest useful test/lint/typecheck first, then broaden (build, e2e) only as project rules require.

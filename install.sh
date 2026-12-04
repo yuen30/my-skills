@@ -24,7 +24,7 @@ if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
 else
   C_B="" C_D="" C_R="" C_CY="" C_GR="" C_YE="" C_RE=""
 fi
-TOTAL_STEPS=7
+TOTAL_STEPS=8
 STEP_N=0
 step() { STEP_N=$((STEP_N + 1)); printf '\n%s[%d/%d]%s %s%s%s\n' "$C_CY$C_B" "$STEP_N" "$TOTAL_STEPS" "$C_R" "$C_B" "$*" "$C_R"; }
 ok()   { printf '  %s✔%s %s\n' "$C_GR" "$C_R" "$*"; }
@@ -172,6 +172,53 @@ ok "$command_count commands copied to ~/.claude/commands"
 step "Codex / opencode personas"
 bash "$SCRIPT_DIR/my-agent/scripts/restore_personas.sh" --force
 
+# --- External skills (installed from their upstream GitHub source via `npx skills`) ---
+# "owner/repo skill [skill...]" lines, one npx call per repo. Not in this repo's manifest, so step 1b never prunes them.
+EXTERNAL_SKILLS=(
+  "anthropics/skills frontend-design"
+  "sickn33/agentic-awesome-skills api-documentation"
+  "flutter/agent-plugins flutter-apply-architecture-best-practices flutter-build-responsive-layout flutter-fix-layout-issues flutter-setup-declarative-routing flutter-add-widget-test"
+  "docker/skills docker-build-strategies docker-compose-patterns docker-destructive-guardrails"
+  "getsentry/skills django-access-review django-perf-review"
+)
+step "External skills"
+ext_ok=0 ext_fail=0
+LOCK="$HOME/.agents/.skill-lock.json"
+if ! command -v npx >/dev/null 2>&1; then
+  warn "npx not found, skipping external skills"
+  external="skipped"
+else
+  for line in "${EXTERNAL_SKILLS[@]}"; do
+    read -r -a words <<< "$line"
+    repo="${words[0]}"
+    todo=() force=()
+    for skill in "${words[@]:1}"; do
+      if [ -f "$CANON_DEST/$skill/SKILL.md" ]; then
+        locked=""
+        if command -v python3 >/dev/null 2>&1 && [ -f "$LOCK" ]; then
+          locked="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("skills",{}).get(sys.argv[2],{}).get("source",""))' "$LOCK" "$skill" 2>/dev/null || true)"
+        fi
+        if [ "$locked" = "$repo" ]; then
+          ok "$skill already installed ($repo)"; ext_ok=$((ext_ok + 1)); continue
+        fi
+        force=(--force)  # installed from a different source (e.g. a fork): replace it
+      fi
+      todo+=("$skill")
+    done
+    [ "${#todo[@]}" -gt 0 ] || continue
+    (cd "$(mktemp -d)" && npx -y skills add "$repo" -g -s "${todo[@]}" -a codex claude-code -y ${force[@]+"${force[@]}"} >/dev/null 2>&1) || true
+    for skill in "${todo[@]}"; do
+      if [ -f "$CANON_DEST/$skill/SKILL.md" ]; then
+        ok "$skill installed from $repo"; ext_ok=$((ext_ok + 1))
+      else
+        warn "failed to install $skill from $repo"; ext_fail=$((ext_fail + 1))
+      fi
+    done
+  done
+  external="$ext_ok ok"
+  [ "$ext_fail" -eq 0 ] || external="$external, $ext_fail fail"
+fi
+
 # Warn-only: report persona skill refs that are not installed (never fails the install)
 step "Persona skill check"
 check="ok"
@@ -193,6 +240,7 @@ summary_box \
   "Agents|$agent_count" \
   "Parked|$parked_count" \
   "Commands|$command_count" \
+  "External|$external" \
   "Persona skill check|$check" \
   "Elapsed|${SECONDS}s"
 printf '%s|%s เรียบร้อยแล้วครับ คุณเอฟ ขอให้สนุกกับการโค้ดนะครับ\n\n' "$C_CY" "$C_R"

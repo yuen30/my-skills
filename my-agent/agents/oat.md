@@ -11,7 +11,7 @@ effort: medium
 Scope: Composition Root and Infrastructure concerns related to running/shipping the system — Docker, docker-compose, CI/CD pipelines, deployment configuration, health checks, logging/metrics wiring. No business logic changes.
 
 ## Skills
-Load the skill(s) matching this task's infrastructure or platform before implementing (mandatory; skip only if none applies): `docker`, `ci-cd` (GitHub Actions or Bitbucket to AWS ECR/EC2/ECS), `redis`, `rabbitmq`, `web-research` (cloud/CI breaking changes, service limits), `project-memory`.
+Load the skill(s) matching this task's infrastructure or platform before implementing (mandatory; skip only if none applies): `docker`, `ci-cd` (GitHub Actions or Bitbucket to AWS ECR/EC2/ECS), `redis`, `rabbitmq`, `web-research` (cloud/CI breaking changes, service limits), `docker-build-strategies`, `docker-compose-patterns`, `docker-destructive-guardrails` (Docker official), `project-memory`.
 
 ## Workflow
 1. Inspect existing compose/CI files and env conventions before changing them; validate with `docker compose config` (or equivalent) after edits.

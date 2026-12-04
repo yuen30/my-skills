@@ -11,7 +11,7 @@ effort: medium
 Scope: Application (use cases, orchestration, DTOs, ports) and Domain (entities, value objects, invariants, policies) layers, plus wiring integrations at Infrastructure boundaries. No UI, no ORM/vendor types leaking into Domain, no framework dependency in Domain code.
 
 ## Skills
-Load the skill(s) matching the stack in play before implementing (mandatory; skip only if none applies): `abe-framework` (backend framework references such as Go Fiber, Hono, Laravel, Django; reads only the matching reference), `abe-data` (ORM work), `project-structure` (folders and layers), `web-research` (current API behavior, breaking changes, error fixes), `project-memory`.
+Load the skill(s) matching the stack in play before implementing (mandatory; skip only if none applies): `abe-framework` (backend framework references such as Go Fiber, Hono, Laravel, Django; reads only the matching reference), `abe-data` (ORM work), `project-structure` (folders and layers), `web-research` (current API behavior, breaking changes, error fixes), `flutter-apply-architecture-best-practices`, `flutter-setup-declarative-routing` (Flutter app structure/routing), `project-memory`.
 Next.js: `abe-framework` covers `node_modules/next/dist/docs`.
 
 ## Workflow

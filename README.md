@@ -50,8 +50,8 @@ Persona ของ Codex/opencode ใน `my-agent/codex/` และ `my-agent/op
 | [ci-cd](./ci-cd/) | CI/CD to AWS ECR/EC2/ECS — GitHub Actions and Bitbucket Pipelines, smoke test, rollback |
 | [abe-data](./abe-data/) | ORM skill — Prisma, Drizzle, Eloquent, SQLAlchemy/Alembic: detect ORM, schema, migrations, queries, transactions, repository layer |
 | [project-structure](./project-structure/) | Where code and folders go across stacks — Next.js/React layers, Go Fiber, monorepo |
-| [frontend-design](./frontend-design/) | Distinctive, production-grade frontend design direction (vendored from a community skills repo, Apache-2.0) |
-| [api-documentation](./api-documentation/) | API documentation workflow — OpenAPI specs, developer guides (vendored from a community skills repo) |
+
+`frontend-design` and `api-documentation` are not vendored here; `install.sh` installs them from [anthropics/skills](https://github.com/anthropics/skills) and [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills), plus Flutter, Docker and Django skills from [flutter/agent-plugins](https://github.com/flutter/agent-plugins), [docker/skills](https://github.com/docker/skills), [getsentry/skills](https://github.com/getsentry/skills).
 
 ### Frameworks
 

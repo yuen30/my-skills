@@ -1,3 +1,15 @@
 # Skills personas may reference that are installed outside this repo (plugins or standalone), one per line.
 ponytail:ponytail-review
 ponytail:ponytail-audit
+frontend-design
+api-documentation
+docker-build-strategies
+docker-compose-patterns
+docker-destructive-guardrails
+flutter-build-responsive-layout
+flutter-fix-layout-issues
+flutter-apply-architecture-best-practices
+flutter-setup-declarative-routing
+flutter-add-widget-test
+django-access-review
+django-perf-review
