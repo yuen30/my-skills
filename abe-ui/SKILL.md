@@ -25,6 +25,7 @@ Never mix daisyUI classes into a shadcn/ui project or the reverse. They are alte
 
 ## Shared Rules (both kits)
 
+- Ask-first answers: before asking the user a project-level question, read `.agents/memory/DECISIONS.md` (project-memory); use a recorded answer, else ask and record it.
 - Screens, forms, tables and document pages follow [frontend-conventions.md](references/frontend-conventions.md) (user rules): one typed API client, schema forms with backend field errors and Idempotency-Key, server-side tables with URL state, four screen states, Thai formatting, read-only POSTED/VOID and 409 handling, permission-aware UI, keyboard data entry.
 - Use theme tokens (`bg-background`, `text-foreground` in shadcn; `bg-base-100`, `text-base-content` in daisyUI), never hex or raw palette colors. Colors are OKLCH. Theme and dark mode depend on this.
 - Brand colors: before choosing or applying colors, ask the user which company the work is for (TOA or Captain) and wait for the answer; then use that company's palette from [references/aesthetics.md](references/aesthetics.md). Never infer the company or pick a default.

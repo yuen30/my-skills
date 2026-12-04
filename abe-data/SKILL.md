@@ -22,6 +22,7 @@ Monorepos: detect per app/package from the file being changed, not from the repo
 
 ## Shared rules (apply to every ORM)
 
+- Ask-first answers: before asking the user a project-level question, read `.agents/memory/DECISIONS.md` (project-memory); use a recorded answer, else ask and record it.
 - Primary keys (user rule): ULID or UUID only, never auto-increment integers. Before creating a new table or project schema, ask the user which one (ULID or UUID) and wait for the answer; if the project already uses one, state it and confirm before following it.
 - Schema design (user rule): master data + foreign keys.
   - Reference values (status, type, category, unit, province, branch, customer, product, ...) live in master tables. Transaction tables store the master row's FK, never a copied name/code string or a hard-coded list of values. Unsure whether something is master data? Ask.

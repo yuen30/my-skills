@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Repo checks for my-skills. Usage: python3 scripts/check.py [--write-index]
 
+Warns (no fail) when a live persona copy on this machine differs from the repo.
 Fails (exit 1) on: name != folder, bad/long description, broken references/ links,
 index.json out of sync, personas naming unknown skills, untracked files in skill folders.
 --write-index regenerates index.json from the folders first.
@@ -94,6 +95,18 @@ try:
         errors.append(f"untracked files in skill folders (git add them): {untracked}")
 except (OSError, subprocess.CalledProcessError):
     pass
+
+# Live persona copies exist only on this machine: warn on drift, skip missing files, never fail.
+home = os.path.expanduser("~")
+live = [("my-agent/codex/AGENTS.md", f"{home}/.codex/AGENTS.md"),
+        ("my-agent/codex/AGENTS.md", f"{home}/.agents/agents/AGENTS.md"),
+        ("my-agent/opencode/AGENTS.md", f"{home}/.config/opencode/AGENTS.md"),
+        ("my-agent/opencode/docs/TEAM.md", f"{home}/.config/opencode/docs/TEAM.md")]
+live += [(p, f"{home}/.config/opencode/agents/{os.path.basename(p)}") for p in glob.glob("my-agent/opencode/agents/*.md")]
+live += [(p, f"{home}/.claude/agents/{os.path.basename(p)}") for p in glob.glob("my-agent/agents/*.md")]
+drift = [dst for src, dst in live if os.path.isfile(dst) and open(src, "rb").read() != open(dst, "rb").read()]
+if drift:
+    print("warn: live copies differ from repo (run ./install.sh):\n  " + "\n  ".join(drift))
 
 if errors:
     print("check failed:\n  " + "\n  ".join(errors))

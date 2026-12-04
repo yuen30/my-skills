@@ -49,4 +49,6 @@ Start in dependency order: broker/infrastructure, then consumers, then producers
 
 ## 5. Operations
 
+- Ask-first answers: before asking the user a project-level question, read `.agents/memory/DECISIONS.md` (project-memory); use a recorded answer, else ask and record it.
+
 Logs, alarms, error tracking, backups, migrations in the pipeline and environment promotion follow [operations.md](references/operations.md) (user rules).

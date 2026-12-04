@@ -64,6 +64,7 @@ fi
 
 if want opencode "$HOME/.config/opencode"; then
   sync_file "$SRC/opencode/AGENTS.md" "$HOME/.config/opencode/AGENTS.md"
+  sync_file "$SRC/opencode/docs/TEAM.md" "$HOME/.config/opencode/docs/TEAM.md"
   for f in "$SRC"/opencode/agents/*.md; do
     [ -e "$f" ] || continue
     sync_file "$f" "$HOME/.config/opencode/agents/$(basename "$f")"
