@@ -17,32 +17,12 @@
       "files": ["ci-cd/SKILL.md", "ci-cd/references/bitbucket.md", "ci-cd/references/github-key-patterns.md", "ci-cd/references/github-production-pipeline.md", "ci-cd/references/github-workflow-template.md"]
     },
     {
-      "name": "context7-auto-research",
-      "files": ["context7-auto-research/SKILL.md"]
-    },
-    {
       "name": "dev-loop",
       "files": ["dev-loop/SKILL.md"]
     },
     {
       "name": "docker",
       "files": ["docker/SKILL.md"]
-    },
-    {
-      "name": "find-skills",
-      "files": ["find-skills/SKILL.md"]
-    },
-    {
-      "name": "http-status-codes",
-      "files": ["http-status-codes/SKILL.md"]
-    },
-    {
-      "name": "laravel-go",
-      "files": ["laravel-go/SKILL.md", "laravel-go/references/authentication.md", "laravel-go/references/authorization.md", "laravel-go/references/broadcasting.md", "laravel-go/references/cache.md", "laravel-go/references/configuration.md", "laravel-go/references/console.md", "laravel-go/references/context.md", "laravel-go/references/database.md", "laravel-go/references/deployment.md", "laravel-go/references/encryption.md", "laravel-go/references/errors.md", "laravel-go/references/events.md", "laravel-go/references/factories.md", "laravel-go/references/features.md", "laravel-go/references/handlers.md", "laravel-go/references/hashing.md", "laravel-go/references/head.md", "laravel-go/references/http-client.md", "laravel-go/references/inertia.md", "laravel-go/references/install-dev.md", "laravel-go/references/lifecycle.md", "laravel-go/references/lottery.md", "laravel-go/references/mail.md", "laravel-go/references/middleware.md", "laravel-go/references/migrations.md", "laravel-go/references/models.md", "laravel-go/references/notifications.md", "laravel-go/references/observability.md", "laravel-go/references/packages.md", "laravel-go/references/pagination.md", "laravel-go/references/passwords.md", "laravel-go/references/processes.md", "laravel-go/references/queries.md", "laravel-go/references/queues.md", "laravel-go/references/rate-limiting.md", "laravel-go/references/redis.md", "laravel-go/references/relationships.md", "laravel-go/references/requests.md", "laravel-go/references/routing.md", "laravel-go/references/scheduling.md", "laravel-go/references/schema.md", "laravel-go/references/search.md", "laravel-go/references/seeding.md", "laravel-go/references/services.md", "laravel-go/references/slack.md", "laravel-go/references/sms.md", "laravel-go/references/social-login.md", "laravel-go/references/state.md", "laravel-go/references/storage.md", "laravel-go/references/strings.md", "laravel-go/references/structure.md", "laravel-go/references/tasks.md", "laravel-go/references/testing.md", "laravel-go/references/time.md", "laravel-go/references/urls.md", "laravel-go/references/validation.md", "laravel-go/references/verification.md", "laravel-go/references/views.md", "laravel-go/references/vite.md", "laravel-go/references/websockets.md", "laravel-go/references/workflows.md"]
-    },
-    {
-      "name": "laravel-rust",
-      "files": ["laravel-rust/SKILL.md"]
     },
     {
       "name": "monorepo-scaffold-nextjs-go",

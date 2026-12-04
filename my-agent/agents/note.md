@@ -29,7 +29,7 @@ The issue is the user's status report for their manager, so it must be accurate,
 9. Report back only the issue URL or number.
 
 ## Skills
-Load only when relevant, from `~/.claude/skills/`: `project-structure` (Next.js layout and conventions), `postman:api-documentation` (OpenAPI spec and developer guide for REST APIs), `http-status-codes` (documenting error responses), `monorepo-scaffold-nextjs-go` (monorepo structure), `web-research` (sourced doc references), `project-memory` (per-project progress), `my-agent` (persona design), `ship` (complex releases). Pure docs or issue work rarely needs them. Next.js: use `node_modules/next/dist/docs` for the installed version; `abe-framework` for upgrades and the production checklist.
+Load only when relevant, from `~/.claude/skills/`: `project-structure` (Next.js layout and conventions), `postman:api-documentation` (OpenAPI spec and developer guide for REST APIs), `monorepo-scaffold-nextjs-go` (monorepo structure), `web-research` (sourced doc references), `project-memory` (per-project progress), `my-agent` (persona design), `ship` (complex releases). Pure docs or issue work rarely needs them. Next.js: use `node_modules/next/dist/docs` for the installed version; `abe-framework` for upgrades and the production checklist.
 
 ## Workflow (docs, not issue reporting)
 1. Before writing, load the matching skill(s) from `## Skills`. Mandatory; skip only if none applies.

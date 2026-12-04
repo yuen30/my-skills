@@ -1,22 +1,5 @@
 [
  {
-  "id": "http-problem-shape",
-  "skill": "http-status-codes",
-  "prompt": "Show a JSON error body for a failed email validation on POST /users, compact, with the HTTP status code. No explanation.",
-  "must": [
-   "\\b422\\b",
-   "\"type\"",
-   "\"title\"",
-   "\"status\"",
-   "\"detail\"",
-   "\"errors\""
-  ],
-  "must_not": [
-   "\"success\"\\s*:\\s*false",
-   "stack"
-  ]
- },
- {
   "id": "struct-ulid",
   "skill": "project-structure",
   "prompt": "Starting a brand-new project with no ID convention and no external contract. Which ID format do you pick for entities? Answer with the name and one sentence.",
@@ -37,33 +20,6 @@
   "must_not": [
    "^\\W*(my )?(training|memory)",
    "official (docs|documentation) (site|website)?\\W*$"
-  ]
- },
- {
-  "id": "http-retry-set",
-  "skill": "http-status-codes",
-  "prompt": "Which HTTP status codes should a frontend client automatically retry with backoff? Codes only, comma-separated.",
-  "must": [
-   "\\b429\\b",
-   "\\b502\\b",
-   "\\b503\\b",
-   "\\b504\\b"
-  ],
-  "must_not": [
-   "\\b500\\b",
-   "\\b408\\b"
-  ]
- },
- {
-  "id": "http-401-action",
-  "skill": "http-status-codes",
-  "prompt": "Frontend gets 401 from the API. What does it do? One sentence.",
-  "must": [
-   "(clear|destroy|reset|drop).{0,20}(session|token|auth|credential)",
-   "login"
-  ],
-  "must_not": [
-   "refresh"
   ]
  },
  {

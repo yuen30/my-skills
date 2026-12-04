@@ -50,7 +50,7 @@ done
 
 # --- 1b. Prune skills this repo installed before but no longer ships ---
 # Candidates come from the manifest of the previous run, so plugin, app-managed
-# (synced/) or skills installed later by find-skills are never touched.
+# (synced/) or skills installed later by `npx skills` are never touched.
 # First run without a manifest: fall back to names that ever had a top-level
 # SKILL.md in this repo's git history.
 MANIFEST="$SKILLS_DEST/.my-skills-installed"

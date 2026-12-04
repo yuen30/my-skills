@@ -29,7 +29,7 @@ Monorepos: detect per app/package from the file being changed, not from the repo
 ## Shared rules (apply to every framework)
 
 - Detect the installed version first (lockfile / resolved package, not just the constraint) and state it before giving version-specific guidance. If detection is impossible, say so instead of guessing.
-- Training-data knowledge of these frameworks may be stale. Prefer docs bundled with the installed package (e.g. `node_modules/next/dist/docs/`, `<vendor-dir>/filament/*/docs/`), then version-matched official docs or the `context7-auto-research` skill, over memory. If bundled docs are missing, say so.
+- Training-data knowledge of these frameworks may be stale. Prefer docs bundled with the installed package (e.g. `node_modules/next/dist/docs/`, `<vendor-dir>/filament/*/docs/`), then version-matched official docs (Context7 if available), over memory. If bundled docs are missing, say so.
 - Do not invent APIs, classes, config keys or hook signatures; verify against the docs for the detected version.
 - Don't mix legacy and new patterns of a major version. Follow the patterns of the installed version and the project's existing conventions; don't force a migration that was not asked for.
 - Run the repository-defined checks (typecheck, lint, tests, build) and report anything unverified.

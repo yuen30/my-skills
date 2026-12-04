@@ -11,7 +11,7 @@ Find a sourced answer with the fewest fetches. Report conclusions with URLs, nev
 
 | Question | Tool | Notes |
 |---|---|---|
-| API of a library used in the project | Docs bundled in the package (e.g. `node_modules/next/dist/docs`), else `context7-auto-research` | Matches the installed version |
+| API of a library used in the project | Docs bundled in the package (e.g. `node_modules/next/dist/docs`), else Context7 if available, else `WebSearch` | Matches the installed version |
 | Facts, latest versions, release notes, error messages, how-tos | `WebSearch`, then `WebFetch` on the 2–3 best results | Default path |
 | Page needs JS or a login, or must be seen rendered | In-app browser (`get_page_text` / `read_page`) | Prefer text over screenshots |
 | Broad multi-source research (comparisons, lit review, lists) | Exa `search` skill | Needs the Exa MCP authenticated via `/mcp`; otherwise fall back to WebSearch |

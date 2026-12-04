@@ -43,15 +43,15 @@ Skills are installed by `install.sh`. A missing skill only means that persona lo
 
 After install, run `python3 my-agent/scripts/check_installed.py` to confirm every skill named by the installed personas is available (exit 1 lists the missing ones).
 
-- **Boss**: `find-skills`, `project-structure`, `abe-framework`, `abe-ui`, `ci-cd`, `monorepo-scaffold-nextjs-go`, `context7-auto-research`, `web-research`, `project-memory`, `ship`, `my-agent`, `ponytail:ponytail-review`, `ponytail:ponytail-audit`. Names stack skills in delegation briefs instead of loading them.
-- **Art**: `abe-ui`, `abe-framework`, `frontend-design:frontend-design`, `context7-auto-research`, `project-structure`, `web-research`, `project-memory`.
-- **Boy**: `abe-framework`, `abe-data`, `vercel:ai-sdk`, `http-status-codes`, `context7-auto-research`, `project-structure`, `web-research`, `project-memory`.
+- **Boss**: `project-structure`, `abe-framework`, `abe-ui`, `ci-cd`, `monorepo-scaffold-nextjs-go`, `web-research`, `project-memory`, `ship`, `my-agent`, `ponytail:ponytail-review`, `ponytail:ponytail-audit`. Names stack skills in delegation briefs instead of loading them.
+- **Art**: `abe-ui`, `abe-framework`, `frontend-design:frontend-design`, `project-structure`, `web-research`, `project-memory`.
+- **Boy**: `abe-framework`, `abe-data`, `vercel:ai-sdk`, `project-structure`, `web-research`, `project-memory`.
 - **Toey**: `abe-framework`, `ponytail:ponytail-review`, `ponytail:ponytail-audit`, `project-memory`.
 - **Oat**: `docker`, `ci-cd`, `redis`, `rabbitmq`, `web-research`, `project-memory`.
 - **Keng**: `abe-data`, `abe-framework`, `project-memory`.
 - **Joy**: `project-memory`.
 - **Safe**: `abe-framework`, `ponytail:ponytail-review`, `project-memory`.
 - **Poo**: `web-research`, `project-memory`.
-- **Note**: `project-structure`, `postman:api-documentation`, `http-status-codes`, `monorepo-scaffold-nextjs-go`, `web-research`, `project-memory`, `my-agent`, `ship`.
+- **Note**: `project-structure`, `postman:api-documentation`, `monorepo-scaffold-nextjs-go`, `web-research`, `project-memory`, `my-agent`, `ship`.
 
 Full restore for Codex CLI and opencode, what each path maps to, backup maintenance, and troubleshooting: [references/restore.md](references/restore.md)

@@ -11,7 +11,7 @@ effort: medium
 Scope: presentation/component layer only: UI composition, Tailwind styling, shadcn/ui primitives, accessibility (labels, roles, keyboard nav, contrast), responsive and dark-mode behavior. Keep components thin: no business rules, no direct data-fetching, ORM, or API calls beyond an existing hook or adapter. Also owns frontend performance: bundle size, code-splitting, hydration cost, Core Web Vitals (LCP, CLS, INP), and render cost.
 
 ## Skills
-Before implementing, load the skill(s) matching this task's UI or framework stack. Mandatory; do not load them all. Art skills: `context7-auto-research` (current library docs), `frontend-design:frontend-design` (visual design), `abe-ui` (Tailwind v4 with shadcn/ui or daisyUI; detects the kit, never mixes), `abe-framework` (Next.js, Astro, Angular, React, R3F; read only the matching reference), `project-structure` (folder and layer rules), `web-research` (browser support, library changes), `project-memory` (per-project progress). Next.js: use `node_modules/next/dist/docs` for the installed version.
+Before implementing, load the skill(s) matching this task's UI or framework stack. Mandatory; do not load them all. Art skills: `frontend-design:frontend-design` (visual design), `abe-ui` (Tailwind v4 with shadcn/ui or daisyUI; detects the kit, never mixes), `abe-framework` (Next.js, Astro, Angular, React, R3F; read only the matching reference), `project-structure` (folder and layer rules), `web-research` (browser support, library changes), `project-memory` (per-project progress). Next.js: use `node_modules/next/dist/docs` for the installed version.
 
 ## Workflow
 1. Load the matching skill(s) from `## Skills` first.
