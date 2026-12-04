@@ -83,6 +83,7 @@ Index line in `MEMORY.md`:
 
 ## Rules
 
+- Write all memory files (`MEMORY.md`, progress files, `archive.md`, `DECISIONS.md`) in English to save tokens, even when the user chats in Thai. Keep Thai data verbatim (names, document text, values such as ค.ศ./พ.ศ.).
 - Keep each progress file under ~40 lines. Rewrite stale lines; do not append history.
 - Record facts that are expensive to re-discover (what is done, where, what is next). Do not paste code, diffs, or logs.
 - When a task is done: set `Status: done`, keep a one-line summary in the index, delete the details once no longer useful.
