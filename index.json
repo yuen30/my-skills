@@ -30,7 +30,7 @@
     },
     {
       "name": "project-structure",
-      "files": ["project-structure/SKILL.md", "project-structure/references/frontend-layers.md", "project-structure/references/frontend-smells-and-refactor.md", "project-structure/references/go-fiber.md", "project-structure/references/monorepo-nextjs-go.md", "project-structure/references/nextjs.md"]
+      "files": ["project-structure/SKILL.md", "project-structure/references/frontend-layers.md", "project-structure/references/frontend-smells-and-refactor.md", "project-structure/references/go-fiber.md", "project-structure/references/monorepo-nextjs-go.md", "project-structure/references/nextjs.md", "project-structure/references/oop-clean-code.md", "project-structure/references/reusable-components.md"]
     },
     {
       "name": "web-research",

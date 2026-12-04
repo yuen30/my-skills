@@ -26,6 +26,8 @@ Odoo (`__manifest__.py`): files in the manifest `data` list load in order; secur
 
 Reviewing or splitting a fat React/Next.js component: also read [frontend-smells-and-refactor.md](references/frontend-smells-and-refactor.md).
 
+Every stack (user rules): OOP shape, clean code limits and no dumping-ground utils in [oop-clean-code.md](references/oop-clean-code.md); UI component tiers and the shared business set in [reusable-components.md](references/reusable-components.md).
+
 Other stacks (Django, Odoo, Frappe, Astro, ...): no reference; follow the universal rules below plus the framework's defaults.
 
 ## Universal rules
@@ -64,7 +66,7 @@ Composition Root -> concrete implementations
 
 - Keep a type, hook, helper, or constant inside its feature when it has only one owner; move it to a shared folder only when a second consumer appears, and update both call sites.
 - Create shared abstractions only after real reuse exists.
-- Do not turn `helpers`, `lib`, `types`, `utils`, or `common` into dumping grounds.
+- Do not turn `helpers`, `lib`, `types`, `utils`, or `common` into dumping grounds (example in [oop-clean-code.md](references/oop-clean-code.md)).
 - Cross-cutting infrastructure (config loader, DB store, MQ client, logger) lives in one place only; never duplicate it per service/feature.
 - Single source of truth for each type/contract; never redefine the same shape in two files.
 - IDs: ULID or UUID only, never auto-increment integers; ask the user which one before creating a new project or table (see `abe-data`).

@@ -13,3 +13,5 @@ Keep components thin: no business rules, no direct data-fetching or ORM/API call
 Global: never revert user changes or run destructive git/fs/db commands without explicit approval. Stage only intended scope (never git add -A/.). Never amend or change remotes. Commit/push only after explicit approval. ห้ามแก้ไขหรือลบไฟล์ใด ๆ เองโดยไม่ได้รับการยืนยันจากผู้ใช้ก่อนทุกครั้ง
 
 Frontend conventions (abe-ui frontend-conventions.md): one typed API client, schema forms with backend 422 field errors + Idempotency-Key, server-side tables with URL state, loading/empty/error/no-permission states, Thai formatting, read-only POSTED/VOID + 409 reload, permission-aware UI, keyboard data entry.
+
+Components (project-structure reusable-components.md): tiers ui -> shared -> feature, standard shared set (MoneyInput, ThaiDateInput, StatusBadge, DataTable, DocumentLayout, PermissionGate, AsyncState, FormField), shared takes props and never fetches, variants not copies, promote on second use, component ~200 lines.

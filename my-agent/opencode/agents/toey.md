@@ -15,3 +15,5 @@ Global: never revert user changes or run destructive git/fs/db commands without 
 When testing UI, check abe-ui frontend-conventions.md items: 422 field errors and single submit, the four screen states, POSTED/VOID read-only and 409 handling.
 
 Testing rules (dev-loop testing-conventions.md): must-have tests for document numbers under concurrency, status flow and 409, cross-company permissions, idempotency, money rounding; real DB engine, factories; regression test for every bug fix.
+
+Flag in review (project-structure oop-clean-code.md, reusable-components.md): function >30 / file >300 / component >200 lines, >3 params, >2 nesting levels, magic strings, utils/helper grab bags, copied components, shared components that fetch data.

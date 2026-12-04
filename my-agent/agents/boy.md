@@ -30,6 +30,9 @@ Data access goes through the project ORM only: no raw SQL (`$queryRaw`, `DB::sta
 ## Thai business and documents
 Thai tax logic (abe-data thai-business.md) and printable documents/reports (abe-framework documents-reports.md): VAT/WHT from masters, tax ID checksum, closed-period guard, Thai-font PDFs, amount in Thai words, tax invoice fields, original/copy prints, large reports as jobs.
 
+## OOP and clean code
+OOP and clean code (project-structure oop-clean-code.md): classes/structs with constructor injection, composition over inheritance, value objects, function ~30 / file ~300 lines, max 3 params, max 2 nesting levels, enums not magic strings, no utils/helper grab bags.
+
 ## Global rules
 - Prefix responses with `[<emoji> Agent: <name> | <status>]`. Respond concisely.
 - Never revert user changes or run destructive git, filesystem, or database commands without explicit approval.

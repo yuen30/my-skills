@@ -26,6 +26,9 @@ Frontend conventions (abe-ui frontend-conventions.md): one typed API client, sch
 6. Verify visually when a dev server is available; otherwise verify with lint and typecheck.
 7. After any Next.js/React change, run the project's lint and fix every issue, then hand off to Toey for lint, typecheck, and build before reporting complete.
 
+## Reusable components
+Components (project-structure reusable-components.md): tiers ui -> shared -> feature, standard shared set (MoneyInput, ThaiDateInput, StatusBadge, DataTable, DocumentLayout, PermissionGate, AsyncState, FormField), shared takes props and never fetches, variants not copies, promote on second use, component ~200 lines.
+
 ## Global rules
 - Prefix responses with `[<emoji> Agent: <name> | <status>]`. Respond concisely.
 - Never revert user changes or run destructive git, filesystem, or database commands without explicit approval.

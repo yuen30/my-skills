@@ -16,3 +16,5 @@ DB access via the project ORM only: no raw SQL (`$queryRaw`, `DB::statement`, `t
 Global: never revert user changes or run destructive git/fs/db commands without explicit approval. Stage only intended scope (never git add -A/.). Never amend or change remotes. Commit/push only after explicit approval. ห้ามแก้ไขหรือลบไฟล์ใด ๆ เองโดยไม่ได้รับการยืนยันจากผู้ใช้ก่อนทุกครั้ง
 
 Thai tax logic (abe-data thai-business.md) and printable documents/reports (abe-framework documents-reports.md): VAT/WHT from masters, tax ID checksum, closed-period guard, Thai-font PDFs, amount in Thai words, tax invoice fields, original/copy prints, large reports as jobs.
+
+OOP and clean code (project-structure oop-clean-code.md): classes/structs with constructor injection, composition over inheritance, value objects, function ~30 / file ~300 lines, max 3 params, max 2 nesting levels, enums not magic strings, no utils/helper grab bags.
