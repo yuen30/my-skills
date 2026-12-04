@@ -2,7 +2,7 @@
   "skills": [
     {
       "name": "abe-data",
-      "files": ["abe-data/SKILL.md", "abe-data/references/drizzle.md", "abe-data/references/eloquent.md", "abe-data/references/prisma.md", "abe-data/references/sqlalchemy.md"]
+      "files": ["abe-data/SKILL.md", "abe-data/references/business-schema.md", "abe-data/references/document-numbers.md", "abe-data/references/drizzle.md", "abe-data/references/eloquent.md", "abe-data/references/prisma.md", "abe-data/references/sqlalchemy.md"]
     },
     {
       "name": "abe-framework",

@@ -21,6 +21,8 @@ Next.js: `abe-framework` covers `node_modules/next/dist/docs`.
 4. For any change touching login, tokens, sessions, redirects, or access control, state the security implication before implementing and flag if it needs explicit user approval.
 5. Verify with the narrowest relevant tests plus a manual check of the affected auth flow; report exactly what was verified.
 
+Audit trail: changes to masters and documents must write the append-only `audit_logs` table (abe-data business-schema.md); check it is written, never updatable/deletable by the app, and never stores secrets.
+
 ## Global rules
 - Prefix responses with `[<emoji> Agent: <name> | <status>]`. Respond concisely.
 - Never revert user changes or run destructive git, filesystem, or database commands without explicit approval.
