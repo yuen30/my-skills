@@ -85,6 +85,14 @@ def parse_stream(lines, parse=parse_persona):
     return parse(result), skills
 
 
+def build_prompt(row, with_stack=False, with_context=False):
+    hint = f"Project stack: {row['stack']}\n\n" if with_stack and row.get("stack") else ""
+    ctx = row.get("context")
+    if with_context and ctx:
+        return f"{hint}Previous assistant message (for context):\n<<<\n{ctx}\n>>>\n\nUser message:\n{row['prompt']}"
+    return hint + row["prompt"]
+
+
 def run_case(prompt, timeout, model, agent=None):
     cwd = tempfile.mkdtemp(prefix="routing-eval-")
     cmd = ["claude", "-p", "--output-format", "stream-json", "--verbose",
@@ -144,6 +152,10 @@ def self_test():
     assert judge_skills(["a", "x"], ["x"]) == "pass" and judge_skills(["a"], ["x"]) == "fail"
     assert judge_skills(["none"], ["x", "none"]) == "pass" and judge_skills(["none"], ["x"]) == "fail"
     assert judge_skills(None, ["x"]) == "unparsed"
+    r = {"prompt": "P", "context": "C", "stack": "S"}
+    assert build_prompt(r) == "P" and build_prompt({"prompt": "P", "context": ""}, False, True) == "P"
+    assert build_prompt(r, False, True) == "Previous assistant message (for context):\n<<<\nC\n>>>\n\nUser message:\nP"
+    assert build_prompt(r, True, True).startswith("Project stack: S\n\nPrevious assistant")
     print("self-test ok")
 
 
@@ -188,6 +200,7 @@ def main():
     ap.add_argument("--timeout", type=int, default=120)
     ap.add_argument("--target", choices=["persona", "skills"], default="persona")
     ap.add_argument("--with-stack", action="store_true", help="prefix each prompt with the case's `stack` field")
+    ap.add_argument("--with-context", action="store_true", help="prepend the row's previous assistant message")
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args()
     if args.self_test:
@@ -213,8 +226,7 @@ def main():
             gots, skills, errors = [], [], 0
             for _ in range(args.runs):
                 try:
-                    hint = f"Project stack: {r['stack']}\n\n" if args.with_stack and r.get("stack") else ""
-                    g, skills = run_case(hint + r["prompt"], args.timeout, args.model, agent)
+                    g, skills = run_case(build_prompt(r, args.with_stack, args.with_context), args.timeout, args.model, agent)
                 except Exception as e:  # boundary: record and continue
                     g, errors = None, errors + 1
                     print(f"  error type={type(e).__name__}")

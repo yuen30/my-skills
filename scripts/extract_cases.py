@@ -42,8 +42,17 @@ def uses(ev):
     return p, s
 
 
+def assistant_text(ev):
+    c = (ev.get("message") or {}).get("content")
+    if isinstance(c, str):
+        return [c] if c.strip() else []
+    return [b["text"] for b in c if isinstance(b, dict) and b.get("type") == "text" and (b.get("text") or "").strip()] \
+        if isinstance(c, list) else []
+
+
 def cases_from_lines(lines, fname):
     cur = None
+    last_text, run, in_run = "", [], False  # last_text = final visible reply of the previous assistant turn
 
     def flush():
         if cur and (cur["personas"] or cur["skills"]):
@@ -59,6 +68,7 @@ def cases_from_lines(lines, fname):
             continue
         t = ev.get("type")
         if t == "user":
+            in_run = False
             txt = user_text(ev)
             if txt is None:
                 continue
@@ -67,11 +77,18 @@ def cases_from_lines(lines, fname):
                 yield out
             cur = {"file": fname, "session_id": ev.get("sessionId"), "timestamp": ev.get("timestamp"),
                    "sidechain": bool(ev.get("isSidechain")), "prompt": txt[:2000],
-                   "personas": [], "skills": []}
-        elif t == "assistant" and cur is not None:
-            p, s = uses(ev)
-            cur["personas"] += p
-            cur["skills"] += s
+                   "context": last_text[-2000:], "personas": [], "skills": []}
+            last_text = ""
+        elif t == "assistant":
+            if not in_run:
+                run, in_run = [], True
+            run += assistant_text(ev)
+            if run:
+                last_text = "\n".join(run)
+            if cur is not None:
+                p, s = uses(ev)
+                cur["personas"] += p
+                cur["skills"] += s
     out = flush()
     if out:
         yield out
@@ -96,6 +113,14 @@ def self_test():
     c = got[0]
     assert c["personas"] == ["boy"] and c["skills"] == ["abe-data", "ci-cd"], c
     assert c["prompt"] == "do thing" and c["session_id"] == "s1" and c["sidechain"] is False
+    lines = [
+        L({"type": "assistant", "message": {"content": [{"type": "text", "text": "Plan: 1) API 2) UI"}]}}),
+        L({"type": "user", "message": {"content": "do 1 and 2"}}),
+        L({"type": "assistant", "message": {"content": [tu("Skill", {"skill": "x"})]}}),
+    ]
+    got = list(cases_from_lines(lines, "f"))
+    assert len(got) == 1 and got[0]["context"].endswith("2) UI"), got
+    assert c["context"] == ""
     print("self-test ok")
 
 
