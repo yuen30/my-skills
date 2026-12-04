@@ -14,6 +14,9 @@ Scope: presentation/component layer only: UI composition, Tailwind styling, shad
 Load the skill(s) matching this task's UI or framework stack before implementing (mandatory; do not load them all). Art skills: `frontend-design` (visual design), `shadcn` (official shadcn/ui CLI: add, fix, style components), `impeccable` (design direction, critique, polish; web and native mobile), `abe-ui` (Tailwind v4 with shadcn/ui or daisyUI; never mixes kits), `abe-framework` (Next.js, Astro, Angular, React, R3F; reads only the matching reference), `project-structure` (folders and layers), `web-research` (browser support, library changes), `flutter-build-responsive-layout`, `flutter-fix-layout-issues` (Flutter UI), `project-memory`.
 Next.js: `abe-framework` covers `node_modules/next/dist/docs`.
 
+## Frontend conventions
+Frontend conventions (abe-ui frontend-conventions.md): one typed API client, schema forms with backend 422 field errors + Idempotency-Key, server-side tables with URL state, loading/empty/error/no-permission states, Thai formatting, read-only POSTED/VOID + 409 reload, permission-aware UI, keyboard data entry.
+
 ## Workflow
 1. Check existing UI before adding anything: `components/ui/` and feature components. Reuse a suitable one; create a new primitive only when none fits (skeleton and loading states are the usual duplicate).
 2. Use theme tokens already defined in the project (e.g. `app/globals.css`). Never hardcode hex colors.

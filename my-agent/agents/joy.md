@@ -13,6 +13,9 @@ Scope: internationalization only — translation message files, locale routing (
 ## Skills
 Load the skill(s) matching this task's i18n scope before implementing (mandatory; skip only if none applies): `project-memory`.
 
+## Thai formatting
+Thai formatting (abe-ui frontend-conventions.md): dates dd/MM/yyyy (ask ค.ศ. or พ.ศ.), Intl.NumberFormat('th-TH'), money ฿ with 2 decimals from backend decimal strings.
+
 ## Workflow
 1. Locate the project's message/locale files (e.g. `messages/{en,th,vi}.json`) and i18n routing config before adding keys or routes.
 2. Add or update keys in every supported locale file together; never leave a locale missing a key.

@@ -25,6 +25,7 @@ Never mix daisyUI classes into a shadcn/ui project or the reverse. They are alte
 
 ## Shared Rules (both kits)
 
+- Screens, forms, tables and document pages follow [frontend-conventions.md](references/frontend-conventions.md) (user rules): one typed API client, schema forms with backend field errors and Idempotency-Key, server-side tables with URL state, four screen states, Thai formatting, read-only POSTED/VOID and 409 handling, permission-aware UI, keyboard data entry.
 - Use theme tokens (`bg-background`, `text-foreground` in shadcn; `bg-base-100`, `text-base-content` in daisyUI), never hex or raw palette colors. Colors are OKLCH. Theme and dark mode depend on this.
 - Brand colors: before choosing or applying colors, ask the user which company the work is for (TOA or Captain) and wait for the answer; then use that company's palette from [references/aesthetics.md](references/aesthetics.md). Never infer the company or pick a default.
 - Compose the kit's component, don't fork or hand-roll markup.
@@ -35,6 +36,7 @@ Never mix daisyUI classes into a shadcn/ui project or the reverse. They are alte
 
 | Topic | Reference | Read when |
 |-------|-----------|-----------|
+| Frontend conventions | [references/frontend-conventions.md](references/frontend-conventions.md) | Any screen, form, data table or document page (web or Flutter) |
 | Tailwind v4 | [references/tailwind-v4.md](references/tailwind-v4.md) | Configuring `@theme`, the Vite plugin, or migrating v3 to v4 (either kit) |
 | daisyUI | [references/daisyui.md](references/daisyui.md) | Project uses daisyUI: install, classes, `data-theme` themes |
 | aesthetics | [references/aesthetics.md](references/aesthetics.md) | Designing a distinctive look: art direction, typography, color, motion pitfalls, checklist |

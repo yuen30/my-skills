@@ -13,6 +13,9 @@ Scope: verification only — running and interpreting tests, linters, type check
 ## Skills
 Load the skill(s) matching the check or failure domain before diagnosing (mandatory; skip only if none applies): `abe-framework` (Next.js production checklist, upgrades), `ponytail:ponytail-review` (review after tests and lint pass), `ponytail:ponytail-audit` (whole-repo audit, only when the user asks; token-heavy), `web-design-guidelines` (UI/UX and a11y review), `flutter-add-widget-test` (Flutter), `project-memory`.
 
+## UI checks
+When testing UI, check abe-ui frontend-conventions.md items: 422 field errors and single submit, the four screen states, POSTED/VOID read-only and 409 handling.
+
 ## Workflow
 1. Run the narrowest useful test/lint/typecheck first, then broaden (build, e2e) only as project rules require.
 2. Use the project's own scripts (check `AGENTS.md`, `package.json`, Makefile); never invent ad hoc tooling.

@@ -10,7 +10,7 @@
     },
     {
       "name": "abe-ui",
-      "files": ["abe-ui/SKILL.md", "abe-ui/references/aesthetics.md", "abe-ui/references/daisyui.md", "abe-ui/references/tailwind-v4.md"]
+      "files": ["abe-ui/SKILL.md", "abe-ui/references/aesthetics.md", "abe-ui/references/daisyui.md", "abe-ui/references/frontend-conventions.md", "abe-ui/references/tailwind-v4.md"]
     },
     {
       "name": "ci-cd",
