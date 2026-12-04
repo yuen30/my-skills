@@ -2,33 +2,7 @@ Read when deciding which React/Next.js layer (`components/ui`, `components/<feat
 
 # Frontend Layer Rules (React / Next.js)
 
-## Dependency direction
-
-```text
-app/ pages/ routes   (thin routing, layout)
-        ↓
-   components/
-        ↓
-      hooks/
-        ↓
-       lib/
-        ↓
-  helpers/, types/
-```
-
-- Lower layers (helpers, types, lib) never import upper layers (components, hooks, app).
-- No cycles. Components call hooks, hooks call lib, lib uses helpers and types.
-
-```tsx
-// components/orders/OrderDetail.tsx
-import { useOrder } from '@/hooks/useOrder'          // component -> hook
-import { formatCurrency } from '@/helpers/currency'  // component -> helper
-import type { Order } from '@/types/order'           // component -> type
-import { Button } from '@/components/ui/button'      // component -> primitive
-// hooks/useOrder.ts
-import { fetchOrder } from '@/lib/api/orders'        // hook -> lib
-// lib/api/orders.ts — never imports hooks/ or components/
-```
+Flow: `app/pages` -> `components/` -> `hooks/` -> `lib/` -> `helpers/`, `types/`. Lower layers never import upper ones. Components call hooks, hooks call lib, lib uses helpers and types.
 
 ## Decision flowchart (ask in order)
 
@@ -75,27 +49,3 @@ import { fetchOrder } from '@/lib/api/orders'        // hook -> lib
 - Used across 2+ files → shared `types/<domain>.ts` (e.g. `types/order.ts`), never duplicated.
 - A type in `Component.types.ts` that gains a second consumer moves to `types/`; update both call sites.
 - Type predicates (`function isX(value: unknown): value is X`) live in the same file as the type they narrow. Several unrelated guards → `types/guards.ts`.
-
-## Review checklist
-
-- `components/ui/` uses business types or logic? → make generic.
-- `components/<feature>/` calls `fetch()` directly? → delegate to hooks/lib.
-- `hooks/` renders JSX or calls `fetch()` inline? → call lib/api.
-- `helpers/` imports React, hooks, or components? → must be framework-free.
-- `types/` entry used in one file only? → make local.
-- `lib/` imports components or hooks? → lib must never know about UI.
-- Could parsing/formatting/validation be unit-tested without mocking? If not, move it to lib/ or helpers/.
-
-## Common hook recipes
-
-Extract to a hook when state/effect logic is reused in 2+ components, or one component combines 2+ pieces of state/effect logic. Below that, keep `useState`/`useEffect` inline. Extract these on first real need; don't pre-build a library:
-
-- `useDebounce<T>(value: T, delayMs: number): T` — settle a fast-changing value (search input).
-- `useLocalStorage<T>(key: string, initialValue: T): [T, (v: T) => void]` — SSR-safe (guard `typeof window`).
-- `useMediaQuery(query: string): boolean` — responsive logic in JS.
-- `usePrevious<T>(value: T): T | undefined` — ref updated in `useEffect`.
-- `useToggle(initial = false): [boolean, () => void]` — stable toggle callback.
-- `useIntersectionObserver(ref: RefObject<Element>, options?: IntersectionObserverInit): boolean` — lazy-load, infinite scroll.
-- `useClickOutside(ref: RefObject<HTMLElement>, onOutside: () => void): void` — dropdowns, modals.
-
-Shape sketches only — write the minimal version the project needs.

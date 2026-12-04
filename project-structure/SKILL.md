@@ -21,14 +21,12 @@ Decide where new code, files, and folders belong, and review existing layering. 
 | `vite.config.*` + `react`, no `next` | [frontend-layers.md](references/frontend-layers.md) |
 | `go.mod` requiring `github.com/gofiber/fiber` | [go-fiber.md](references/go-fiber.md) |
 | pnpm/turbo/bun workspace with a Next.js app plus `services/` Go modules and `shared/common/` | [monorepo-nextjs-go.md](references/monorepo-nextjs-go.md) |
-| `manage.py` | [django.md](references/django.md) |
-| `__manifest__.py` | [odoo.md](references/odoo.md) |
-| `hooks.py` + `modules.txt` (Frappe app) | [frappe.md](references/frappe.md) |
-| `astro.config.*` | [astro.md](references/astro.md) |
+
+Odoo (`__manifest__.py`): files in the manifest `data` list load in order; security CSV/XML before views that reference its groups.
 
 Reviewing or splitting a fat React/Next.js component: also read [frontend-smells-and-refactor.md](references/frontend-smells-and-refactor.md).
 
-No marker matches: apply only the universal rules below.
+Other stacks (Django, Odoo, Frappe, Astro, ...): no reference; follow the universal rules below plus the framework's defaults.
 
 ## Universal rules
 
@@ -71,25 +69,3 @@ Composition Root -> concrete implementations
 - Single source of truth for each type/contract; never redefine the same shape in two files.
 - Follow the project's ID convention; when starting a new project without one, ULID is the preferred default unless an external contract mandates otherwise.
 - Follow the stack's file naming (e.g. snake_case `*_controller.go` in Go, `test_*.py` in Python, one file per model/table) as described in the matching reference.
-
-### Review checklist
-
-- Does each module have one clear owner and responsibility?
-- Are business rules outside UI, routes, controllers, and persistence adapters?
-- Do dependencies point inward without cycles?
-- Are shared folders justified by multiple consumers?
-- Are framework, ORM, and vendor types mapped at boundaries?
-- Can Domain and Application behavior be tested without a framework, DB, or network?
-- Is config read once at startup, not inside handlers?
-
-### Top smells
-
-- Business logic inline in UI/JSX, controllers, or route handlers.
-- Direct `fetch`/DB/vendor call from presentation code instead of an adapter or service.
-- "Pure" helper importing React, hooks, ORM, or network clients.
-- Generic UI primitive importing business types.
-- Same type or rule defined in several places.
-- Duplicated infra client (MQ, DB, config) per service instead of shared.
-- Raw ORM/vendor objects leaking past the Infrastructure boundary.
-- Over-engineering: full layered split for plain CRUD with no business rules.
-- Fat module (component > ~150-200 lines, controller doing several use cases): split by layer.

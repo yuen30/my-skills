@@ -11,7 +11,7 @@ One skill for every supported framework. Detect the stack, then read ONLY the ma
 
 | Marker in the project | Read |
 |---|---|
-| `next.config.*` or `"next"` dependency | [nextjs.md](references/nextjs.md), plus the `nextjs-*.md` file for the task |
+| `next.config.*` or `"next"` dependency | the `nextjs-*.md` file for the task (routing below) |
 | `astro.config.*` / `.astro` files | [astro.md](references/astro.md) |
 | `go.mod` requiring `github.com/gofiber/fiber` | [go-fiber.md](references/go-fiber.md) |
 | `artisan` / `laravel/framework` in composer.json | [laravel.md](references/laravel.md) |
@@ -29,22 +29,13 @@ Monorepos: detect per app/package from the file being changed, not from the repo
 - Don't mix legacy and new patterns of a major version. Follow the patterns of the installed version and the project's existing conventions; don't force a migration that was not asked for.
 - Run the repository-defined checks (typecheck, lint, tests, build) and report anything unverified.
 
-## Sibling skills
-
-- `project-structure` — where files and folders go (layout, layering) for every stack.
-- `abe-ui` — UI kit work: Tailwind v4, shadcn/ui, daisyUI.
-- `web-research` — current facts, release notes, error fixes from the web.
-- `abe-data` — Prisma, Drizzle, Eloquent, SQLAlchemy for schema, migrations and queries.
-
 ## Reference routing
 
 | File | Read when |
 |---|---|
-| [nextjs.md](references/nextjs.md) | Any Next.js work (entry point, shared Next.js rules) |
-| [nextjs-ai-agents.md](references/nextjs-ai-agents.md) | Before code changes; creating, inspecting, debugging or reviewing a Next.js project; `nextjs-agent-rules` block |
-| [nextjs-data-security.md](references/nextjs-data-security.md) | Authn/authz, Server Actions, Route Handlers, env vars, caching, CSP, data exposure |
+| [nextjs-ai-agents.md](references/nextjs-ai-agents.md) | Project has a `nextjs-agent-rules` block (never edit inside markers) |
+| [nextjs-data-security.md](references/nextjs-data-security.md) | Authn/authz, Server Actions, Route Handlers, env vars, caching, CSP, data exposure; pre-ship Verified/Not verified labels |
 | [nextjs-pages-router.md](references/nextjs-pages-router.md) | App uses `pages/`, getServerSideProps, API Routes, `_app`/`_document`, or router migration |
-| [nextjs-production-checklist.md](references/nextjs-production-checklist.md) | Preparing a Next.js app to ship |
 | [nextjs-upgrading.md](references/nextjs-upgrading.md) | Next.js/React major bump, codemods, upgrade breakage |
 | [astro.md](references/astro.md) | Any Astro work (iron laws, anti-patterns, quick reference) |
 | [go-fiber.md](references/go-fiber.md) | Go Fiber v3 code or v2 to v3 migration |

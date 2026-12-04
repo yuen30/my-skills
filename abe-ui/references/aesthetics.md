@@ -21,25 +21,29 @@ Scope: this applies to new or marketing/brand surfaces. In an existing product, 
 | Evenly-distributed pastel palettes | Timid, forgettable |
 | Generic hero + 3-column features layout | Template aesthetic |
 
-## Design thinking (before coding)
-
-1. **Context:** purpose, audience (what they expect and don't), constraints (framework, performance, accessibility).
-2. **Commit to a BOLD direction.** Pick an extreme and commit fully: brutally minimal, maximalist chaos, retro-futuristic, organic/natural, luxury/refined, playful/toy-like, editorial/magazine, brutalist/raw, art deco/geometric, soft/pastel, industrial/utilitarian, cyberpunk/glitch.
-3. **ONE signature element:** a dramatic typographic moment, an unexpected color combination, a surprising interaction, an unconventional layout, or a distinctive texture.
-
-Match implementation to vision: maximalist means elaborate code and layered effects; minimalist means restraint, precision, few elements done perfectly; editorial means a strong type system and grid; brutalist means raw HTML and intentional ugliness.
-
 ## Typography
 
-- NEVER default to Inter, Roboto, Arial, system-ui. ALWAYS pair a distinctive display font with a refined body font. Vary choices between projects.
-- Pairings as direction, not defaults: Playfair Display + Source Serif 4 (editorial luxury), Clash Display + Satoshi (bold geometric), Space Mono + JetBrains Mono (retro-technical).
-- Define fonts as tokens (`--font-display`, `--font-body` via `@theme`), not per-component.
-- Dramatic scale makes hierarchy: hero `clamp(3rem, 8vw, 8rem)`, weight 900, line-height 0.9, tracking -0.03em; section `clamp(2rem, 4vw, 4rem)`, 700, 1.1; body `clamp(1rem, 1.2vw, 1.25rem)`, 1.6.
-- Load web fonts with `font-display: swap` and subset; limit weights (CLS/LCP). For Thai content pick a font that has Thai glyphs (e.g. Noto Sans Thai, IBM Plex Sans Thai, Prompt, Sarabun) and test line-height.
+- Pair a distinctive display font with a refined body font; vary between projects. Define as tokens (`--font-display`, `--font-body` in `@theme`).
+- Load web fonts with `font-display: swap`, subset, few weights (CLS/LCP). For Thai pick a font with Thai glyphs (Noto Sans Thai, IBM Plex Sans Thai, Prompt, Sarabun) and test line-height.
 
-## Color & theme
+## Color
 
-- Commit to a cohesive palette. Dominant colors with ONE sharp accent beat timid evenly-distributed palettes. Alternate light and dark across projects.
-- Bold example: near-black bg, slightly lighter surface, off-white text, muted gray text, one hot accent (orange-red). Refined example: cream bg, white surface, near-black text, one deep red accent, warm border.
-- Define the palette as theme tokens in OKLCH (see theming.md / tailwind-v4.md), never hex literals in components or CSS.
-- Accessibility: text 4.5:1, large text/UI 3:1 on every surface, including muted text and accent-on-surface. Boldness never justifies failing contrast.
+- Dominant colors with ONE sharp accent beat evenly-distributed palettes.
+- Contrast: text 4.5:1, large text/UI 3:1 on every surface, including muted text and accent-on-surface. Boldness never justifies failing contrast.
+- Gradients/overlays use `color-mix()` on tokens so dark mode and themes still work. Keep text contrast over gradients and images; decoration is `aria-hidden`/CSS background, never content.
+
+## Motion and layout pitfalls
+
+- Respect reduced motion: wrap non-essential motion in `@media (prefers-reduced-motion: no-preference)` or use `motion-safe:`/`motion-reduce:`. No autoplay motion over 5s that cannot be paused.
+- Animate only `transform` and `opacity`. Don't hide content behind a reveal that never fires without JS; keep the LCP element visible fast.
+- `100vw` causes a horizontal scrollbar: use `overflow-x: clip` on the parent. Use `min-h-dvh`, not `100vh`, on mobile.
+- Asymmetry/overlap must collapse to one column on small screens; DOM order must match reading order.
+- `backdrop-filter` and large blurs are costly: few surfaces, never on scrolling lists.
+
+## Checklist before delivering
+
+- Clear, BOLD direction with ONE unforgettable visual moment, different from the last thing generated?
+- Typography distinctive (not Inter/Roboto); palette intentional (not generic purple gradient)?
+- Background creates atmosphere (not plain white); layout has spatial interest and works on mobile?
+- Motion orchestrated, reduced-motion respected?
+- Contrast and focus states pass in light and dark?

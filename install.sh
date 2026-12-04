@@ -105,11 +105,30 @@ if [ -d "$SCRIPT_DIR/my-agent/agents-disabled" ]; then
   done
 fi
 
+# --- 4. Slash commands (repo my-agent/commands -> ~/.claude/commands/), non-destructive ---
+# Create if missing; leave identical files; never overwrite a differing live file.
+command_count=0
+if [ -d "$SCRIPT_DIR/my-agent/commands" ]; then
+  mkdir -p "$HOME/.claude/commands"
+  for cmd_md in "$SCRIPT_DIR"/my-agent/commands/*.md; do
+    [ -e "$cmd_md" ] || continue
+    name="$(basename "$cmd_md")"
+    live="$HOME/.claude/commands/$name"
+    if [ ! -e "$live" ]; then
+      cp "$cmd_md" "$live"
+      command_count=$((command_count + 1))
+    elif ! cmp -s "$cmd_md" "$live"; then
+      echo "skip $name (differs)"
+    fi
+  done
+fi
+
 echo "Restore complete:"
 echo "  - Skills copied to $CANON_DEST and symlinked from $SKILLS_DEST: $skill_count"
 echo "  - Old skills pruned from both locations: $pruned"
 echo "  - Agent files copied to $AGENTS_DEST: $agent_count"
 echo "  - Parked personas copied to ~/.claude/agents-disabled: $parked_count"
+echo "  - Commands copied to ~/.claude/commands: $command_count"
 
 bash "$SCRIPT_DIR/my-agent/scripts/restore_personas.sh"
 

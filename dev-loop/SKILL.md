@@ -7,19 +7,7 @@ description: Runs a plan→code→review→test→report loop for a feature, bug
 
 Boss never edits code. Boss plans, delegates via Task, and reports. Track the status line on every step: `[👑 Agent: Boss | dev-loop | round N/3 | step]`.
 
-## Personas
-
-| Layer | Persona |
-|---|---|
-| UI | Art |
-| Backend / business logic | Boy |
-| Database | Keng |
-| i18n | Joy |
-| Auth / secrets | Safe |
-| Infra / CI / Docker | Oat |
-| ETL / analytics | Poo |
-| Tests, lint, typecheck, build | Toey |
-| Issue report (only when asked) | Note |
+Pick personas by scope from `my-agent/PERSONAS_TABLE.md` (repo path).
 
 ## 1. Plan (Boss)
 

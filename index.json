@@ -6,15 +6,15 @@
     },
     {
       "name": "abe-framework",
-      "files": ["abe-framework/SKILL.md", "abe-framework/references/astro.md", "abe-framework/references/filament.md", "abe-framework/references/go-fiber.md", "abe-framework/references/laravel.md", "abe-framework/references/nextjs-ai-agents.md", "abe-framework/references/nextjs-data-security.md", "abe-framework/references/nextjs-pages-router.md", "abe-framework/references/nextjs-production-checklist.md", "abe-framework/references/nextjs-upgrading.md", "abe-framework/references/nextjs.md"]
+      "files": ["abe-framework/SKILL.md", "abe-framework/references/astro.md", "abe-framework/references/filament.md", "abe-framework/references/go-fiber.md", "abe-framework/references/laravel.md", "abe-framework/references/nextjs-ai-agents.md", "abe-framework/references/nextjs-data-security.md", "abe-framework/references/nextjs-pages-router.md", "abe-framework/references/nextjs-upgrading.md"]
     },
     {
       "name": "abe-ui",
-      "files": ["abe-ui/SKILL.md", "abe-ui/references/aesthetics-motion-layout.md", "abe-ui/references/aesthetics.md", "abe-ui/references/daisyui.md", "abe-ui/references/dark-mode.md", "abe-ui/references/tailwind-v4.md", "abe-ui/references/theming.md"]
+      "files": ["abe-ui/SKILL.md", "abe-ui/references/aesthetics.md", "abe-ui/references/daisyui.md", "abe-ui/references/dark-mode.md", "abe-ui/references/tailwind-v4.md", "abe-ui/references/theming.md"]
     },
     {
       "name": "ci-cd",
-      "files": ["ci-cd/SKILL.md", "ci-cd/references/bitbucket.md", "ci-cd/references/github-key-patterns.md", "ci-cd/references/github-production-pipeline.md", "ci-cd/references/github-workflow-template.md"]
+      "files": ["ci-cd/SKILL.md", "ci-cd/references/bitbucket.md", "ci-cd/references/github-production-pipeline.md", "ci-cd/references/github-workflow-template.md"]
     },
     {
       "name": "dev-loop",
@@ -30,11 +30,7 @@
     },
     {
       "name": "project-structure",
-      "files": ["project-structure/SKILL.md", "project-structure/references/astro.md", "project-structure/references/django.md", "project-structure/references/frappe.md", "project-structure/references/frontend-layers.md", "project-structure/references/frontend-smells-and-refactor.md", "project-structure/references/go-fiber.md", "project-structure/references/monorepo-nextjs-go.md", "project-structure/references/nextjs.md", "project-structure/references/odoo.md"]
-    },
-    {
-      "name": "ship",
-      "files": ["ship/SKILL.md", "ship/references/restore.md"]
+      "files": ["project-structure/SKILL.md", "project-structure/references/frontend-layers.md", "project-structure/references/frontend-smells-and-refactor.md", "project-structure/references/go-fiber.md", "project-structure/references/monorepo-nextjs-go.md", "project-structure/references/nextjs.md"]
     },
     {
       "name": "web-research",

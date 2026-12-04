@@ -8,6 +8,6 @@ Docs: https://ui.shadcn.com/docs/dark-mode
 - Use `defaultTheme="system"` with `enableSystem`.
 - Next.js: put `suppressHydrationWarning` on `<html>` and mount `ThemeProvider` in the root layout; otherwise hydration warnings and flash of wrong theme.
 - Never read the theme during SSR/first render to pick UI (icons, labels). `useTheme()` is `undefined` until mounted; guard with a mounted check or CSS (`dark:hidden`).
-- Style through tokens (`bg-background`), so `.dark` variables do the work. Avoid per-component `dark:bg-neutral-900` overrides.
+- Let `.dark` token variables do the work; avoid per-component `dark:bg-neutral-900` overrides.
 - Every token set in `:root` needs a `.dark` counterpart (see theming.md), and check contrast in both.
-- daisyUI projects do not use this; they use `data-theme` (see daisyui.md).
+- shadcn uses the `.dark` class + `@custom-variant dark`. daisyUI uses `data-theme` instead: no `.dark` class, and `dark:` utilities do not follow `data-theme` unless you add a matching `@custom-variant`; prefer theme tokens there.

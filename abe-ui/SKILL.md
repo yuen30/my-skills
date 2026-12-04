@@ -25,26 +25,10 @@ Never mix daisyUI classes into a shadcn/ui project or the reverse. They are alte
 
 ## Shared Rules (both kits)
 
-- **CSS-first Tailwind v4**: configure with `@import "tailwindcss"` plus `@theme`/`@plugin` in CSS; no `tailwind.config.js` (details in the Tailwind v4 reference).
-- Use theme tokens (`bg-background`, `text-foreground` in shadcn; `bg-base-100`, `text-base-content` in daisyUI), not hardcoded colors, so theme and dark mode keep working.
-- Prefer the kit's component over hand-rolled markup; compose, don't fork.
+- Use theme tokens (`bg-background`, `text-foreground` in shadcn; `bg-base-100`, `text-base-content` in daisyUI), never hex or raw palette colors. Colors are OKLCH. Theme and dark mode depend on this.
+- Compose the kit's component, don't fork or hand-roll markup. shadcn: edit `components/ui/` directly; use `cn()` (clsx + twMerge) for conditional classes.
 - Accessibility is not automatic: check roles, `aria-*`, focus and keyboard behavior on interactive parts.
 - Confirm installed versions (`npm ls tailwindcss daisyui`) before using version-specific syntax.
-- Design direction/aesthetics (distinctive look, typography, color, motion): [references/aesthetics.md](references/aesthetics.md).
-
-## shadcn/ui Rules
-
-- Components are copied into the project (open code); edit `components/ui/` directly and prefer shadcn components over building from scratch.
-- Use `cn()` for conditional classes:
-
-```ts
-// lib/utils.ts
-import { clsx, type ClassValue } from "clsx"
-import { twMerge } from "tailwind-merge"
-export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs))
-```
-
-- Add components with `npx shadcn@latest add <name>`.
 
 ## Where to Read More
 
@@ -54,5 +38,4 @@ export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs))
 | daisyUI | [references/daisyui.md](references/daisyui.md) | Project uses daisyUI: install, classes, `data-theme` themes |
 | shadcn theming | [references/theming.md](references/theming.md) | Changing colors, OKLCH variables, `@theme inline`, creating themes |
 | shadcn dark mode | [references/dark-mode.md](references/dark-mode.md) | Wiring dark mode / next-themes |
-| aesthetics | [references/aesthetics.md](references/aesthetics.md) | Designing a distinctive look: art direction, typography, color |
-| aesthetics (motion, layout) | [references/aesthetics-motion-layout.md](references/aesthetics-motion-layout.md) | Motion, spatial composition, backgrounds, final design checklist |
+| aesthetics | [references/aesthetics.md](references/aesthetics.md) | Designing a distinctive look: art direction, typography, color, motion pitfalls, checklist |

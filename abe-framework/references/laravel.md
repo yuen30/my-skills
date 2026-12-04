@@ -6,11 +6,8 @@ Never rely on memorized version behavior. Detect the installed major, then deriv
 
 ## Detect version / docs
 
-- `php artisan --version` (runtime), `composer show laravel/framework | grep versions`; `composer.json` shows only the constraint. Check `php -v` against the major's PHP requirement.
-- Support/PHP-version table: `https://laravel.com/docs/<major>.x/releases#support-policy` (not kept here; it goes stale).
-- Docs repo `https://github.com/laravel/docs`, one branch per major (`13.x`, `12.x`, ...). Raw file: `https://raw.githubusercontent.com/laravel/docs/<major>.x/<file>.md`. Rendered: `https://laravel.com/docs/<major>.x/<page>`.
-- Breaking changes for an upgrade: diff `upgrade.md` between branches, e.g. `git diff origin/12.x origin/13.x -- upgrade.md` in a shallow clone (`git clone --branch 13.x --depth 1 ...` into a temp dir), or read the "Upgrading To N.0" section. Laravel Boost (if installed) has an upgrade slash command.
-- If the installed major is not 13, the section below does not apply; derive fresh.
+- `composer show laravel/framework | grep versions` (installed; composer.json has only the constraint). Docs: `https://laravel.com/docs/<major>.x/<page>`; upgrade diff: `upgrade.md` between `laravel/docs` branches.
+- If the installed major is not 13, the 12 -> 13 section does not apply; derive fresh.
 
 ## Layering conventions (project)
 
@@ -31,16 +28,4 @@ Breaking changes:
 - High: `VerifyCsrfToken` renamed `Illuminate\Foundation\Http\Middleware\PreventRequestForgery` (old class is a deprecated alias) and adds `Sec-Fetch-Site` origin verification. Update references and `validateCsrfTokens(...)` calls to `preventRequestForgery(...)`.
 - Medium: `cache.serializable_classes` defaults to `false` (anti-deserialization hardening). If the app caches PHP objects, allow-list them explicitly.
 - Medium: MySQL/MariaDB `upsert()` throws `InvalidArgumentException` when `uniqueBy` is empty.
-- Low (grep before upgrade):
-  - Default cache/session-cookie prefix is hyphenated; set `CACHE_PREFIX`/`REDIS_PREFIX`/`SESSION_COOKIE` explicitly to avoid invalidation on deploy.
-  - `session.serialization` defaults to `json` in fresh skeletons; switching an existing app from `php` invalidates all sessions.
-  - `Container::call()` respects nullable class param defaults (resolves `null`).
-  - MySQL `DELETE ... JOIN` compiles `ORDER BY`/`LIMIT`; can raise `QueryException`.
-  - Domain-scoped routes match before non-domain routes.
-  - `QueueBusy->connection` renamed `connectionName`; `JobAttempted->exceptionOccurred` replaced by `->exception`.
-  - `Queue` contract gained `pendingSize`, `delayedSize`, `reservedSize`, `creationTimeOfOldestPendingJob`; implement on custom drivers. Custom cache stores need `touch($key, $seconds)`.
-  - Model instantiation during `boot()`/`boot*()` throws `LogicException`.
-  - Polymorphic pivot table inference with custom pivot classes pluralizes; set `$table` explicitly.
-  - `Manager::extend()` closures are bound to the manager (`$this` changed).
-  - Password-reset mail subject changed; fix string-matching tests/translations.
-  - `symfony/polyfill-php85` may define global `array_first()`/`array_last()` on PHP < 8.5; check conflicts with `laravel/helpers`.
+- Medium: default cache/session-cookie prefix is hyphenated; set `CACHE_PREFIX`/`REDIS_PREFIX`/`SESSION_COOKIE` explicitly or sessions and cache are invalidated on deploy.

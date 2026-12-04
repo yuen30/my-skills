@@ -38,16 +38,9 @@ project-root/
 
 Duplicate folders: the source template lists both `lib/helpers/` + `helpers/` and `lib/types/` + `types/`. Pick one location per project (follow whichever the repo already uses) and never define the same type or helper in both.
 
-## Webapp layers
+## Webapp
 
-| Layer | Path | Rules |
-|---|---|---|
-| Presentation | `app/`, `components/` | Routes validate boundary input, invoke a hook/action, pass result to a component. Pages are server by default; `"use client"` at smallest scope. Route Handlers: parse, call adapter, map, return. Components take data via props, never call adapters, no business rules. `components/ui/` has no logic. |
-| Application | `hooks/`, `lib/auth/`, `lib/api/adapters/` | Hooks fetch via adapter and manage UI state. Adapters own fetch/mutation, normalization, error mapping. Mock and real adapters must be behavior-equivalent. |
-| Domain | `lib/helpers/`, `types/` | Pure functions; shared contracts, DTOs, schemas. No framework, ORM, HTTP. No dependency on outer layers. |
-| Server-only | `auth.ts`, `lib/auth/*` | Secrets, credentials, unrestricted backend responses. Never passed to Client Components. |
-
-Dependency: `app → components → hooks/lib`. Adapter selection happens once:
+Adapter selection happens once:
 
 ```ts
 // lib/api/client.ts
@@ -68,20 +61,3 @@ Routing: all user-facing routes carry the locale prefix; preserve locale in link
   - `models/` — entities referenced across multiple services only; service-specific models stay in the service. Domain error types (`ValidationError`, `NotFoundError`) live here.
 - Never duplicate config loaders, MQ clients, or DB stores per service.
 - No DB writes except via `shared/common/store`; no SFTP except via `sftpclient`; no MQ except via `mq`.
-
-## Errors across boundaries
-
-Domain defines typed errors → Application maps them to use-case errors (code, message, status) → the webapp adapter translates error codes into typed client errors.
-
-## Rules summary
-
-| Rule | Location |
-|---|---|
-| Locale-prefixed routes | `app/[locale]/...` |
-| API adapters | `lib/api/adapters/{mock,real}` |
-| Cross-cutting infra | `shared/common/{config,mq,sftpclient,store,...}` |
-| Service wiring | `services/<name>/internal/app/` |
-| Secrets | `.env.local` (gitignored); `.env.example` committed |
-| Primary keys | ULID unless an external contract mandates otherwise |
-| Forbidden | TypeScript `any`, duplicate MQ/DB clients |
-| Dependency direction | Presentation → Application → Domain ← Infrastructure |

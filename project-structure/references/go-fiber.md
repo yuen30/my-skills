@@ -45,11 +45,3 @@ database/
 ## When NOT to split
 
 Plain CRUD / master-data entities with no business rules get no application/infrastructure package: use the generic reflective `CRUDController[T]` engine directly. Reserve the full split for features with real business rules (approval workflows, imports, auth, generators, shared policies).
-
-## Review checklist
-
-- Does any controller import the ORM or contain business rules?
-- Does `application/` import GORM, Fiber, or vendor types?
-- Is the ORM imported anywhere other than `infrastructure/<orm>_repository.go` (and `models/`, `database/`)?
-- Do repositories return DTOs and map vendor errors to sentinels?
-- Is a plain CRUD entity over-engineered with a full split?

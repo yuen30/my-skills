@@ -5,80 +5,43 @@ description: "CI/CD pipelines that build Docker images, push to AWS ECR and depl
 
 # CI/CD (AWS ECR + EC2/ECS)
 
-Pipeline pattern for building Docker images, pushing to AWS ECR, deploying to EC2 (SSH) or ECS (service update), with smoke testing, multi-service ordering and automatic rollback. Same shape on GitHub Actions and Bitbucket Pipelines.
+Build Docker images, push to AWS ECR, deploy to EC2 (SSH) or ECS (service update), with smoke test, multi-service ordering and automatic rollback. Same shape on GitHub Actions and Bitbucket Pipelines.
 
 ## 1. Detect the provider
 
 | Found in repo | Read |
 |---|---|
 | `.github/workflows/` | GitHub files below |
-| `bitbucket-pipelines.yml` | [references/bitbucket.md](references/bitbucket.md) (includes Bitbucket vs GitHub Actions comparison) |
+| `bitbucket-pipelines.yml` | [references/bitbucket.md](references/bitbucket.md) |
 
 GitHub references:
-- [references/github-workflow-template.md](references/github-workflow-template.md) - read when writing or editing the full build/push/deploy workflow YAML.
-- [references/github-key-patterns.md](references/github-key-patterns.md) - read for smoke tests, credential cleanup, env files, multi-service ordering, concurrency, image tagging, or blue-green rollback.
-- [references/github-production-pipeline.md](references/github-production-pipeline.md) - read for config validation, selective/matrix builds with registry cache, dependency-gated jobs, deploy diagnostics, or post-deploy verification.
+- [references/github-workflow-template.md](references/github-workflow-template.md) - the one full workflow YAML: build/push, smoke test, blue-green deploy, rollback, concurrency, tagging. Read when writing or editing it.
+- [references/github-production-pipeline.md](references/github-production-pipeline.md) - read for selective builds (all-zero `before` SHA) or dependency-gated jobs where a skipped matrix job must count as success.
 
-## 2. Pipeline architecture (provider-agnostic)
+## 2. Secrets and credentials
 
-```
-Push to dev branch
-│
-├── Job 1: build-and-push
-│   ├── Checkout code
-│   ├── Configure AWS credentials
-│   ├── Login to ECR
-│   └── Build + push Docker images (webapp, watcher, download, generate, upload)
-│
-├── Job 2: deploy (needs: build-and-push)
-│   ├── EC2: SSH, pull new images  |  ECS: update service with new image
-│   ├── Smoke test (health check)
-│   ├── Deploy RabbitMQ
-│   ├── Deploy microservices (watcher, download, generate, upload)
-│   ├── Deploy webapp (production)
-│   └── Cleanup old images
-│
-└── Job 3: rollback (if deploy fails)
-    ├── EC2: SSH, restart with previous image  |  ECS: redeploy previous task definition
-    └── Bitbucket: also exposed as a custom manual pipeline
+- Secrets encrypted (GitHub Secrets; Bitbucket variables marked "Secured"); non-secret config as plain variables.
+- Never write AWS credentials to a fixed host path (`~/.aws/credentials` persists between runs). Use a throwaway file and remove it on exit:
+
+```bash
+export AWS_SHARED_CREDENTIALS_FILE="$(mktemp)"
+chmod 600 "${AWS_SHARED_CREDENTIALS_FILE}"
+trap 'rm -f "${AWS_SHARED_CREDENTIALS_FILE}" "${ENV_FILE:-}"' EXIT
 ```
 
-## 3. Required secrets and variables
+- App secrets go in a temp `--env-file` (also removed by the trap), never inline in `docker run`.
 
-Keep secrets encrypted; keep non-secret config as plain variables (GitHub: Secrets vs Variables; Bitbucket: Repository/Deployment variables, mark secrets "Secured").
+## 3. Multi-service ordering
 
-| Name | Type | Purpose | Provider |
-|---|---|---|---|
-| `AWS_SECRET_ACCESS_KEY` | secret | AWS authentication | both |
-| `EC2_SSH_KEY` | secret | SSH private key for EC2 | both (EC2) |
-| `AUTH_SECRET` | secret | NextAuth/Auth.js secret | GitHub template |
-| `AZURE_AD_CLIENT_SECRET` | secret | Azure AD OAuth | GitHub template |
-| `POSTGRES_PASSWORD` | secret | Database password | GitHub template |
-| `RABBITMQ_PASS` | secret | RabbitMQ password | GitHub template |
-| `SFTP_PASSWORD` | secret | SFTP password | GitHub template |
-| `AWS_ACCESS_KEY_ID` | variable | AWS authentication | both |
-| `AWS_REGION` | variable | AWS region (e.g., ap-southeast-1) | both |
-| `AWS_ACCOUNT_ID` | variable | AWS account number | both |
-| `ECR_REPOSITORY` | variable | ECR repository name | both |
-| `EC2_HOST` | variable | EC2 public IP/hostname | both (EC2) |
-| `EC2_USER` | variable | SSH username (e.g., ubuntu) | both (EC2) |
-| `ECS_CLUSTER`, `ECS_SERVICE` | variable | ECS target | Bitbucket (ECS) |
-| `PUBLIC_DOMAIN` | variable | Production domain | GitHub template |
-| `NEXT_PUBLIC_API_DATA_SOURCE` | variable | API URL (public) | GitHub template |
+Start in dependency order: broker/infrastructure, then consumers, then producers. A consumer must be up and subscribed before anything publishes, otherwise early messages are dropped or unprocessed. Roll back in the same spirit: keep the previous container (`<name>_previous`) until the new one passes its health check.
 
-## 4. Best practices
+## 4. Checklist
 
 ```
-□ Smoke test ก่อน deploy production
-□ trap cleanup credentials (security)
-□ --restart always สำหรับ production `docker run` ใน pipeline (compose ใช้ `unless-stopped`)
-□ docker image prune -f --filter 'until=24h' หลัง deploy (เก็บ image ล่าสุดไว้ rollback มือได้เร็ว)
-□ set -euo pipefail ทุก script (fail fast)
-□ Concurrency control (ไม่ deploy ซ้อนกัน)
-□ Rollback job เมื่อ deploy fail
-□ แยก secrets (encrypted) กับ variables (non-encrypted)
-□ Health check endpoint (/healthz) ใน app
-□ Env file สำหรับ secrets (ไม่ใส่ใน docker run command)
-□ Tag images by commit SHA (not only :latest) so rollback has a target
+□ trap cleanup credentials and env files
+□ --restart always for pipeline `docker run` (compose uses `unless-stopped`)
+□ docker image prune -f --filter 'until=24h' after deploy (keep recent images for manual rollback)
+□ Rollback job/target exists; images tagged by commit SHA, not only :latest
 □ Keep smoke-test/rollback logic in a host script; the pipeline just invokes it
+□ App exposes /healthz
 ```

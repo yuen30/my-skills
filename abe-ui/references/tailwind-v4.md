@@ -5,10 +5,6 @@ Docs: https://tailwindcss.com/docs (upgrade guide: https://tailwindcss.com/docs/
 ## Rules
 
 - CSS-first. No `tailwind.config.js`, no `content` paths (auto-detected). Tokens live in `@theme` in the main CSS file.
-- Entry is `@import "tailwindcss";`. Never `@tailwind base/components/utilities`.
-- Vite: use `@tailwindcss/vite` plugin, not PostCSS. No `autoprefixer`/`postcss-import` needed.
-- Colors in OKLCH. Never hardcode hex in components; use tokens.
-- Dark mode via class: add `@custom-variant dark (&:is(.dark *));`. Default v4 `dark:` follows `prefers-color-scheme` only.
 - shadcn `components.json`: `tailwind.config` must be `""` on v4.
 - `@theme` defines tokens that generate utilities. Plain `:root` vars do not. Use `@theme inline` when a token references another var (see theming.md).
 - Prefer utilities in markup; `@apply` sparingly. Custom utilities use `@utility name { ... }`, not `@layer utilities`.
@@ -31,7 +27,3 @@ Docs: https://tailwindcss.com/docs (upgrade guide: https://tailwindcss.com/docs/
 - Plugins load via `@plugin "..."`, not config. `tailwindcss-animate` -> `tw-animate-css` (`@import "tw-animate-css";`).
 - Custom breakpoints/fonts/radii: `--breakpoint-3xl`, `--font-sans`, `--radius-lg` inside `@theme`.
 - Need to reset a default namespace: `--color-*: initial;` inside `@theme`.
-
-## Migration
-
-Run `npx @tailwindcss/upgrade` first on a clean git tree, review the diff, then fix the items above by hand. It needs Node 20+.

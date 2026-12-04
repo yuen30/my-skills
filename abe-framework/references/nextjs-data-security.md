@@ -15,23 +15,9 @@ Workflow: resolve installed `next`; read its bundled guides (auth, data security
 - Isolate user-specific cached data by identity/authorization context, or do not cache it.
 - Rate limit and make idempotent expensive or repeatable mutations.
 
-## Boundary inventory (audit at least)
-
-Server Actions/form actions; Route Handlers and legacy API Routes; dynamic/search params; auth callbacks and session refresh; redirects, rewrites, Proxy/middleware; uploads, downloads, webhooks, third-party callbacks; env var reads; server-to-client props and serialized errors; caches, revalidation, logs, analytics, traces.
-
-## Defense in depth
-
-- `server-only` import guards where supported; CSP suited to the deployment/rendering model.
-- Tainting and built-in action protections are extra controls, not substitutes for validation and authorization.
-- Prefer public identifiers or scoped lookups over exposing internal IDs.
-- Map errors to stable public responses; no stack traces, queries, tokens, private records.
-
 ## Verification
 
 - Negative tests: unauthenticated, unauthorized, cross-tenant, malformed, replayed, oversized.
 - Secrets absent from client bundles/generated output; cached responses cannot cross users/tenants.
-- Run repo typecheck, tests, lint, build.
-
-## Report
-
-Order by severity: location, violated invariant, realistic impact, evidence, remediation. Separate confirmed vulnerabilities from hardening suggestions.
+- Next.js-specific: test the real start/preview path, not only dev; no deprecation warnings; cache lifetime, invalidation and multi-instance behavior match requirements.
+- Label each gate in the report: Verified (command/test/artifact/observation), Not verified (missing env/access), Failed (blocks release), Accepted risk (owned, with impact and follow-up). Never declare production-ready with unverified or failed gates.
