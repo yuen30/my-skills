@@ -14,7 +14,7 @@ Detail for the my-agent backup. Read on demand; the core steps are in SKILL.md.
 
 - Active: boss, art, boy, toey, oat, keng, joy, safe, poo, note.
 - Parked: nine, fah, bank, khun-abe. Never activated by `install.sh`.
-- opencode mirror has 12 core personas plus 3 cavecrew helpers (`cavecrew-builder`, `-investigator`, `-reviewer`). It is a reference, not a copy of the Claude set.
+- opencode mirror has the 9 active personas (Boss is the orchestrator in `AGENTS.md`, so it has no agent file), the 3 parked ones (`nine`, `fah`, `bank`, with `disable: true`), plus 3 cavecrew helpers (`cavecrew-builder`, `-investigator`, `-reviewer`). It is a reference, not a copy of the Claude set.
 - `PERSONAS_TABLE.md`: roster and scopes; frontmatter in `agents/` and `agents-disabled/` is authoritative for model tiers.
 
 ## Restore
