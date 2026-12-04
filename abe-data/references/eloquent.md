@@ -4,16 +4,11 @@ Read when the project is Laravel (artisan, app/Models) and you touch Eloquent mo
 
 Detect Laravel version first (`php artisan --version`; see `abe-framework` laravel reference). Docs: `https://laravel.com/docs/<major>.x/eloquent`.
 
-## Layout (project convention)
-
-`app/Models` (Eloquent), `app/Domain/<X>/<X>RepositoryInterface.php` (port), `app/Infrastructure/Persistence/Eloquent<X>Repository.php` (adapter), `app/Observers`, `database/{migrations,factories,seeders}`. Bind port to adapter in `AppServiceProvider` (composition root).
-
 ## Migrations (data-loss safeguards)
 
 - `migrate:fresh`, `migrate:refresh`, `migrate:reset`, `db:wipe` drop data: ห้ามรันบน staging/production.
-- `php artisan migrate --pretend` shows SQL before running; `migrate:rollback --step=1` for the last batch.
-- Additive-first, deploy in separate migrations: (1) add nullable column, (2) backfill, (3) set NOT NULL / drop old. Always write a complete `down()`. Never edit a migration already run elsewhere.
-- Changing/renaming columns on large tables locks them; plan a window. Dropping columns needs explicit approval.
+- `php artisan migrate --pretend` shows SQL before running.
+- Changing/renaming columns on large tables locks them; plan a window.
 - Add FK constraints with explicit `restrictOnDelete()`/`cascadeOnDelete()` intent; index FKs and composite query patterns.
 
 ## Rules and pitfalls

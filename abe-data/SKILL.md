@@ -21,8 +21,7 @@ Monorepos: detect per app/package from the file being changed, not from the repo
 ## Shared rules (apply to every ORM)
 
 - Detect the installed version first (lockfile / resolved package, not just the constraint) and state it before giving version-specific guidance. If detection is impossible, say so instead of guessing.
-- Migrations must be reversible (or ship explicit rollback SQL) and be reviewed before they are applied. Never edit a migration that has already been applied; add a new one.
-- Destructive changes (drop/rename) go in separate steps: add nullable, backfill, then tighten or drop.
+- Never edit a migration that has already been applied; add a new one.
 - Avoid N+1: eager load relations explicitly instead of lazy loading inside loops.
 - Wrap multi-write operations in a transaction; the application layer owns the boundary, repositories do not commit on their own.
 - Access data through a repository layer (not directly from controllers/handlers); layout follows `project-structure`.

@@ -4,17 +4,11 @@ Read when the project has prisma/schema.prisma or a "@prisma/client" dependency.
 
 Detect version: `prisma` / `@prisma/client` in `package.json`; check `generator` block in `schema.prisma` (`prisma-client-js` vs newer `prisma-client` with explicit `output`). Major versions changed client generation, driver adapters, and config (`prisma.config.ts`). Docs: `https://www.prisma.io/docs`; read the upgrade guide for the installed major.
 
-## Layout (project convention)
-
-`packages/db/prisma/` (`schema.prisma`, `migrations/`, `seed.ts`); repository services under `src/lib/[model]/` wrapping a Prisma service (NestJS: injectable `PrismaService`). Use the repo's own script names (`prisma:generate`, `prisma:migrate:dev`, `prisma:migrate`, `prisma:seed`).
-
 ## Migrations (data-loss safeguards)
 
-- Dev: `prisma migrate dev --name descriptive_name`. Production/CI: `prisma migrate deploy` only. Never `migrate dev`, `migrate reset`, or `db push` against production or shared DBs (reset drops data; `db push` skips history).
-- Review generated SQL before committing; renames come out as drop + create (data loss), so edit the SQL to `ALTER ... RENAME`. Use `--create-only` to edit before applying.
-- Additive-first: nullable column, backfill, then NOT NULL / drop in separate migrations. Destructive changes need explicit approval.
+- Production/CI: `prisma migrate deploy` only. Never `migrate dev`, `migrate reset`, or `db push` against production or shared DBs (reset drops data; `db push` skips history).
+- Renames come out as drop + create (data loss): use `--create-only` and edit the SQL to `ALTER ... RENAME` before applying.
 - Run `prisma generate` after schema changes and in CI/build before typecheck.
-- Never edit applied migrations; fix forward with a new one.
 
 ## Rules and pitfalls
 

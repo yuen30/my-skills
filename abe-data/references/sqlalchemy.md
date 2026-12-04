@@ -4,15 +4,10 @@ Read when sqlalchemy or alembic appears in pyproject.toml or requirements.
 
 Detect: `pip show sqlalchemy alembic pydantic`. Use 2.0-style only (`Mapped`/`mapped_column`, `select()`, `session.scalars`); no legacy `Query`, `declarative_base()`-style mixing, or `orm_mode`. Docs: `https://docs.sqlalchemy.org/en/20/`, `https://alembic.sqlalchemy.org`.
 
-## Layout (project convention)
-
-`app/domain` (entities/ports, no SQLAlchemy), `app/application/use_cases`, `app/infrastructure/db/{base.py,session.py,models/,repositories/}`, `app/api/{routers,schemas}` (Pydantic DTOs), `alembic/{env.py,versions/}`.
-
 ## Migrations (data-loss safeguards)
 
-- `alembic init -t async alembic`; `alembic revision --autogenerate -m "..."`; `alembic upgrade head --sql` is the dry run; `alembic current`/`history` to inspect.
+- `alembic upgrade head --sql` is the dry run.
 - `--autogenerate` misses: column/table renames (emitted as drop + add, data loss), `CHECK` constraints, new enum values, some server defaults. Always review and hand-edit the revision. Set `compare_type=True`.
-- Additive-first, separate revisions: (1) add nullable column, (2) backfill (`op.execute`), (3) `alter_column(nullable=False)` / drop old. Write `downgrade()` for every revision. Destructive changes need explicit approval. Never edit applied revisions.
 - Import every model module in `env.py` so `Base.metadata` is complete.
 
 ## Rules and pitfalls
