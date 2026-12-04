@@ -15,3 +15,4 @@ django-access-review
 django-perf-review
 impeccable
 web-design-guidelines
+shadcn

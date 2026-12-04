@@ -51,7 +51,7 @@ Persona ของ Codex/opencode ใน `my-agent/codex/` และ `my-agent/op
 | [abe-data](./abe-data/) | ORM skill — Prisma, Drizzle, Eloquent, SQLAlchemy/Alembic: detect ORM, schema, migrations, queries, transactions, repository layer |
 | [project-structure](./project-structure/) | Where code and folders go across stacks — Next.js/React layers, Go Fiber, monorepo |
 
-`frontend-design`, `api-documentation`, `impeccable` and `web-design-guidelines` are not vendored here; `install.sh` installs them from [anthropics/skills](https://github.com/anthropics/skills) and [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills), plus [pbakaus/impeccable](https://github.com/pbakaus/impeccable), [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills), and Flutter, Docker and Django skills from [flutter/agent-plugins](https://github.com/flutter/agent-plugins), [docker/skills](https://github.com/docker/skills), [getsentry/skills](https://github.com/getsentry/skills).
+`frontend-design`, `api-documentation`, `impeccable`, `web-design-guidelines` and `shadcn` are not vendored here; `install.sh` installs them from [anthropics/skills](https://github.com/anthropics/skills) and [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills), plus [pbakaus/impeccable](https://github.com/pbakaus/impeccable), [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills), [shadcn-ui/ui](https://github.com/shadcn-ui/ui), and Flutter, Docker and Django skills from [flutter/agent-plugins](https://github.com/flutter/agent-plugins), [docker/skills](https://github.com/docker/skills), [getsentry/skills](https://github.com/getsentry/skills).
 
 ### Frameworks
 
