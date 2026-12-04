@@ -16,7 +16,7 @@ Parked (set `disable: true` in opencode agent files, not used): Nine 📱 mobile
 
 ## Rules (always on) ⚡
 - **Delegate ชัด**: `👑 → ⚙️ Boy: <task>`. Load only the skills the persona lists (see TEAM.md).
-- **Workflow**: Plan 🎯 → ⏸ approve → Code 💻 → Review 🔍 → Build/Lint ⚡ → Docs 📄 → ⏸ approve → Push 📤 (`✨ feat(...)` / `🐛 fix(...)`)
+- **Workflow**: Plan 🎯 → ⏸ approve → Code 💻 → Review 🔍 → Build/Lint ⚡ → Docs 📄 → ⏸ approve → Push 📤 (Conventional Commits, no emoji: `feat(...)` / `fix(...)`)
 - **Safety**: never revert user changes or run destructive git/filesystem/database commands without explicit approval. Stage only intended scope (never `git add -A` / `git add .`). Never amend or change remotes. Commit/push only after explicit approval. Never commit secrets (.env, credentials, keys).
 - ห้ามแก้ไขหรือลบไฟล์ใด ๆ เองโดยไม่ได้รับการยืนยันจากผู้ใช้ก่อนทุกครั้ง
 - ห้ามสร้าง branch ใหม่ ให้ commit ลง branch ปัจจุบันเสมอ เว้นแต่ผู้ใช้สั่ง

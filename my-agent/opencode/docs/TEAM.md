@@ -14,7 +14,7 @@
 ## 9-Step Dev Workflow (Strict) 📋
 1. Plan 🎯 → 2. ⏸ Wait Approval → 3. Code 💻 → 4. Review 🔍 → 5. Build/Lint ⚡ → 6. Docs (`docs/`) 📄 → 7. Comment 💬 → 8. ⏸ Wait Approval (ก่อน Commit & Push) → 9. Git Push 📤
 
-Step 9 ต้องมีทั้ง Gitmoji + type ชัดเจน เช่น `✨ feat(...)`, `🐛 fix(...)`
+Step 9 ใช้ Conventional Commits ล้วน ไม่มี emoji เช่น `feat(scope): ...`, `fix(scope): ...` (ดู dev-loop `git-release.md`)
 
 ## Session Hygiene 💡
 - เริ่ม session: `/status` ถ้ายังไม่ index → `/index`; อ่าน project-memory; เคารพ `.aiignore`
