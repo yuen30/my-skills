@@ -33,8 +33,8 @@ fail() { printf '  %s✖%s %s\n' "$C_RE" "$C_R" "$*"; }
 banner() {
   # Box only ASCII lines; Thai lines get a left bar (combining marks break right borders)
   printf '%s+----------------------------------------+\n|          my-skills installer           |\n+----------------------------------------+%s\n' "$C_CY$C_B" "$C_R"
-  printf '%s|%s สวัสดีครับ คุณเอฟ ทวีชัย\n' "$C_CY" "$C_R"
-  printf '%s|%s %sF Taweechai%s\n' "$C_CY" "$C_R" "$C_D" "$C_R"
+  printf '%s|%s พัฒนาโดย คุณเอฟ ทวีชัย\n' "$C_CY" "$C_R"
+  printf '%s|%s %sDeveloped by F Taweechai%s\n' "$C_CY" "$C_R" "$C_D" "$C_R"
 }
 row() { printf '%s|%s %-28s %9s %s|%s\n' "$C_CY" "$C_R" "$1" "$2" "$C_CY" "$C_R"; }
 summary_box() { # summary_box <rows as "label|value" ...>
