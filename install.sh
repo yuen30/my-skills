@@ -178,6 +178,8 @@ EXTERNAL_SKILLS=(
   "anthropics/skills frontend-design"
   "sickn33/agentic-awesome-skills api-documentation"
   "flutter/agent-plugins flutter-apply-architecture-best-practices flutter-build-responsive-layout flutter-fix-layout-issues flutter-setup-declarative-routing flutter-add-widget-test"
+  "pbakaus/impeccable impeccable"
+  "vercel-labs/agent-skills web-design-guidelines"
   "docker/skills docker-build-strategies docker-compose-patterns docker-destructive-guardrails"
   "getsentry/skills django-access-review django-perf-review"
 )

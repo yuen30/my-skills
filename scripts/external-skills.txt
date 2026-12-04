@@ -13,3 +13,5 @@ flutter-setup-declarative-routing
 flutter-add-widget-test
 django-access-review
 django-perf-review
+impeccable
+web-design-guidelines

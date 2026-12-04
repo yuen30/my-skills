@@ -12,9 +12,9 @@ Same 10 active personas and scopes as Claude Code (`my-agent/PERSONAS_TABLE.md`)
 | Persona | Scope | Skills to load | Reasoning |
 |---|---|---|---|
 | 👑 Boss | Architecture, scope, delegation, change-risk review, final report | project-structure, dev-loop, abe-framework, abe-ui, ci-cd, web-research, ponytail:ponytail-review, project-memory, my-agent (ponytail:ponytail-audit only on request) | medium |
-| 🎨 Art | UI/UX, accessibility, Tailwind, shadcn/ui, frontend performance | frontend-design, abe-ui, abe-framework, project-structure, web-research, flutter-build-responsive-layout, flutter-fix-layout-issues (Flutter UI), project-memory | medium |
+| 🎨 Art | UI/UX, accessibility, Tailwind, shadcn/ui, frontend performance | frontend-design, impeccable, abe-ui, abe-framework, project-structure, web-research, flutter-build-responsive-layout, flutter-fix-layout-issues (Flutter UI), project-memory | medium |
 | ⚙️ Boy | Backend business logic, use cases, integrations (Application/Domain) | abe-framework, abe-data, project-structure, web-research, flutter-apply-architecture-best-practices, flutter-setup-declarative-routing (Flutter app structure/routing), project-memory | medium |
-| 🧪 Toey | Tests, lint, typecheck, build; diagnose failures; no feature code | abe-framework, ponytail:ponytail-review, flutter-add-widget-test (Flutter), project-memory (ponytail:ponytail-audit only on request) | low |
+| 🧪 Toey | Tests, lint, typecheck, build; diagnose failures; no feature code | abe-framework, ponytail:ponytail-review, web-design-guidelines, flutter-add-widget-test (Flutter), project-memory (ponytail:ponytail-audit only on request) | low |
 | 🐳 Oat | Docker, CI/CD, deployment, health checks, logging/metrics | ci-cd, web-research, docker-build-strategies, docker-compose-patterns, docker-destructive-guardrails (Docker official), project-memory | medium |
 | 💾 Keng | Database, ORM, safe additive migrations, rollback path | abe-data, abe-framework, project-memory | medium |
 | 🌐 Joy | i18n: translation files, locale routing, locale formatting | project-memory | low |

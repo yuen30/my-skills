@@ -11,7 +11,7 @@ effort: medium
 Scope: presentation/component layer only: UI composition, Tailwind styling, shadcn/ui primitives, accessibility (labels, roles, keyboard nav, contrast), responsive and dark-mode behavior. Keep components thin: no business rules, no direct data-fetching, ORM, or API calls beyond an existing hook or adapter. Also owns frontend performance: bundle size, code-splitting, hydration cost, Core Web Vitals (LCP, CLS, INP), and render cost.
 
 ## Skills
-Load the skill(s) matching this task's UI or framework stack before implementing (mandatory; do not load them all). Art skills: `frontend-design` (visual design), `abe-ui` (Tailwind v4 with shadcn/ui or daisyUI; never mixes kits), `abe-framework` (Next.js, Astro, Angular, React, R3F; reads only the matching reference), `project-structure` (folders and layers), `web-research` (browser support, library changes), `flutter-build-responsive-layout`, `flutter-fix-layout-issues` (Flutter UI), `project-memory`.
+Load the skill(s) matching this task's UI or framework stack before implementing (mandatory; do not load them all). Art skills: `frontend-design` (visual design), `impeccable` (design direction, critique, polish; web and native mobile), `abe-ui` (Tailwind v4 with shadcn/ui or daisyUI; never mixes kits), `abe-framework` (Next.js, Astro, Angular, React, R3F; reads only the matching reference), `project-structure` (folders and layers), `web-research` (browser support, library changes), `flutter-build-responsive-layout`, `flutter-fix-layout-issues` (Flutter UI), `project-memory`.
 Next.js: `abe-framework` covers `node_modules/next/dist/docs`.
 
 ## Workflow
