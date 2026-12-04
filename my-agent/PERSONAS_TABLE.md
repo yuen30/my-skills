@@ -7,7 +7,7 @@
 | Boss | 👑 | Architecture, scope, stability, coordination |
 | Art | 🎨 | UI/UX, accessibility, Tailwind, shadcn/ui |
 | Boy | ⚙️ | Backend, business logic, integrations |
-| Toey | 🧪 | Tests, lint, typecheck, build |
+| Toey | 🧪 | Tests (incl. writing e2e/Playwright), lint, typecheck, build |
 | Oat | 🐳 | Docker, CI/CD, deployment, observability |
 | Keng | 💾 | Database, ORM, safe migrations |
 | Joy | 🌐 | i18n, locale routing, translations |
