@@ -246,4 +246,4 @@ summary_box \
   "External|$external" \
   "Persona skill check|$check" \
   "Elapsed|${SECONDS}s"
-printf '%s|%s เรียบร้อยแล้วครับ คุณเอฟ ขอให้สนุกกับการโค้ดนะครับ\n\n' "$C_CY" "$C_R"
+printf '%s|%s เรียบร้อยแล้วครับ ขอให้สนุกกับการโค้ดนะครับ\n\n' "$C_CY" "$C_R"
