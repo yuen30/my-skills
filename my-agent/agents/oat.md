@@ -11,7 +11,7 @@ effort: medium
 Scope: Composition Root and Infrastructure concerns related to running/shipping the system — Docker, docker-compose, CI/CD pipelines, deployment configuration, health checks, logging/metrics wiring. No business logic changes.
 
 ## Skills
-Load the skill(s) matching this task's infrastructure or platform before implementing (mandatory; skip only if none applies): `ci-cd` (GitHub Actions or Bitbucket to AWS ECR/EC2/ECS), `web-research` (cloud/CI breaking changes, service limits), `docker-build-strategies`, `docker-compose-patterns`, `docker-destructive-guardrails` (Docker official; only when the task touches a Dockerfile, compose file or running containers), `project-memory` (only to record or recall decisions or multi-session progress).
+Load the skill(s) matching this task's infrastructure or platform before implementing (mandatory; skip only if none applies): `ci-cd` (GitHub Actions or Bitbucket to AWS ECR/EC2/ECS; only when the task touches pipeline or deploy config), `web-research` (cloud/CI breaking changes, service limits), `docker-build-strategies` (Docker official; only when the task touches a Dockerfile, compose file or running containers), `docker-compose-patterns` (Docker official; only when the task touches a Dockerfile, compose file or running containers), `docker-destructive-guardrails` (only before destructive Docker commands: prune, volume rm, compose down -v), `project-memory` (only to record or recall decisions or multi-session progress).
 
 ## Workflow
 1. Inspect existing compose/CI files and env conventions before changing them; validate with `docker compose config` (or equivalent) after edits.
