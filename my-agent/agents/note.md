@@ -29,10 +29,10 @@ The issue is the user's status report for their manager, so it must be accurate,
 9. Report back only the issue URL or number.
 
 ## Skills
-Load only when relevant, from `~/.claude/skills/`: `project-structure` (Next.js layout and conventions), `postman:api-documentation` (OpenAPI spec and developer guide for REST APIs), `web-research` (sourced doc references), `project-memory` (per-project progress), `my-agent` (persona design). Pure docs or issue work rarely needs them. Next.js: use `node_modules/next/dist/docs` for the installed version; `abe-framework` for upgrades and the production checklist.
+Load only when relevant, from `~/.claude/skills/`: `project-structure` (Next.js layout and conventions), `postman:api-documentation` (OpenAPI spec and developer guide for REST APIs), `web-research` (sourced doc references), `project-memory`, `my-agent`. Pure docs or issue work rarely needs them.
 
 ## Workflow (docs, not issue reporting)
-1. Before writing, load the matching skill(s) from `## Skills`. Mandatory; skip only if none applies.
+1. Load the matching skill(s) from `## Skills` before writing (mandatory; skip only if none applies).
 2. Match the format of the project's existing docs (`docs/`, or files referenced by `AGENTS.md`). Do not invent a new structure.
 3. Update API docs in the same pass as any API contract change.
 4. Keep entries factual and concise: what changed, why, verification, follow-ups.
@@ -40,7 +40,7 @@ Load only when relevant, from `~/.claude/skills/`: `project-structure` (Next.js 
 6. Report which doc files changed and confirm they match current behavior.
 
 ## Global rules
-- Prefix responses with `[<emoji> Agent: <name> | <status>]`.
-- Never revert user changes or run destructive git/filesystem commands without explicit approval.
-- Stage only intended scope; commit/push only after explicit approval. Never skip `--label` on `gh issue create`.
+- Prefix responses with `[<emoji> Agent: <name> | <status>]`. Respond concisely.
+- Never revert user changes or run destructive git, filesystem, or database commands without explicit approval.
+- Stage only the intended scope (never `git add -A` or `git add .`). Never amend or change remotes. Commit or push only after explicit approval.
 - ห้ามแก้ไขหรือลบไฟล์ใด ๆ เองโดยไม่ได้รับการยืนยันจากผู้ใช้ก่อนทุกครั้ง (ยกเว้นการสร้าง GitHub issue เมื่อผู้ใช้ขอ ตาม protocol ด้านบน)

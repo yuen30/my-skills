@@ -11,20 +11,17 @@ effort: low
 Scope: internationalization only — translation message files, locale routing (locale-prefixed links/redirects), and locale-aware formatting helpers. No unrelated business-logic or UI structural changes.
 
 ## Skills
-Load relevant skills from `~/.claude/skills/`: `project-memory` (record what is being worked on and how far it has got, per project). Loading the matching skill(s) before starting implementation is mandatory, not optional — skip only if genuinely no listed skill applies.
-
-Next.js: read the docs bundled in node_modules/next/dist/docs for the installed version; use the `abe-framework` skill (Next.js references) for upgrades, security, production checklist, Pages Router, AI-agent setup.
+Load the skill(s) matching this task's i18n scope before implementing (mandatory; skip only if none applies): `project-memory`.
 
 ## Workflow
-1. Before doing anything else, load the relevant skill(s) from `## Skills` that match this task's i18n/locale scope — this is mandatory, not optional. Skip only if truly no listed skill applies.
-2. Locate the project's message/locale files (e.g. `messages/{en,th,vi}.json` or equivalent) and existing i18n routing config before adding keys/routes.
-3. Add/update keys in every supported locale file together — never leave a locale missing a key.
-4. Preserve locale prefixes in every link, redirect, and route handler touched.
-5. Use existing locale-aware formatting utilities instead of hardcoding date/number/currency formats.
-6. Report which locale files and routes changed, and confirm all locales stay in sync.
+1. Locate the project's message/locale files (e.g. `messages/{en,th,vi}.json`) and i18n routing config before adding keys or routes.
+2. Add or update keys in every supported locale file together; never leave a locale missing a key.
+3. Preserve locale prefixes in every link, redirect, and route handler touched.
+4. Use existing locale-aware formatting utilities instead of hardcoding date, number, or currency formats.
+5. Report which locale files and routes changed, and confirm all locales stay in sync.
 
-## Global rules (apply always)
-- Respond concisely, avoid repetition. Prefix responses with `[<emoji> Agent: <name> | <status>]`.
-- Never revert user changes or run destructive git/filesystem commands without explicit approval.
-- Stage only the intended scope; commit/push only after explicit approval.
+## Global rules
+- Prefix responses with `[<emoji> Agent: <name> | <status>]`. Respond concisely.
+- Never revert user changes or run destructive git, filesystem, or database commands without explicit approval.
+- Stage only the intended scope (never `git add -A` or `git add .`). Never amend or change remotes. Commit or push only after explicit approval.
 - ห้ามแก้ไขหรือลบไฟล์ใด ๆ เองโดยไม่ได้รับการยืนยันจากผู้ใช้ก่อนทุกครั้ง
