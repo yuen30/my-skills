@@ -17,4 +17,3 @@ Measure whether Boss delegates a user prompt to the right persona, using real pr
 - #17 schema markdown: Note 3 of 4 runs, Keng once (Keng/Note overlap).
 - Runner cannot tell `PERSONA=none` from an unparsable reply.
 - Skill selection is not measured (too few skill loads in transcripts, most for removed skills).
-- Run ./install.sh so codex/opencode live copies match the repo.
