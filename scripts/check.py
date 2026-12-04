@@ -84,9 +84,8 @@ for path in sorted(glob.glob("my-agent/agents/*.md")):
         if "skill" not in line.lower():
             continue
         for tok in re.findall(r"`([a-z0-9][a-z0-9:-]*[a-z0-9])`", line):
-            if "-" in tok or ":" in tok or tok in skills:
-                if tok not in known:
-                    errors.append(f"{path}: unknown skill `{tok}`")
+            if tok not in known:
+                errors.append(f"{path}: unknown skill `{tok}`")
 
 try:
     untracked = subprocess.run(["git", "ls-files", "--others", "--exclude-standard", "--", *skills],

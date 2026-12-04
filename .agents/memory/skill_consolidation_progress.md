@@ -5,7 +5,10 @@ Status: done — updated 2026-12-04
 Fewer, non-overlapping skills with references/; personas reference only existing skills.
 
 ## Done
-- 37 → 15 skills: abe-framework, abe-ui, abe-data, ci-cd, project-structure, find-skills, web-research (+ docker, redis, rabbitmq, http-status-codes, monorepo-scaffold-nextjs-go, project-memory, context7-auto-research, ship, my-agent).
+- 37 → 16 skills (2026-10-31), then dev-loop added (2026-11-01).
+- 2026-12-04: dropped find-skills, http-status-codes, context7-auto-research (0fa7e4b), docker, redis, rabbitmq, monorepo-scaffold-nextjs-go (2297e10), ship (68111be).
+- Now 9 skills: abe-data, abe-framework, abe-ui, ci-cd, dev-loop, my-agent, project-memory, project-structure, web-research.
+- check.py now flags every backticked name on persona skill lines that is not a skill or in external-skills.txt (it missed one-word removed skills before).
 - scripts/check.py + .githooks/pre-commit guard frontmatter, links, index.json, persona refs, untracked skill files.
 - install.sh replaces + prunes skills (manifest), installs parked personas to ~/.claude/agents-disabled only.
 - Disabled plugins: unity, figma, zoom-plugin, qt-development-skills, fastly-agent-toolkit, activecampaign.
