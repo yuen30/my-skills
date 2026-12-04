@@ -20,7 +20,18 @@ Apply together with the SKILL.md rules (ORM only, ULID/UUID keys, master data + 
    - Indexes: `(auditable_type, auditable_id, created_at)`, `(user_id, created_at)`, `(company_id, created_at)`.
    - Retention and archiving (e.g. monthly partitions, move rows older than N years): ask the user.
 
+7. **Naming:** tables `snake_case` plural (`goods_receipts`, `goods_receipt_lines`); FK columns `<singular_table>_id` (`product_id`); booleans `is_*`/`has_*`; dates `*_date`, timestamps `*_at`; master business key column is `code`.
+8. **Master seeders:** reference masters (statuses, document types, units, companies) are created by idempotent seeders (upsert by `code`), committed with the migration that needs them. Never hand-insert master rows in production.
+9. **Attachments:** files go to object storage (S3 or the project's storage); the DB stores only metadata in `attachments` (`storage_key`, `original_name`, `mime_type`, `size`, `checksum`, uploader, polymorphic owner `attachable_type`/`attachable_id`). Never store file bytes in the database.
+10. **Backup before risky production migrations:** before a migration that drops, renames or changes the type of a column/table on production, confirm a fresh backup/snapshot exists and how to restore it; state it in the migration PR.
+
+## Ask first
+
+11. **Stock as a ledger:** if the system tracks inventory, every movement (receive, issue, transfer, adjust) is a row in `stock_movements` with FK to its source document line, product, warehouse and signed `qty`. On-hand balance is derived from movements (or a summary table rebuilt from them), never edited directly.
+12. **Personal data (PDPA):** list the columns holding personal data (names, phone, email, national ID, address). Mask on display/export by default, encrypt highly sensitive ones (national ID, bank account) with the ORM's encrypted cast/field, exclude them from logs and audit values, and provide a delete/anonymize path for erasure requests.
+13. **Bilingual master names:** if the UI must show Thai and English, masters carry `name_th` and `name_en` (no single `name` + translation table unless the user asks).
+
 ## Recommended
 
-7. **Optimistic locking:** `version` integer on headers and masters; every update checks and increments it (`WHERE id = ? AND version = ?` through the ORM), and a mismatch returns a "modified by someone else" error instead of overwriting.
-8. **Time:** store timestamps in UTC (`timestamptz` / timezone-aware), convert to Asia/Bangkok only for display and for date-based periods. Business dates (`document_date`, `due_date`) are `date` columns with no time part.
+14. **Optimistic locking:** `version` integer on headers and masters; every update checks and increments it (`WHERE id = ? AND version = ?` through the ORM), and a mismatch returns a "modified by someone else" error instead of overwriting.
+15. **Time:** store timestamps in UTC (`timestamptz` / timezone-aware), convert to Asia/Bangkok only for display and for date-based periods. Business dates (`document_date`, `due_date`) are `date` columns with no time part.

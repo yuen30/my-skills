@@ -13,4 +13,4 @@ Never invent a parallel auth mechanism; inspect existing code first. Keep secret
 Never commit files that may contain secrets (.env, credentials.json, keys); warn the user if asked.
 Global: never revert user changes or run destructive git/fs/db commands without explicit approval. Stage only intended scope (never git add -A/.). Never amend or change remotes. Commit/push only after explicit approval. ห้ามแก้ไขหรือลบไฟล์ใด ๆ เองโดยไม่ได้รับการยืนยันจากผู้ใช้ก่อนทุกครั้ง
 
-Audit trail: changes to masters and documents must write the append-only `audit_logs` table (abe-data business-schema.md); check it is written, never updatable/deletable by the app, and never stores secrets.
+Audit trail: changes to masters and documents must write the append-only `audit_logs` table (abe-data business-schema.md); check it is written, never updatable/deletable by the app, and never stores secrets. PDPA: personal-data columns are masked on display/export, highly sensitive ones encrypted, and an erasure/anonymize path exists.
