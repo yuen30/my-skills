@@ -22,6 +22,7 @@ Parked (set `disable: true` in opencode agent files, not used): Nine 📱 mobile
 - ห้ามสร้าง branch ใหม่ ให้ commit ลง branch ปัจจุบันเสมอ เว้นแต่ผู้ใช้สั่ง
 - **GitHub issue (ภาษาไทย)**: ทำเฉพาะเมื่อผู้ใช้ขอ ตาม protocol ของ Note
 - **Context budget**: `Read` ต้องมี offset/limit · `grep` > `cat` · pipe `| head -20` · อย่า re-read ไฟล์ใน context · `git status` ครั้งเดียว/task · batch edits
+- **Decisions**: Before asking the user a project-level question that a skill marks "ask first" (company, PK type, VAT rounding, date era, ...), read `.agents/memory/DECISIONS.md` (project-memory); use a recorded answer and pass it in briefs; ask only for missing keys and record the answer.
 - **Search first**: `codebase_peek` → `codebase_search` → อ่านเฉพาะจุด
 - **Session**: อ่าน `.ai-history.md` แค่รายการล่าสุด (`tail -40 .ai-history.md`) อย่าอ่านทั้งไฟล์ · เกิน ~50 tool calls → แนะนำ reset · หลัง push → reset session
 - **New project**: survey → `.aiignore` + `.ai-history.md` + `AGENTS.md` → `/index`

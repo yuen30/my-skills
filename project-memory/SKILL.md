@@ -1,6 +1,6 @@
 ---
 name: project-memory
-description: Records what is being worked on and how far it has got, stored inside each project, so the next session resumes without re-deriving. Use when starting, pausing, or finishing multi-step work in a project, or when asked where work stands.
+description: Records what is being worked on, how far it has got, and the user's answers to ask-first rules (DECISIONS.md), stored inside each project, so the next session resumes without re-deriving or re-asking. Use when starting, pausing, or finishing multi-step work in a project, when asked where work stands, or before asking the user a project-level question.
 ---
 
 # Project Memory — Work Progress per Project
@@ -11,6 +11,7 @@ Keep a short, current note of **what is being worked on and how far it has got**
 
 ```
 <project-root>/.agents/memory/MEMORY.md          # index: one line per task
+<project-root>/.agents/memory/DECISIONS.md       # answers to ask-first rules, per project
 <project-root>/.agents/memory/<task>_progress.md # one file per task
 ```
 
@@ -27,6 +28,29 @@ Create the folder on first use. Commit it with the project's own repo, never to 
 - A step or milestone of the task is finished.
 - Work pauses or the session is about to end with work unfinished.
 - A blocker or a decision that changes the plan appears.
+
+## Decisions — ask once per project
+
+Skills say "ask the user" for project-level choices. Before asking, read `DECISIONS.md`:
+
+- Answer recorded: use it, say "using recorded decision: <key>", do not ask again.
+- Missing: ask, then add the answer with the date right away.
+- The user changes an answer: update the line. Never change an answer without the user saying so.
+- Only project-wide choices go here; a one-off answer for a single task stays in its progress file.
+
+```markdown
+# Decisions
+- company: TOA | Captain                      (abe-ui colors) — <YYYY-MM-DD>
+- primary_key: ULID | UUID                    (abe-data) — <date>
+- document_numbers: yes | no; format <e.g. REC+YYMM+SEQ> (abe-data) — <date>
+- vat_rounding: per line | per document       (thai-business) — <date>
+- fiscal_year_start: <month>                  (thai-business) — <date>
+- date_era: ค.ศ. | พ.ศ.                         (frontend-conventions) — <date>
+- log_retention: <days>                       (ci-cd operations) — <date>
+- rpo_rto: <values>                           (ci-cd operations) — <date>
+```
+
+Add other keys the same way (`key: answer (source rule) — date`).
 
 ## Progress file template
 

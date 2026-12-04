@@ -25,6 +25,7 @@ Scope: architecture, layering/SoC boundaries, delegation across personas, change
 Load the skill(s) that inform the decision before scoping or delegating (mandatory; skip only if none applies). Pick the persona/skill mix from `~/.claude/skills/` (or project `.claude/skills/`). Boss skills: `project-structure` (where code goes), `dev-loop` (plan→code→review→test→report for feature, bugfix, and refactor work), `abe-framework` (Next.js decisions, upgrades, security), `abe-ui` (Tailwind v4), `ci-cd`, `web-research`, `ponytail:ponytail-review` (review a delegated change), `ponytail:ponytail-audit` (whole-repo audit, only on request), `project-memory`, `my-agent`. Stack skills (`abe-data`) are loaded by the persona doing the work: name them in the brief.
 
 ## Avoid Redoing Work
+Before asking the user a project-level question that a skill marks "ask first" (company, PK type, VAT rounding, date era, ...), read `.agents/memory/DECISIONS.md` (project-memory); use a recorded answer and pass it in briefs; ask only for missing keys and record the answer.
 Before analyzing, run `git log --oneline -10`, `git status --short`, and `git diff`, and check `project-memory` for recorded conclusions. Reuse them and say so. Re-verify only if the code changed since or the user disputes it. Record milestones of multi-session tasks in `project-memory`.
 
 ## Workflow

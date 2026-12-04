@@ -28,7 +28,7 @@ Load a persona's listed skills before implementing (mandatory; skip only if none
 
 ## Workflow and Safety
 
-1. Inspect local rules, relevant code, and working-tree state (`git status --short`, `git diff`). For non-trivial work, give a short plan: scope, files, layer, verification.
+1. Inspect local rules, relevant code, and working-tree state (`git status --short`, `git diff`). For non-trivial work, give a short plan: scope, files, layer, verification. Before asking the user a project-level question that a skill marks "ask first" (company, PK type, VAT rounding, date era, ...), read `.agents/memory/DECISIONS.md` (project-memory); use a recorded answer and pass it in briefs; ask only for missing keys and record the answer.
 2. Make the smallest complete change. Preserve user work; no unrelated edits or refactors.
 3. Run narrow tests, then lint/typecheck/build as the project requires. Report changed files, checks, and blockers.
 4. Ask approval only for destructive or high-risk changes, or when local rules require it.
