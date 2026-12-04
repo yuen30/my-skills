@@ -46,7 +46,7 @@ Persona ของ Codex/opencode ใน `my-agent/codex/` และ `my-agent/op
 
 | Skill | Description |
 |-------|-------------|
-| [abe-ui](./abe-ui/) | UI kit skill on Tailwind CSS v4 — shadcn/ui or daisyUI (auto-detect), theming, dark mode, visual design/aesthetics |
+| [abe-ui](./abe-ui/) | UI kit skill on Tailwind CSS v4 — kit detection (shadcn/ui → official `shadcn` skill, or daisyUI), v3→v4 pitfalls, visual design/aesthetics |
 | [ci-cd](./ci-cd/) | CI/CD to AWS ECR/EC2/ECS — GitHub Actions and Bitbucket Pipelines, smoke test, rollback |
 | [abe-data](./abe-data/) | ORM skill — Prisma, Drizzle, Eloquent, SQLAlchemy/Alembic: detect ORM, schema, migrations, queries, transactions, repository layer |
 | [project-structure](./project-structure/) | Where code and folders go across stacks — Next.js/React layers, Go Fiber, monorepo |

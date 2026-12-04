@@ -5,8 +5,7 @@ Docs: https://tailwindcss.com/docs (upgrade guide: https://tailwindcss.com/docs/
 ## Rules
 
 - CSS-first. No `tailwind.config.js`, no `content` paths (auto-detected). Tokens live in `@theme` in the main CSS file.
-- shadcn `components.json`: `tailwind.config` must be `""` on v4.
-- `@theme` defines tokens that generate utilities. Plain `:root` vars do not. Use `@theme inline` when a token references another var (see theming.md).
+- `@theme` defines tokens that generate utilities. Plain `:root` vars do not. Use `@theme inline` when a token references another var.
 - Prefer utilities in markup; `@apply` sparingly. Custom utilities use `@utility name { ... }`, not `@layer utilities`.
 - Browser floor: Safari 16.4+, Chrome 111+, Firefox 128+. Check before shipping to older targets.
 

@@ -11,6 +11,6 @@ Docs: https://daisyui.com/docs (components: /components/, themes: /docs/themes/)
 
 ## Gotchas
 
-- Themes switch with `data-theme` on `<html>` or any ancestor (scoped subtree works). Dark-mode wiring differs from shadcn: see dark-mode.md.
+- Themes switch with `data-theme` on `<html>` or any ancestor (scoped subtree works). There is no `.dark` class, and `dark:` utilities do not follow `data-theme` unless you add a matching `@custom-variant`; prefer theme tokens.
 - v5 renamed things: `input-bordered`, `btn-group`, `form-control` and `label-text` from v4 are gone or changed. Check docs before copying v4 snippets. Input/select are bordered by default in v5.
 - Daisy gives styling only, not ARIA or keyboard behavior. `modal` should use native `<dialog>` (focus trap built in); `dropdown`, `tabs` need correct roles/`aria-*`. A class name does not make a component accessible.
