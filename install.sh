@@ -24,7 +24,7 @@ if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
 else
   C_B="" C_D="" C_R="" C_CY="" C_GR="" C_YE="" C_RE=""
 fi
-TOTAL_STEPS=8
+TOTAL_STEPS=9
 STEP_N=0
 step() { STEP_N=$((STEP_N + 1)); printf '\n%s[%d/%d]%s %s%s%s\n' "$C_CY$C_B" "$STEP_N" "$TOTAL_STEPS" "$C_R" "$C_B" "$*" "$C_R"; }
 ok()   { printf '  %s✔%s %s\n' "$C_GR" "$C_R" "$*"; }
@@ -222,6 +222,52 @@ else
   [ "$ext_fail" -eq 0 ] || external="$external, $ext_fail fail"
 fi
 
+# --- Token savers from upstream GitHub: caveman (terse replies, main session + subagents) and token-optimizer ---
+step "Token savers (caveman, token-optimizer)"
+saver_ok=0 saver_warn=0
+if command -v npx >/dev/null 2>&1; then
+  allow_git=()
+  npm_major="$(npm -v 2>/dev/null | cut -d. -f1)"
+  [ "${npm_major:-0}" -ge 12 ] 2>/dev/null && allow_git=(--allow-git=root)  # npm 12+ blocks git packages by default
+  # caveman's own installer: Claude plugin, Codex skills + SessionStart hook, opencode plugin; skips absent tools, safe to re-run
+  if (cd "$(mktemp -d)" && npx ${allow_git[@]+"${allow_git[@]}"} -y github:JuliusBrussee/caveman -- \
+        --only claude --only codex --only opencode --non-interactive --no-color >/dev/null 2>&1); then
+    ok "caveman (Claude Code, Codex, opencode where installed)"; saver_ok=$((saver_ok + 1))
+  else
+    warn "caveman install failed; run: npx -y github:JuliusBrussee/caveman"; saver_warn=$((saver_warn + 1))
+  fi
+else
+  warn "npx not found, skipping caveman"; saver_warn=$((saver_warn + 1))
+fi
+TO_ID="token-optimizer@alexgreensh-token-optimizer"
+if command -v claude >/dev/null 2>&1; then
+  if claude plugin list 2>/dev/null | grep -q "$TO_ID"; then
+    ok "token-optimizer already installed (Claude Code)"; saver_ok=$((saver_ok + 1))
+  elif claude plugin marketplace add alexgreensh/token-optimizer >/dev/null 2>&1 \
+       && claude plugin install "$TO_ID" -s user >/dev/null 2>&1; then
+    ok "token-optimizer installed (Claude Code); run /token-optimizer once to set up its hooks"; saver_ok=$((saver_ok + 1))
+  else
+    warn "token-optimizer install failed (Claude Code)"; saver_warn=$((saver_warn + 1))
+  fi
+else
+  warn "claude not found, skipping token-optimizer for Claude Code"
+fi
+if command -v codex >/dev/null 2>&1; then
+  if codex plugin marketplace list 2>/dev/null | grep -q "token-optimizer"; then
+    ok "token-optimizer marketplace present (Codex)"
+  elif codex plugin marketplace add alexgreensh/token-optimizer >/dev/null 2>&1; then
+    ok "token-optimizer marketplace added (Codex); install it in the Codex TUI via /plugins"
+  else
+    warn "token-optimizer marketplace add failed (Codex)"; saver_warn=$((saver_warn + 1))
+  fi
+fi
+if [ -d "$HOME/.config/opencode" ] && ! grep -qs "token-optimizer-opencode" "$HOME"/.config/opencode/opencode.json*; then
+  # Not edited by script: opencode.jsonc may hold comments and user settings
+  warn "opencode: add \"token-optimizer-opencode\" to the \"plugin\" array in ~/.config/opencode/opencode.jsonc"
+fi
+savers="$saver_ok ok"
+[ "$saver_warn" -eq 0 ] || savers="$savers, $saver_warn warn"
+
 # Warn-only: report persona skill refs that are not installed (never fails the install)
 step "Persona skill check"
 check="ok"
@@ -244,6 +290,7 @@ summary_box \
   "Parked|$parked_count" \
   "Commands|$command_count" \
   "External|$external" \
+  "Token savers|$savers" \
   "Persona skill check|$check" \
   "Elapsed|${SECONDS}s"
 printf '%s|%s เรียบร้อยแล้วครับ ขอให้สนุกกับการโค้ดนะครับ\n\n' "$C_CY" "$C_R"
