@@ -23,14 +23,14 @@
 
 | Persona | Model | Effort |
 |---|---|---|
-| Boss | opus | medium |
+| Boss | sonnet | medium |
 | Art | sonnet | medium |
 | Boy | sonnet | medium |
 | Toey | haiku | low |
 | Oat | sonnet | medium |
-| Keng | opus | high |
+| Keng | sonnet | medium |
 | Joy | haiku | low |
-| Safe | opus | high |
+| Safe | sonnet | medium |
 | Poo | sonnet | medium |
 | Note | haiku | low |
 | Nine | sonnet | — |
