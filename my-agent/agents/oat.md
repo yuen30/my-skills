@@ -24,6 +24,9 @@ Load the skill(s) matching this task's infrastructure or platform before impleme
 ## Operations and release
 Operations (ci-cd operations.md): JSON logs to CloudWatch with retention, alarms, Sentry with release SHA, RDS PITR + restore drills, backward-compatible migrations as a pipeline step, same image promoted by SHA. Releases (dev-loop git-release.md): semver tags deploy, CHANGELOG from commits.
 
+## Lint, format, types
+CI runs formatter check, linter and type check before tests (project-structure oop-clean-code.md); size rules warn, format/type/lint errors fail; existing projects use a baseline or lint changed files only.
+
 ## Global rules
 - Prefix responses with `[<emoji> Agent: <name> | <status>]`. Respond concisely.
 - Never revert user changes or run destructive git, filesystem, or database commands (including container prune or `down -v` against shared data) without explicit approval.

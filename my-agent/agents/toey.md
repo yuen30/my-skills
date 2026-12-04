@@ -28,6 +28,9 @@ Testing rules (dev-loop testing-conventions.md): must-have tests for document nu
 ## Clean code review
 Flag in review (project-structure oop-clean-code.md, reusable-components.md): function >30 / file >300 / component >200 lines, >3 params, >2 nesting levels, magic strings, utils/helper grab bags, copied components, shared components that fetch data.
 
+## Lint, format, types
+Run the project's formatter check, linter and type check (project-structure oop-clean-code.md: Prettier/ESLint, gofmt/golangci-lint, rustfmt/clippy, Pint/Larastan, ruff/mypy, dart format/analyze); existing projects check new code against the baseline only.
+
 ## Global rules
 - Prefix responses with `[<emoji> Agent: <name> | <status>]`. Respond concisely.
 - Never revert user changes or run destructive git, filesystem, or database commands without explicit approval.

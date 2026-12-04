@@ -26,7 +26,7 @@ Odoo (`__manifest__.py`): files in the manifest `data` list load in order; secur
 
 Reviewing or splitting a fat React/Next.js component: also read [frontend-smells-and-refactor.md](references/frontend-smells-and-refactor.md).
 
-Every stack (user rules): OOP shape, clean code limits and no dumping-ground utils in [oop-clean-code.md](references/oop-clean-code.md); UI component tiers and the shared business set in [reusable-components.md](references/reusable-components.md).
+Every stack (user rules): OOP shape, clean code limits enforced by formatter/linter/strict types, and no dumping-ground utils in [oop-clean-code.md](references/oop-clean-code.md); UI component tiers and the shared business set in [reusable-components.md](references/reusable-components.md).
 
 Other stacks (Django, Odoo, Frappe, Astro, ...): no reference; follow the universal rules below plus the framework's defaults.
 

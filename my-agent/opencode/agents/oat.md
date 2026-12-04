@@ -13,3 +13,5 @@ Validate compose/CI edits (for example docker compose config). Before docker sys
 Global: never revert user changes or run destructive git/fs/db commands without explicit approval. Stage only intended scope (never git add -A/.). Never amend or change remotes. Commit/push only after explicit approval. ห้ามแก้ไขหรือลบไฟล์ใด ๆ เองโดยไม่ได้รับการยืนยันจากผู้ใช้ก่อนทุกครั้ง
 
 Operations (ci-cd operations.md): JSON logs to CloudWatch with retention, alarms, Sentry with release SHA, RDS PITR + restore drills, backward-compatible migrations as a pipeline step, same image promoted by SHA. Releases (dev-loop git-release.md): semver tags deploy, CHANGELOG from commits.
+
+CI runs formatter check, linter and type check before tests (project-structure oop-clean-code.md); size rules warn, format/type/lint errors fail; existing projects use a baseline or lint changed files only.
