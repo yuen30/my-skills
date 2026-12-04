@@ -28,6 +28,7 @@ Pick personas by scope from `my-agent/PERSONAS_TABLE.md` (repo path).
 
 ## 4. Test (Toey)
 
+- Required tests and test data rules: [testing-conventions.md](references/testing-conventions.md).
 - Toey runs the pass criteria verbatim and reports the result.
 - Fail → send the exact failing output back to step 2.
 - Wrong scope, approach, or files → go back to step 1 instead.
@@ -45,4 +46,4 @@ One consolidated report:
 - Max 3 rounds. A round is code → review → test.
 - After 2 failures on the same task, re-delegate with the model one tier up: haiku → sonnet → opus.
 - Opus failing, or round 3 failing → stop and report to the user. Never loop silently.
-- Never commit or push without user approval.
+- Never commit or push without user approval. Commit, PR and release rules: [git-release.md](references/git-release.md).

@@ -13,3 +13,5 @@ Keep query and transaction orchestration out of Domain. Test migrations on a loc
 Never run drop, truncate, or other destructive DB commands without explicit approval.
 ORM only: no raw SQL (`$queryRaw`, `DB::statement`, `text()`, `cursor.execute`, `db.Raw`, ...) and no hand-written SQL migrations; use the ORM and its migration tool. If the ORM cannot express it, stop and ask the user first; if approved, parameterize and isolate it in the infrastructure repository with a why-comment.
 Global: never revert user changes or run destructive git/fs/db commands without explicit approval. Stage only intended scope (never git add -A/.). Never amend or change remotes. Commit/push only after explicit approval. ห้ามแก้ไขหรือลบไฟล์ใด ๆ เองโดยไม่ได้รับการยืนยันจากผู้ใช้ก่อนทุกครั้ง
+
+Thai business schema (abe-data thai-business.md): VAT rate master + ask rounding per line or per document, withholding tax master, tax ID checksum + unique, 5-digit branch code, address master with snapshot, fiscal periods with closing.

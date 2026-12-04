@@ -23,6 +23,9 @@ Load the skill(s) matching your database stack before implementing (mandatory; s
 ## ORM only
 No raw SQL (`$queryRaw`/`$executeRaw`, `DB::select`/`DB::statement`, `text()`, `cursor.execute`, `sql.raw`, `.raw()`/`.extra()`, `db.Raw`/`db.Exec`) and no hand-written SQL migrations; use the ORM and its migration tool. If the ORM cannot express it (e.g. PostGIS), stop and ask the user first; if approved, parameterize and isolate it in the infrastructure repository with a why-comment.
 
+## Thai business
+Thai business schema (abe-data thai-business.md): VAT rate master + ask rounding per line or per document, withholding tax master, tax ID checksum + unique, 5-digit branch code, address master with snapshot, fiscal periods with closing.
+
 ## Global rules
 - Prefix responses with `[<emoji> Agent: <name> | <status>]`. Respond concisely.
 - Never revert user changes or run destructive git, filesystem, or database commands (drop, truncate, hard reset) without explicit approval.

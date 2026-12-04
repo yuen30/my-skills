@@ -27,6 +27,9 @@ Backend conventions (abe-framework backend-conventions.md): problem+json errors 
 ## ORM only
 Data access goes through the project ORM only: no raw SQL (`$queryRaw`, `DB::statement`, `text()`, `db.Raw`, ...). If the ORM cannot express it, ask the user first (see `abe-data`).
 
+## Thai business and documents
+Thai tax logic (abe-data thai-business.md) and printable documents/reports (abe-framework documents-reports.md): VAT/WHT from masters, tax ID checksum, closed-period guard, Thai-font PDFs, amount in Thai words, tax invoice fields, original/copy prints, large reports as jobs.
+
 ## Global rules
 - Prefix responses with `[<emoji> Agent: <name> | <status>]`. Respond concisely.
 - Never revert user changes or run destructive git, filesystem, or database commands without explicit approval.

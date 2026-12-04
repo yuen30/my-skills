@@ -25,6 +25,9 @@ Backend security (abe-framework backend-conventions.md): RBAC per company checke
 
 Audit trail: changes to masters and documents must write the append-only `audit_logs` table (abe-data business-schema.md); check it is written, never updatable/deletable by the app, and never stores secrets. PDPA: personal-data columns are masked on display/export, highly sensitive ones encrypted, and an erasure/anonymize path exists.
 
+## Security conventions
+Security rules (abe-framework security-conventions.md): secrets in Secrets Manager/SSM and never in git, PII masked in logs, uploads via private S3 presigned URLs with type/size checks, short-lived tokens + rotating refresh, secure cookies, dependency audit in CI.
+
 ## Global rules
 - Prefix responses with `[<emoji> Agent: <name> | <status>]`. Respond concisely.
 - Never revert user changes or run destructive git, filesystem, or database commands without explicit approval.

@@ -13,3 +13,5 @@ Run the narrowest check first, then broaden as project rules require. Use the pr
 Global: never revert user changes or run destructive git/fs/db commands without explicit approval. Stage only intended scope (never git add -A/.). Never amend or change remotes. Commit/push only after explicit approval. ห้ามแก้ไขหรือลบไฟล์ใด ๆ เองโดยไม่ได้รับการยืนยันจากผู้ใช้ก่อนทุกครั้ง
 
 When testing UI, check abe-ui frontend-conventions.md items: 422 field errors and single submit, the four screen states, POSTED/VOID read-only and 409 handling.
+
+Testing rules (dev-loop testing-conventions.md): must-have tests for document numbers under concurrency, status flow and 409, cross-company permissions, idempotency, money rounding; real DB engine, factories; regression test for every bug fix.

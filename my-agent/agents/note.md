@@ -39,6 +39,9 @@ Load only when relevant, from `~/.claude/skills/`: `project-structure` (Next.js 
 5. Do not create new `*.md` files unless requested.
 6. Report which doc files changed and confirm they match current behavior.
 
+## Git and release
+Commits, PR template and CHANGELOG follow dev-loop git-release.md: Conventional Commits, current branch unless the user asks, PR = what/why/tests/risk/screenshots.
+
 ## Global rules
 - Prefix responses with `[<emoji> Agent: <name> | <status>]`. Respond concisely.
 - Never revert user changes or run destructive git, filesystem, or database commands without explicit approval.

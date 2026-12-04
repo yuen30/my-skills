@@ -46,3 +46,7 @@ Start in dependency order: broker/infrastructure, then consumers, then producers
 □ Keep smoke-test/rollback logic in a host script; the pipeline just invokes it
 □ App exposes /healthz
 ```
+
+## 5. Operations
+
+Logs, alarms, error tracking, backups, migrations in the pipeline and environment promotion follow [operations.md](references/operations.md) (user rules).

@@ -16,3 +16,5 @@ Global: never revert user changes or run destructive git/fs/db commands without 
 Backend security (abe-framework backend-conventions.md): RBAC per company checked in the application layer on every action, no secrets/PII in logs, rate limits on login/OTP/public endpoints.
 
 Audit trail: changes to masters and documents must write the append-only `audit_logs` table (abe-data business-schema.md); check it is written, never updatable/deletable by the app, and never stores secrets. PDPA: personal-data columns are masked on display/export, highly sensitive ones encrypted, and an erasure/anonymize path exists.
+
+Security rules (abe-framework security-conventions.md): secrets in Secrets Manager/SSM and never in git, PII masked in logs, uploads via private S3 presigned URLs with type/size checks, short-lived tokens + rotating refresh, secure cookies, dependency audit in CI.

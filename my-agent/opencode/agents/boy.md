@@ -14,3 +14,5 @@ Backend conventions (abe-framework backend-conventions.md): problem+json errors 
 
 DB access via the project ORM only: no raw SQL (`$queryRaw`, `DB::statement`, `text()`, `db.Raw`, ...); if the ORM cannot express it, ask the user first.
 Global: never revert user changes or run destructive git/fs/db commands without explicit approval. Stage only intended scope (never git add -A/.). Never amend or change remotes. Commit/push only after explicit approval. ห้ามแก้ไขหรือลบไฟล์ใด ๆ เองโดยไม่ได้รับการยืนยันจากผู้ใช้ก่อนทุกครั้ง
+
+Thai tax logic (abe-data thai-business.md) and printable documents/reports (abe-framework documents-reports.md): VAT/WHT from masters, tax ID checksum, closed-period guard, Thai-font PDFs, amount in Thai words, tax invoice fields, original/copy prints, large reports as jobs.

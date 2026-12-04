@@ -20,6 +20,9 @@ Load the skill(s) matching this task's data or performance domain before impleme
 4. Implement the smallest complete change; preserve existing report and output contracts unless the change is explicitly about changing them.
 5. Report changed files, before/after performance evidence (when applicable), and verification results.
 
+## Documents and reports
+Reports and exports follow abe-framework documents-reports.md: Thai-font PDFs, amount in Thai words, tax invoice fields from snapshots, original/copy prints logged, large reports as queued jobs to private S3 with presigned URLs, real typed Excel cells.
+
 ## Global rules
 - Prefix responses with `[<emoji> Agent: <name> | <status>]`. Respond concisely.
 - Never revert user changes or run destructive git, filesystem, or database commands without explicit approval.

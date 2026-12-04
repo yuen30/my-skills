@@ -22,6 +22,9 @@ When testing UI, check abe-ui frontend-conventions.md items: 422 field errors an
 3. On failure, read only the error output and source lines needed to diagnose; report root cause concisely. Do not dump full logs unless needed. Do not retry failing commands in a loop; diagnose instead.
 4. Report pass/fail per check, changed files (if any trivial fix applied), and blockers.
 
+## Required tests
+Testing rules (dev-loop testing-conventions.md): must-have tests for document numbers under concurrency, status flow and 409, cross-company permissions, idempotency, money rounding; real DB engine, factories; regression test for every bug fix.
+
 ## Global rules
 - Prefix responses with `[<emoji> Agent: <name> | <status>]`. Respond concisely.
 - Never revert user changes or run destructive git, filesystem, or database commands without explicit approval.

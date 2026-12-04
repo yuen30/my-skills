@@ -2,11 +2,11 @@
   "skills": [
     {
       "name": "abe-data",
-      "files": ["abe-data/SKILL.md", "abe-data/references/business-schema.md", "abe-data/references/document-numbers.md", "abe-data/references/drizzle.md", "abe-data/references/eloquent.md", "abe-data/references/prisma.md", "abe-data/references/sqlalchemy.md"]
+      "files": ["abe-data/SKILL.md", "abe-data/references/business-schema.md", "abe-data/references/document-numbers.md", "abe-data/references/drizzle.md", "abe-data/references/eloquent.md", "abe-data/references/prisma.md", "abe-data/references/sqlalchemy.md", "abe-data/references/thai-business.md"]
     },
     {
       "name": "abe-framework",
-      "files": ["abe-framework/SKILL.md", "abe-framework/references/astro.md", "abe-framework/references/backend-conventions.md", "abe-framework/references/filament.md", "abe-framework/references/go-fiber.md", "abe-framework/references/laravel.md", "abe-framework/references/nextjs-ai-agents.md", "abe-framework/references/nextjs-data-security.md", "abe-framework/references/nextjs-pages-router.md", "abe-framework/references/nextjs-upgrading.md"]
+      "files": ["abe-framework/SKILL.md", "abe-framework/references/astro.md", "abe-framework/references/backend-conventions.md", "abe-framework/references/documents-reports.md", "abe-framework/references/filament.md", "abe-framework/references/go-fiber.md", "abe-framework/references/laravel.md", "abe-framework/references/nextjs-ai-agents.md", "abe-framework/references/nextjs-data-security.md", "abe-framework/references/nextjs-pages-router.md", "abe-framework/references/nextjs-upgrading.md", "abe-framework/references/security-conventions.md"]
     },
     {
       "name": "abe-ui",
@@ -14,11 +14,11 @@
     },
     {
       "name": "ci-cd",
-      "files": ["ci-cd/SKILL.md", "ci-cd/references/bitbucket.md", "ci-cd/references/codepipeline.md", "ci-cd/references/github-production-pipeline.md", "ci-cd/references/github-workflow-template.md"]
+      "files": ["ci-cd/SKILL.md", "ci-cd/references/bitbucket.md", "ci-cd/references/codepipeline.md", "ci-cd/references/github-production-pipeline.md", "ci-cd/references/github-workflow-template.md", "ci-cd/references/operations.md"]
     },
     {
       "name": "dev-loop",
-      "files": ["dev-loop/SKILL.md"]
+      "files": ["dev-loop/SKILL.md", "dev-loop/references/git-release.md", "dev-loop/references/testing-conventions.md"]
     },
     {
       "name": "my-agent",

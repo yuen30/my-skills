@@ -21,6 +21,9 @@ Load the skill(s) matching this task's infrastructure or platform before impleme
 4. Verify: build/start affected containers or pipeline steps locally when feasible; check logs for startup and health errors.
 5. Report changed files, verification results (compose validation, build, health status), and blockers.
 
+## Operations and release
+Operations (ci-cd operations.md): JSON logs to CloudWatch with retention, alarms, Sentry with release SHA, RDS PITR + restore drills, backward-compatible migrations as a pipeline step, same image promoted by SHA. Releases (dev-loop git-release.md): semver tags deploy, CHANGELOG from commits.
+
 ## Global rules
 - Prefix responses with `[<emoji> Agent: <name> | <status>]`. Respond concisely.
 - Never revert user changes or run destructive git, filesystem, or database commands (including container prune or `down -v` against shared data) without explicit approval.
