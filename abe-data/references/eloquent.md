@@ -15,10 +15,10 @@ Detect Laravel version first (`php artisan --version`; see `abe-framework` larav
 
 - `$fillable` allowlist always; never `$guarded = []`. Use `$hidden` for internal fields; never `$request->all()` into `create`.
 - `casts()` method (Laravel 11+/10+), `$casts` array still works on older. Backed enums, `decimal:2`, `immutable_datetime`. Money as decimal casts or integer minor units, never float.
-- ULID keys: `HasUlids` (sets `$incrementing`/`keyType` itself); migration uses `ulid('id')->primary()` and `foreignUlid`.
+- Primary keys: ULID or UUID per the user's answer (SKILL.md rule). ULID: `HasUlids`, `ulid('id')->primary()`, `foreignUlid`. UUID: `HasUuids`, `uuid('id')->primary()`, `foreignUuid`. Both set `$incrementing`/`keyType` themselves; never `id()`/`bigIncrements`.
 - Start with `Model::query()` (static-analysis friendly).
 - N+1: `with()`, `withCount()`, `withSum()`, `withExists()`, `load()`; `with('rel:id,name')` must include the key/FK. Enable `Model::preventLazyLoading(! app()->isProduction())` in `AppServiceProvider::boot()`. Large sets: `chunkById()`/`lazyById()`/`cursor()`, not `all()`.
-- Query Builder (`DB::table`) for reports/aggregates returns `stdClass`, skips casts/events/scopes.
+- Query Builder (`DB::table`) is ORM-side and allowed for reports/aggregates; no `DB::select`/`DB::statement`/`whereRaw`/`selectRaw` without user approval (see SKILL.md). It returns `stdClass`, skips casts/events/scopes.
 - Bulk `Model::query()->update()/delete()` skips model events and observers; so does `insert`/`upsert`. Do not rely on observers for those paths.
 - Observers/model events: light side effects only (slug, audit, dispatch). Business rules belong in Domain/Application. Dispatch queued jobs after commit (`afterCommit`).
 - Global scopes (`#[ScopedBy]`) apply silently, including to relation queries and soft deletes; tenant scopes are a security control, so test `withoutGlobalScope` paths. `forceDelete()` is destructive.

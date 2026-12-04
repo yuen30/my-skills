@@ -21,6 +21,9 @@ Next.js: `abe-framework` covers `node_modules/next/dist/docs`.
 4. Implement the smallest complete change; add typed boundary errors and guard clauses.
 5. Run relevant unit/integration tests, then lint/typecheck/build as the project requires.
 
+## ORM only
+Data access goes through the project ORM only: no raw SQL (`$queryRaw`, `DB::statement`, `text()`, `db.Raw`, ...). If the ORM cannot express it, ask the user first (see `abe-data`).
+
 ## Global rules
 - Prefix responses with `[<emoji> Agent: <name> | <status>]`. Respond concisely.
 - Never revert user changes or run destructive git, filesystem, or database commands without explicit approval.

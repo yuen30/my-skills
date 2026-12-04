@@ -23,7 +23,7 @@ helpers/
 models/                                  # Flat, one snake_case file per table
 database/
   migrate.go                             # GORM AutoMigrate
-  partial_indexes.go                     # Hand-written raw SQL the ORM can't express
+  partial_indexes.go                     # Only if the user approved raw SQL the ORM can't express
 ```
 
 ## Layer rules
@@ -39,8 +39,8 @@ database/
 ## Persistence placement
 
 - Models: flat in `models/`, one snake_case file per table.
-- Migrations: GORM AutoMigrate in `database/migrate.go`, plus raw SQL for what the ORM can't express (e.g. partial unique indexes in `database/partial_indexes.go`). Raw-SQL fallback is accepted, not a smell.
-- Race-safe approval flows: `ExpectedCycle` row-version + `SELECT ... FOR UPDATE` at the Infrastructure transaction boundary, never in the HTTP layer.
+- Migrations: GORM AutoMigrate in `database/migrate.go`, ORM only. Prefer GORM tags (`uniqueIndex:...,where:...`) for partial indexes; raw SQL (`database/partial_indexes.go`) only after the user approves it.
+- Race-safe approval flows: `ExpectedCycle` row-version + GORM row lock (`Clauses(clause.Locking{Strength: "UPDATE"})`) at the Infrastructure transaction boundary, never in the HTTP layer.
 
 ## When NOT to split
 

@@ -67,5 +67,5 @@ Composition Root -> concrete implementations
 - Do not turn `helpers`, `lib`, `types`, `utils`, or `common` into dumping grounds.
 - Cross-cutting infrastructure (config loader, DB store, MQ client, logger) lives in one place only; never duplicate it per service/feature.
 - Single source of truth for each type/contract; never redefine the same shape in two files.
-- Follow the project's ID convention; when starting a new project without one, ULID is the preferred default unless an external contract mandates otherwise.
+- IDs: ULID or UUID only, never auto-increment integers; ask the user which one before creating a new project or table (see `abe-data`).
 - Follow the stack's file naming (e.g. snake_case `*_controller.go` in Go, `test_*.py` in Python, one file per model/table) as described in the matching reference.

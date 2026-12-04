@@ -7,7 +7,7 @@ Detect: `pip show sqlalchemy alembic pydantic`. Use 2.0-style only (`Mapped`/`ma
 ## Migrations (data-loss safeguards)
 
 - `alembic upgrade head --sql` is the dry run.
-- `--autogenerate` misses: column/table renames (emitted as drop + add, data loss), `CHECK` constraints, new enum values, some server defaults. Always review and hand-edit the revision. Set `compare_type=True`.
+- `--autogenerate` misses: column/table renames (emitted as drop + add, data loss), `CHECK` constraints, new enum values, some server defaults. Always review the revision; `op.execute` (SQL/data migrations) needs user approval (see SKILL.md). Set `compare_type=True`.
 - Import every model module in `env.py` so `Base.metadata` is complete.
 
 ## Rules and pitfalls
@@ -20,5 +20,5 @@ Detect: `pip show sqlalchemy alembic pydantic`. Use 2.0-style only (`Mapped`/`ma
 - Async: `create_async_engine` with an async driver URL (`postgresql+asyncpg://`), `pool_pre_ping=True`; `async_sessionmaker(expire_on_commit=False, autoflush=False)` (otherwise post-commit attribute access triggers refresh and errors). One session per request via `Depends`; never a global session; never share a session across tasks.
 - Repositories do not commit; the Application layer / Unit of Work owns the transaction (`async with uow:` commit on success, rollback on exception, or `async with session.begin()`).
 - Repositories return domain entities (map via `to_domain`), never ORM models. Endpoints never return ORM models (lazy load outside session, leaked columns, contract coupled to schema). Pydantic v2: `ConfigDict(from_attributes=True)`, `model_validate`.
-- Raw SQL only via `text()` with bound parameters, never f-strings.
+- Raw SQL (`text()`, `session.execute("...")`) needs user approval (see SKILL.md). If approved, bound parameters only, never f-strings.
 - Always cap `limit` on list queries; provide a deterministic `order_by` when using offset.
