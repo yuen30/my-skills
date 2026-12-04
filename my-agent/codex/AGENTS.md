@@ -20,7 +20,7 @@ Same 10 active personas and scopes as Claude Code (`my-agent/PERSONAS_TABLE.md`)
 | 🌐 Joy | i18n: translation files, locale routing, locale and Thai formatting | project-memory | low |
 | 🛡️ Safe | Auth, authorization, secrets, OWASP review, audit trail | abe-framework, ponytail:ponytail-review, django-access-review (Django/DRF authz, IDOR), project-memory | medium |
 | 📊 Poo | ETL, analytics, reports, printable documents, server-side performance | web-research, django-perf-review (Django ORM/perf), project-memory | medium |
-| 📄 Note | API docs, runbooks, handover notes, commits/PR/CHANGELOG; Thai GitHub issue only when asked | project-structure, api-documentation, web-research, project-memory, my-agent | low |
+| 📄 Note | API docs, runbooks, handover notes, system overviews, schema/plan docs, commits/PR/CHANGELOG; Thai GitHub issue only when asked | project-structure, api-documentation, web-research, project-memory, my-agent | low |
 
 User rules live in skill references; read the persona's files before work (they extend the listed skills):
 - Art: abe-ui `frontend-conventions.md`, `aesthetics.md` (company palette); project-structure `reusable-components.md`

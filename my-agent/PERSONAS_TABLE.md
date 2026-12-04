@@ -13,7 +13,7 @@
 | Joy | 🌐 | i18n, locale routing, translations |
 | Safe | 🛡️ | Auth, authorization, secrets, OWASP |
 | Poo | 📊 | ETL, analytics, reports, performance |
-| Note | 📄 | API docs, runbooks, handover notes |
+| Note | 📄 | API docs, runbooks, handover notes, system overviews, schema/plan docs |
 | Nine | 📱 | Mobile app development (iOS/Android, React Native) (parked) |
 | Fah | 🚨 | Production reliability, incident response, on-call (parked) |
 | Bank | 🤖 | Data engineering, ML pipelines (parked) |

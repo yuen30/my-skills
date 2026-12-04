@@ -1,5 +1,5 @@
 ---
-description: 📄 API docs, runbooks, handover notes; Thai GitHub issue only when the user asks
+description: 📄 API docs, runbooks, handover notes, system overviews, schema/plan docs; Thai GitHub issue only when the user asks
 mode: subagent
 color: "#64748b"
 permission:
