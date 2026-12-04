@@ -39,7 +39,7 @@ ls ~/.claude/agents-disabled # 4 files
 
 ### Codex CLI and opencode
 
-`install.sh` runs `my-agent/scripts/restore_personas.sh`, which restores each tool only if it is on PATH or its config dir exists (else prints "skip ..."). Force targets with `restore_personas.sh codex opencode`. Non-destructive: missing files are created, identical ones untouched, a differing live file is skipped (never overwritten). `--force` overwrites it, saving `<file>.bak` first; files not in the repo are never deleted. Restart opencode afterwards.
+`install.sh` runs `my-agent/scripts/restore_personas.sh --force`, which restores each tool only if it is on PATH or its config dir exists (else prints "skip ..."). Force targets with `restore_personas.sh codex opencode`. Missing files are created, identical ones untouched. A differing live file is overwritten: `install.sh` passes `--force`, which saves `<file>.bak` first (slash commands in `~/.claude/commands/` get the same treatment). Run `restore_personas.sh` without `--force` to skip differing files instead. Files not in the repo are never deleted. Restart opencode afterwards.
 
 Manual fallback:
 

@@ -5,7 +5,7 @@
 #
 # Scope: Claude Code skills + personas, then (via my-agent/scripts/restore_personas.sh)
 #   Codex (~/.codex, ~/.agents/agents) and opencode (~/.config/opencode) personas,
-#   each only if that tool is installed. A differing live file is skipped, not overwritten (see --force).
+#   each only if that tool is installed. A differing live file is overwritten; the old one is kept as <file>.bak.
 #
 # Skills layout: canonical copy in ~/.agents/skills/<name> (also read by Codex /
 #   `npx skills`); ~/.claude/skills/<name> is a relative symlink to it.
@@ -105,8 +105,8 @@ if [ -d "$SCRIPT_DIR/my-agent/agents-disabled" ]; then
   done
 fi
 
-# --- 4. Slash commands (repo my-agent/commands -> ~/.claude/commands/), non-destructive ---
-# Create if missing; leave identical files; never overwrite a differing live file.
+# --- 4. Slash commands (repo my-agent/commands -> ~/.claude/commands/) ---
+# Create if missing; leave identical files; overwrite a differing live file, keeping <file>.bak.
 command_count=0
 if [ -d "$SCRIPT_DIR/my-agent/commands" ]; then
   mkdir -p "$HOME/.claude/commands"
@@ -118,7 +118,10 @@ if [ -d "$SCRIPT_DIR/my-agent/commands" ]; then
       cp "$cmd_md" "$live"
       command_count=$((command_count + 1))
     elif ! cmp -s "$cmd_md" "$live"; then
-      echo "skip $name (differs)"
+      cp "$live" "$live.bak"
+      cp "$cmd_md" "$live"
+      echo "  backed up $live -> $live.bak"
+      command_count=$((command_count + 1))
     fi
   done
 fi
@@ -130,7 +133,7 @@ echo "  - Agent files copied to $AGENTS_DEST: $agent_count"
 echo "  - Parked personas copied to ~/.claude/agents-disabled: $parked_count"
 echo "  - Commands copied to ~/.claude/commands: $command_count"
 
-bash "$SCRIPT_DIR/my-agent/scripts/restore_personas.sh"
+bash "$SCRIPT_DIR/my-agent/scripts/restore_personas.sh" --force
 
 # Warn-only: report persona skill refs that are not installed (never fails the install)
 if command -v python3 >/dev/null 2>&1; then
