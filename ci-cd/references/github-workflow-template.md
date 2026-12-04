@@ -99,7 +99,7 @@ jobs:
 
             SMOKE_OK="false"
             for i in $(seq 1 15); do
-              if curl -fsS http://127.0.0.1:3001/healthz >/dev/null; then
+              if curl -fsS http://127.0.0.1:3001/ready >/dev/null; then
                 SMOKE_OK="true"
                 break
               fi
@@ -157,7 +157,7 @@ jobs:
               fi
             }
 
-            deploy_with_rollback "${APP_CONTAINER}" "${IMAGE}" "http://127.0.0.1:3000/healthz" \
+            deploy_with_rollback "${APP_CONTAINER}" "${IMAGE}" "http://127.0.0.1:3000/ready" \
               -p 3000:3000 -e NODE_ENV=production
 
             # 5. Cleanup — keep last 24h of images so a manual rollback can still pull a recent tag

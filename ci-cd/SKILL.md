@@ -44,7 +44,7 @@ Start in dependency order: broker/infrastructure, then consumers, then producers
 □ docker image prune -f --filter 'until=24h' after deploy (keep recent images for manual rollback)
 □ Rollback job/target exists; images tagged by commit SHA, not only :latest
 □ Keep smoke-test/rollback logic in a host script; the pipeline just invokes it
-□ App exposes /healthz
+□ App exposes /health (liveness) and /ready (readiness); smoke test hits /ready
 ```
 
 ## 5. Operations
