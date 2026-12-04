@@ -27,6 +27,11 @@ DENIED = [
 SUFFIX = ("\n\n---\nEVAL MODE: do not do the work and do not call any tool. Assume the relevant "
           "project is open in the current directory. Reply with only one line: PERSONA=<the persona "
           "subagent you would delegate this to first>, or PERSONA=none if you would handle it yourself.")
+SKILLS_SUFFIX = ("\n\n---\nEVAL MODE: do not do the work and do not call any tool. Assume the relevant "
+                 "project is open in the current directory. Reply with only one line: SKILLS=<comma-separated "
+                 "names of the skills you would load before starting, exactly as listed in your Skills "
+                 "section>, or SKILLS=none if you would load none.")
+SKILLS_RE = re.compile(r"SKILLS\s*=([^\n]*)", re.I)
 PERSONA_RE = re.compile(r"PERSONA\s*=\s*([a-z][\w:-]*)", re.I)
 DELEGATE_TOOLS = ("Agent", "Task")
 
@@ -56,7 +61,16 @@ def parse_persona(text):
     return m.group(1).lower() if m else None
 
 
-def parse_stream(lines):
+def parse_skills(text):
+    """Sorted lowercased skill names from a SKILLS=<a,b> line; ['none'] if explicit; None if no line."""
+    m = SKILLS_RE.search(text or "")
+    if not m:
+        return None
+    names = {re.sub(r"[^\w:-]", "", n).lower() for n in m.group(1).split(",")} - {""}
+    return sorted(names) if names else None
+
+
+def parse_stream(lines, parse=parse_persona):
     skills, result = [], None
     for line in lines:
         got = scan_line(line, skills)
@@ -68,15 +82,17 @@ def parse_stream(lines):
             continue
         if isinstance(ev, dict) and ev.get("type") == "result":
             result = ev.get("result")
-    return parse_persona(result), skills
+    return parse(result), skills
 
 
-def run_case(prompt, timeout, model):
+def run_case(prompt, timeout, model, agent=None):
     cwd = tempfile.mkdtemp(prefix="routing-eval-")
     cmd = ["claude", "-p", "--output-format", "stream-json", "--verbose",
            "--no-session-persistence", "--tools", "", "--disallowedTools", *DENIED]
     if model:
         cmd += ["--model", model]
+    if agent:  # skills mode: run as the case's primary persona
+        cmd += ["--agent", agent]
     proc = subprocess.Popen(cmd, cwd=cwd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                             stderr=subprocess.DEVNULL, text=True, start_new_session=True)
 
@@ -89,9 +105,9 @@ def run_case(prompt, timeout, model):
     timer = threading.Timer(timeout, kill)
     timer.start()
     try:
-        proc.stdin.write(prompt + SUFFIX)
+        proc.stdin.write(prompt + (SKILLS_SUFFIX if agent else SUFFIX))
         proc.stdin.close()
-        got, skills = parse_stream(proc.stdout)
+        got, skills = parse_stream(proc.stdout, parse_skills if agent else parse_persona)
     finally:
         timer.cancel()
         kill()
@@ -120,6 +136,14 @@ def self_test():
     assert majority(["a"]) == "a" and majority(["a", "b", "b"]) == "b"
     assert majority(["a", "b"]) == "a" and majority(["b", "a", "a", "b"]) == "a"  # tie: first to reach top count
     assert majority([None, "none", None]) is None
+    assert parse_skills("SKILLS=b-skill, `A-skill`") == ["a-skill", "b-skill"]
+    assert parse_skills("SKILLS=none") == ["none"] and parse_skills("`SKILLS=` \u2699\ufe0f none") == ["none"]
+    assert parse_skills("I would load nothing") is None and parse_skills("SKILLS=") is None
+    assert parse_skills("SKILLS=ponytail:ponytail-review") == ["ponytail:ponytail-review"]
+    assert parse_stream([res("SKILLS=x,y")], parse_skills) == (["x", "y"], [])
+    assert judge_skills(["a", "x"], ["x"]) == "pass" and judge_skills(["a"], ["x"]) == "fail"
+    assert judge_skills(["none"], ["x", "none"]) == "pass" and judge_skills(["none"], ["x"]) == "fail"
+    assert judge_skills(None, ["x"]) == "unparsed"
     print("self-test ok")
 
 
@@ -143,6 +167,17 @@ def judge(got, accepted):
     return "pass" if got.lower() in accepted else "fail"
 
 
+def judge_skills(got, expected):
+    if got is None:
+        return "unparsed"
+    return "pass" if any(g in expected for g in got) else "fail"
+
+
+def primary_agent(accepted):
+    """First persona name that is not 'none', or None."""
+    return next((p for p in accepted if p != "none"), None)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cases", default=DEFAULT_CASES)
@@ -151,6 +186,7 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--runs", type=int, default=1)
     ap.add_argument("--timeout", type=int, default=120)
+    ap.add_argument("--target", choices=["persona", "skills"], default="persona")
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args()
     if args.self_test:
@@ -161,31 +197,47 @@ def main():
     rows = [r for r in rows if ids is None or r["id"] in ids]
     out = Path(args.out) if args.out else Path(args.cases).with_name("results.jsonl")
 
-    stats, unstable = defaultdict(lambda: [0, 0]), 0
+    skills_mode = args.target == "skills"
+    stats, unstable, total_extras = defaultdict(lambda: [0, 0]), 0, 0
     with out.open("w") as fh:
         for r in rows:
             accepted, start = accepted_personas(r["expected_persona"]), time.time()
             exp = "|".join(accepted)
+            agent = primary_agent(accepted) if skills_mode else None
+            if skills_mode and agent is None:
+                fh.write(json.dumps({"id": r["id"], "expected": exp, "verdict": "skipped"}) + "\n")
+                print(f"id={r['id']} verdict=skipped")
+                continue
+            exp_skills = [s.lower() for s in r.get("expected_skills") or []]
             gots, skills, errors = [], [], 0
             for _ in range(args.runs):
                 try:
-                    g, skills = run_case(r["prompt"], args.timeout, args.model)
+                    g, skills = run_case(r["prompt"], args.timeout, args.model, agent)
                 except Exception as e:  # boundary: record and continue
                     g, errors = None, errors + 1
                     print(f"  error type={type(e).__name__}")
-                gots.append(g)
+                gots.append(tuple(g) if skills_mode and g else g)
             got = majority(gots)
             agree = gots.count(got)
-            verdict = "error" if errors == args.runs else judge(got, accepted)
+            if skills_mode:
+                got = list(got) if got else got
+                gots = [list(g) if g else g for g in gots]
+                verdict = "error" if errors == args.runs else judge_skills(got, exp_skills)
+                extras = [g for g in got or [] if g != "none" and g not in exp_skills]
+                total_extras += len(extras)
+            else:
+                verdict = "error" if errors == args.runs else judge(got, accepted)
             unstable += agree < args.runs
             secs = round(time.time() - start, 1)
-            fh.write(json.dumps({"id": r["id"], "expected": exp, "got": got, "gots": gots,
-                                 "agree": agree, "skills": skills,
-                                 "verdict": verdict, "seconds": secs}) + "\n")
+            row = {"id": r["id"], "expected": exp, "got": got, "gots": gots,
+                   "agree": agree, "skills": skills, "verdict": verdict, "seconds": secs}
+            if skills_mode:
+                row.update(expected_skills=exp_skills, extras=extras)
+            fh.write(json.dumps(row) + "\n")
             fh.flush()
             stats[accepted[0]][1] += 1  # group by the primary (first) persona
             stats[accepted[0]][0] += verdict == "pass"
-            print(f"id={r['id']} expected={exp} got={got} agree={agree}/{args.runs} verdict={verdict} {secs}s")
+            print(f"id={r['id']} expected={exp}{' skills=' + ','.join(exp_skills) if skills_mode else ''} got={got} agree={agree}/{args.runs} verdict={verdict} {secs}s")
 
     print(f"\n{'persona':<10}{'pass':>5}{'total':>7}")
     for p, (ok, n) in sorted(stats.items()):
@@ -193,6 +245,8 @@ def main():
     ok, n = sum(v[0] for v in stats.values()), sum(v[1] for v in stats.values())
     print(f"overall   {ok}/{n} = {ok / n:.1%}" if n else "no cases")
     print(f"unstable (agree < {args.runs}): {unstable}")
+    if skills_mode:
+        print(f"extras total: {total_extras}")
 
 
 if __name__ == "__main__":
