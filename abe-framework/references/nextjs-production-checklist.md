@@ -1,59 +1,21 @@
 Read when preparing a Next.js app to ship (pre-release verification).
 
-# Next.js Production Review
+# Next.js production review
 
-This is a verification workflow, not a static API checklist.
+Verification workflow, not an API checklist.
 
-## Establish the release target
+## Target
 
-1. Identify the app package, installed Next.js version, router, runtime, package manager, and deployment topology.
-2. Inspect repository scripts, CI workflow, environment schema, container or platform configuration, and rollback path.
-3. Define critical user journeys and production acceptance criteria.
-4. Record what can be verified locally, in CI, and only after deployment.
+Identify app package, installed Next.js, router, runtime, package manager, deploy topology. Inspect scripts, CI, env schema, container/platform config, rollback path. Define critical journeys and acceptance criteria. Record what is verifiable locally, in CI, or only post-deploy.
 
-## Correctness gates
+## Gates
 
-- Run repository-defined formatting, lint, typecheck, unit, integration, E2E, and production build commands.
-- Test production output using the project's actual start or preview path.
-- Verify loading, empty, error, not-found, and unauthorized states for critical routes.
-- Check route, Server Action, Route Handler, and cache behavior against local bundled docs.
-- Resolve deprecation warnings and generated agent-rule changes.
+- Correctness: repo-defined format, lint, typecheck, unit/integration/E2E, production build; test the real start/preview path; loading, empty, error, not-found, unauthorized states; route/Server Action/Route Handler/cache behavior against bundled docs; no deprecation warnings.
+- Security: apply `nextjs-data-security.md` to public and privileged boundaries; secrets server-side and required env vars fail fast; authn, resource authz, validation, rate limits, headers, CSP, error redaction; no user/tenant data leaking via cache or logs.
+- Performance/caching: measure before optimizing; inspect client boundaries, dependency weight, waterfalls, image/font/script behavior, render mode; cache lifetime, invalidation, personalization, multi-instance behavior match requirements; cold start and degraded upstream.
+- Product: keyboard, focus, labels, contrast, reduced motion, responsive; metadata, canonical, robots, sitemap, social previews; analytics/consent do not expose sensitive data; locale routing/formatting per locale.
+- Operations: health/readiness, structured logs, traces, metrics, alert ownership; deploy order, migrations, backward compatibility, rollback, immutable artifacts; volumes, permissions, proxies, CDN, streaming, graceful shutdown; CI installs from lockfile.
 
-## Security gates
+## Report
 
-- Apply the Next.js Data Security Review (`nextjs-data-security.md`) to public and privileged boundaries.
-- Confirm secrets remain server-side and required environment variables fail fast.
-- Verify authentication, resource authorization, validation, rate limits, headers, CSP, and error redaction.
-- Confirm user-specific or tenant-specific data cannot leak through caching or logs.
-
-## Performance and caching
-
-- Measure before optimizing; capture comparable build, bundle, field, or lab evidence.
-- Inspect client boundaries, dependency weight, waterfalls, image/font/script behavior, and route rendering mode.
-- Verify cache lifetime, invalidation, personalization, and multi-instance behavior match product requirements.
-- Test cold start and degraded upstream behavior where operationally relevant.
-
-## Product quality
-
-- Verify keyboard navigation, focus, labels, contrast, reduced motion, and responsive layouts.
-- Check metadata, canonical URLs, robots, sitemap, social previews, and structured data where applicable.
-- Confirm analytics and consent behavior do not expose sensitive data.
-- Validate locale-aware routing and formatting for every supported locale.
-
-## Operations
-
-- Verify health/readiness behavior, structured logs, traces, metrics, alert ownership, and useful failure diagnostics.
-- Confirm deployment order, migrations, backward compatibility, rollback, and artifact immutability.
-- Test required volumes, permissions, proxies, CDN behavior, streaming, and graceful shutdown for the target environment.
-- Ensure CI uses the lockfile and caches only safe, reproducible artifacts.
-
-## Final report
-
-Classify each gate as:
-
-- **Verified** — supported by a command, test, artifact, or live observation.
-- **Not verified** — requires an environment or access not available.
-- **Failed** — blocks release until resolved.
-- **Accepted risk** — explicitly owned with impact and follow-up.
-
-Do not declare production-ready when required checks are missing or failures are hidden behind assumptions.
+Mark each gate: Verified (command/test/artifact/observation), Not verified (missing env/access), Failed (blocks release), Accepted risk (owned, with impact and follow-up). Never declare production-ready with missing checks or failures hidden behind assumptions.

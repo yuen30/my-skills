@@ -44,7 +44,7 @@ import { twMerge } from "tailwind-merge"
 export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs))
 ```
 
-- Add components with `npx shadcn@latest add <name>` (full CLI in the CLI reference).
+- Add components with `npx shadcn@latest add <name>`.
 
 ## Where to Read More
 
@@ -52,12 +52,7 @@ export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs))
 |-------|-----------|-----------|
 | Tailwind v4 | [references/tailwind-v4.md](references/tailwind-v4.md) | Configuring `@theme`, the Vite plugin, or migrating v3 to v4 (either kit) |
 | daisyUI | [references/daisyui.md](references/daisyui.md) | Project uses daisyUI: install, classes, `data-theme` themes |
-| shadcn setup | [references/setup.md](references/setup.md) | Installing shadcn/ui in a new Next.js, Vite or TanStack project |
-| shadcn CLI | [references/shadcn-cli.md](references/shadcn-cli.md) | CLI commands, `components.json`, folder layout, extending components, troubleshooting |
 | shadcn theming | [references/theming.md](references/theming.md) | Changing colors, OKLCH variables, `@theme inline`, creating themes |
-| shadcn components | [references/components.md](references/components.md) | Looking up usage of a specific component |
-| shadcn patterns | [references/patterns.md](references/patterns.md) | Building forms, data tables, dialogs, composite UI |
 | shadcn dark mode | [references/dark-mode.md](references/dark-mode.md) | Wiring dark mode / next-themes |
-| shadcn MCP and registry | [references/mcp-registry.md](references/mcp-registry.md) | Using the shadcn MCP server, publishing or consuming a registry |
 | aesthetics | [references/aesthetics.md](references/aesthetics.md) | Designing a distinctive look: art direction, typography, color |
 | aesthetics (motion, layout) | [references/aesthetics-motion-layout.md](references/aesthetics-motion-layout.md) | Motion, spatial composition, backgrounds, final design checklist |

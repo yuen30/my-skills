@@ -6,11 +6,11 @@
     },
     {
       "name": "abe-framework",
-      "files": ["abe-framework/SKILL.md", "abe-framework/references/angular.md", "abe-framework/references/astro-components.md", "abe-framework/references/astro-content-collections.md", "abe-framework/references/astro-data-fetching.md", "abe-framework/references/astro-deployment.md", "abe-framework/references/astro.md", "abe-framework/references/django.md", "abe-framework/references/filament.md", "abe-framework/references/frappe.md", "abe-framework/references/go-fiber.md", "abe-framework/references/hono.md", "abe-framework/references/laravel.md", "abe-framework/references/nextjs-ai-agents.md", "abe-framework/references/nextjs-data-security.md", "abe-framework/references/nextjs-pages-router.md", "abe-framework/references/nextjs-production-checklist.md", "abe-framework/references/nextjs-upgrading.md", "abe-framework/references/nextjs.md", "abe-framework/references/odoo.md", "abe-framework/references/react-three-fiber.md", "abe-framework/references/react.md"]
+      "files": ["abe-framework/SKILL.md", "abe-framework/references/astro.md", "abe-framework/references/filament.md", "abe-framework/references/go-fiber.md", "abe-framework/references/laravel.md", "abe-framework/references/nextjs-ai-agents.md", "abe-framework/references/nextjs-data-security.md", "abe-framework/references/nextjs-pages-router.md", "abe-framework/references/nextjs-production-checklist.md", "abe-framework/references/nextjs-upgrading.md", "abe-framework/references/nextjs.md"]
     },
     {
       "name": "abe-ui",
-      "files": ["abe-ui/SKILL.md", "abe-ui/references/aesthetics-motion-layout.md", "abe-ui/references/aesthetics.md", "abe-ui/references/components.md", "abe-ui/references/daisyui.md", "abe-ui/references/dark-mode.md", "abe-ui/references/mcp-registry.md", "abe-ui/references/patterns.md", "abe-ui/references/setup.md", "abe-ui/references/shadcn-cli.md", "abe-ui/references/tailwind-v4.md", "abe-ui/references/theming.md"]
+      "files": ["abe-ui/SKILL.md", "abe-ui/references/aesthetics-motion-layout.md", "abe-ui/references/aesthetics.md", "abe-ui/references/daisyui.md", "abe-ui/references/dark-mode.md", "abe-ui/references/tailwind-v4.md", "abe-ui/references/theming.md"]
     },
     {
       "name": "ci-cd",
@@ -19,14 +19,6 @@
     {
       "name": "dev-loop",
       "files": ["dev-loop/SKILL.md"]
-    },
-    {
-      "name": "docker",
-      "files": ["docker/SKILL.md"]
-    },
-    {
-      "name": "monorepo-scaffold-nextjs-go",
-      "files": ["monorepo-scaffold-nextjs-go/SKILL.md", "monorepo-scaffold-nextjs-go/references/adapters.md", "monorepo-scaffold-nextjs-go/references/decision-rules.md", "monorepo-scaffold-nextjs-go/references/init-checklist.md", "monorepo-scaffold-nextjs-go/references/local-dev.md"]
     },
     {
       "name": "my-agent",
@@ -39,14 +31,6 @@
     {
       "name": "project-structure",
       "files": ["project-structure/SKILL.md", "project-structure/references/astro.md", "project-structure/references/django.md", "project-structure/references/frappe.md", "project-structure/references/frontend-layers.md", "project-structure/references/frontend-smells-and-refactor.md", "project-structure/references/go-fiber.md", "project-structure/references/monorepo-nextjs-go.md", "project-structure/references/nextjs.md", "project-structure/references/odoo.md"]
-    },
-    {
-      "name": "rabbitmq",
-      "files": ["rabbitmq/SKILL.md"]
-    },
-    {
-      "name": "redis",
-      "files": ["redis/SKILL.md"]
     },
     {
       "name": "ship",

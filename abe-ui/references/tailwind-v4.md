@@ -1,79 +1,37 @@
 Read when configuring Tailwind CSS v4 (CSS-first config, @theme tokens), replacing tailwind.config.js, or migrating from v3.
 
-## Tailwind CSS v4 Key Changes
+Docs: https://tailwindcss.com/docs (upgrade guide: https://tailwindcss.com/docs/upgrade-guide).
 
-- **CSS-first config**: No more `tailwind.config.js` — configure in CSS with `@theme`
-- **New import**: Use `@import "tailwindcss"` instead of `@tailwind` directives
-- **Native CSS variables**: Theme values are CSS custom properties by default
-- **Automatic content detection**: No need to configure `content` paths
-- **New default color palette**: Updated colors with OKLCH
+## Rules
 
-## v3 → v4 Migration Checklist
+- CSS-first. No `tailwind.config.js`, no `content` paths (auto-detected). Tokens live in `@theme` in the main CSS file.
+- Entry is `@import "tailwindcss";`. Never `@tailwind base/components/utilities`.
+- Vite: use `@tailwindcss/vite` plugin, not PostCSS. No `autoprefixer`/`postcss-import` needed.
+- Colors in OKLCH. Never hardcode hex in components; use tokens.
+- Dark mode via class: add `@custom-variant dark (&:is(.dark *));`. Default v4 `dark:` follows `prefers-color-scheme` only.
+- shadcn `components.json`: `tailwind.config` must be `""` on v4.
+- `@theme` defines tokens that generate utilities. Plain `:root` vars do not. Use `@theme inline` when a token references another var (see theming.md).
+- Prefer utilities in markup; `@apply` sparingly. Custom utilities use `@utility name { ... }`, not `@layer utilities`.
+- Browser floor: Safari 16.4+, Chrome 111+, Firefox 128+. Check before shipping to older targets.
 
-1. `npm install tailwindcss @tailwindcss/vite` and add the plugin (see Vite plugin below)
-2. Replace `@tailwind base/components/utilities` with `@import "tailwindcss";`
-3. Move `tailwind.config.js` theme values into a CSS `@theme { ... }` block; delete the config and `content` paths
-4. Dark mode: add `@custom-variant dark (&:is(.dark *));`
-5. In `components.json`, set `tailwind.config` to `""`
+## v3 to v4 breakages models get wrong
 
-## Vite Plugin
+- Renamed scale: `shadow-sm` -> `shadow-xs`, `shadow` -> `shadow-sm`; same for `rounded-sm/rounded`, `blur-sm/blur`, `drop-shadow`.
+- `outline-none` -> `outline-hidden` (old one now truly sets `outline-style: none`).
+- `ring` default width 3px -> 1px; use `ring-3` for old look. Default ring color is `currentColor`, not blue.
+- Default border/divide color is `currentColor`, not gray-200. Set a base `border-color` or write `border-border` explicitly.
+- `bg-opacity-*`, `text-opacity-*` etc. removed. Use `bg-black/50`.
+- `flex-shrink-*`/`flex-grow-*` -> `shrink-*`/`grow-*`; `overflow-ellipsis` -> `text-ellipsis`.
+- Important modifier goes at the end: `bg-red-500!` (leading `!` deprecated).
+- CSS variable arbitrary values: `bg-(--my-var)`, not `bg-[--my-var]`.
+- Stacked variants apply left-to-right (was right-to-left): `*:first:pt-0`.
+- `theme()` in CSS replaced by `var(--color-*)`. Config JS theme is not read unless `@config "./tailwind.config.js"` is added (avoid).
+- Buttons use `cursor: default`, not `pointer`; add `cursor-pointer` if the design wants it.
+- `@apply` inside Vue/Svelte `<style>` or separate CSS modules needs `@reference "../app.css";`.
+- Plugins load via `@plugin "..."`, not config. `tailwindcss-animate` -> `tw-animate-css` (`@import "tw-animate-css";`).
+- Custom breakpoints/fonts/radii: `--breakpoint-3xl`, `--font-sans`, `--radius-lg` inside `@theme`.
+- Need to reset a default namespace: `--color-*: initial;` inside `@theme`.
 
-```bash
-npm install tailwindcss @tailwindcss/vite
-```
+## Migration
 
-```ts
-// vite.config.ts
-import tailwindcss from '@tailwindcss/vite'
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-
-export default defineConfig({
-  plugins: [react(), tailwindcss()],
-})
-```
-
-```css
-/* app.css */
-@import "tailwindcss";
-```
-
-## Theme Customization (CSS-first)
-
-```css
-@import "tailwindcss";
-
-@theme {
-  --color-primary: oklch(0.6 0.25 260);
-  --color-secondary: oklch(0.7 0.15 180);
-  --font-sans: "Inter", sans-serif;
-  --radius-lg: 0.75rem;
-  --breakpoint-3xl: 1920px;
-}
-```
-
-## Responsive Design
-
-```tsx
-<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-  {/* Cards */}
-</div>
-```
-
-## Tips
-
-- Use CSS variables from `@theme` for consistent design tokens
-- Use `@apply` sparingly — prefer utility classes in markup
-- Leverage v4 features: container queries (`@container`), `@starting-style`
-
-## Dependencies
-
-```json
-{
-  "tailwindcss": "^4",
-  "@tailwindcss/vite": "^4",
-  "class-variance-authority": "^0.7",
-  "clsx": "^2",
-  "tailwind-merge": "^3"
-}
-```
+Run `npx @tailwindcss/upgrade` first on a clean git tree, review the diff, then fix the items above by hand. It needs Node 20+.

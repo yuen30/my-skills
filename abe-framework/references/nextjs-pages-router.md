@@ -2,49 +2,25 @@ Read when the app uses pages/, getServerSideProps, API Routes, _app/_document, o
 
 # Next.js Pages Router
 
-## Trigger boundary
-
-Use this skill when the affected app contains `pages/`, `src/pages/`, legacy API Routes, `_app`, `_document`, `_error`, or Pages Router data-fetching functions. Do not apply Pages Router conventions to an App Router-only application.
-
-Do not migrate routers unless the user explicitly requests it.
-
-## Inventory before editing
-
-- route files, dynamic and catch-all segments
-- `_app`, `_document`, `_error`, custom 404/500 pages
-- API Routes and their authentication or validation
-- server-side, static, ISR, and client-side data flows
-- router hooks, redirects, locale routing, and middleware or Proxy
-- shared layouts, providers, global styles, and document markup
-- deployment constraints, runtime, cache, and revalidation behavior
+Applies only if the app has `pages/`, `src/pages/`, API Routes, `_app`/`_document`/`_error`, or Pages data-fetching functions. Do not apply to App Router-only apps. Do not migrate routers unless the user explicitly asks.
 
 ## Maintenance rules
 
+- Inventory before editing: routes/dynamic segments, special files, API Routes (auth/validation), data flows (SSR/SSG/ISR/client), router hooks/redirects/locales/middleware, providers/global styles, runtime/cache/revalidation.
 - Preserve URL, query, status, cache, redirect, and rendering semantics.
-- Keep page components thin; move business rules into framework-independent use cases.
-- Validate and authorize API Route input at the boundary.
-- Return minimal serializable props and avoid leaking persistence records.
-- Follow the installed docs for special files and data-fetching lifecycle.
-- Add focused regression tests before refactoring legacy behavior.
+- Thin pages; business rules in framework-independent use cases. Validate and authorize API Route input at the boundary.
+- Return minimal serializable props; no persistence records (and `getServerSideProps` props are visible in page HTML).
+- Add regression tests before refactoring legacy behavior. Follow the installed docs for the data-fetching lifecycle.
 
 ## Incremental migration
 
-1. Define the route or feature boundary being migrated.
-2. Read both Pages Router and App Router migration guides from the installed package.
-3. Map old rendering, data, error, metadata, auth, and cache semantics to explicit acceptance tests.
-4. Move one coherent route group at a time.
-5. Keep shared Domain and Application code router-independent.
-6. Avoid importing App Router-only APIs into remaining Pages Router code.
-7. Verify navigation between routers, rewrites, cookies, sessions, assets, and deployment output.
-8. Remove legacy files only after no route or runtime path depends on them.
+1. Define the route/feature boundary; read both router migration guides from the installed package.
+2. Map old rendering, data, error, metadata, auth, cache semantics to acceptance tests.
+3. Move one coherent route group at a time; keep Domain/Application code router-independent.
+4. Never import App Router-only APIs (`next/navigation` server APIs, `next/headers`) into remaining Pages code; `next/router` vs `next/navigation` differ.
+5. Verify cross-router navigation, rewrites, cookies, sessions, assets, deploy output. Delete legacy files only when nothing depends on them.
+6. A route cannot exist in both routers at the same path.
 
-## Verification
+## Verify and hand over
 
-- Run focused tests for affected routes and API endpoints.
-- Exercise direct loads, client navigation, refresh, error, auth, and not-found paths.
-- Run repository-defined typecheck, lint, full tests, and production build.
-- For hybrid apps, test routes from both routers in the production-like runtime.
-
-## Handover
-
-State whether the result remains Pages Router, becomes hybrid, or completes a migration. List preserved semantics, changed URLs or contracts, verification evidence, and remaining legacy boundaries.
+Direct load, client navigation, refresh, error, auth, not-found paths; repo typecheck/lint/tests/prod build; hybrid apps tested in a production-like runtime. State whether result is Pages, hybrid, or migrated; list preserved semantics, changed URLs/contracts, evidence, remaining legacy boundaries.

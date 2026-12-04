@@ -1,229 +1,29 @@
 Read when the project has prisma/schema.prisma or a "@prisma/client" dependency.
 
-# Prisma Database Operations
+# Prisma
 
-Expert guidance on Prisma ORM — schema design, migrations, repository pattern, query patterns, transactions, PostGIS, seeding, and best practices.
+Detect version: `prisma` / `@prisma/client` in `package.json`; check `generator` block in `schema.prisma` (`prisma-client-js` vs newer `prisma-client` with explicit `output`). Major versions changed client generation, driver adapters, and config (`prisma.config.ts`). Docs: `https://www.prisma.io/docs`; read the upgrade guide for the installed major.
 
-## Project Structure
+## Layout (project convention)
 
-```
-packages/db/
-├── prisma/
-│   ├── schema.prisma        # Database schema
-│   ├── migrations/          # Migration history
-│   └── seed.ts              # Seed script
-└── src/
-    └── lib/
-        ├── prisma.service.ts              # NestJS Prisma service
-        └── [model]/
-            └── [model]-repository.service.ts  # Repository services
-```
+`packages/db/prisma/` (`schema.prisma`, `migrations/`, `seed.ts`); repository services under `src/lib/[model]/` wrapping a Prisma service (NestJS: injectable `PrismaService`). Use the repo's own script names (`prisma:generate`, `prisma:migrate:dev`, `prisma:migrate`, `prisma:seed`).
 
-## Common Commands
+## Migrations (data-loss safeguards)
 
-```bash
-# Generate Prisma client after schema changes
-pnpm prisma:generate
+- Dev: `prisma migrate dev --name descriptive_name`. Production/CI: `prisma migrate deploy` only. Never `migrate dev`, `migrate reset`, or `db push` against production or shared DBs (reset drops data; `db push` skips history).
+- Review generated SQL before committing; renames come out as drop + create (data loss), so edit the SQL to `ALTER ... RENAME`. Use `--create-only` to edit before applying.
+- Additive-first: nullable column, backfill, then NOT NULL / drop in separate migrations. Destructive changes need explicit approval.
+- Run `prisma generate` after schema changes and in CI/build before typecheck.
+- Never edit applied migrations; fix forward with a new one.
 
-# Create and apply migration (development)
-pnpm prisma:migrate:dev
+## Rules and pitfalls
 
-# Apply migrations (production)
-pnpm prisma:migrate
-
-# Seed the database
-pnpm prisma:seed
-
-# Open Prisma Studio
-pnpm --filter @projectx/db exec prisma studio
-```
-
----
-
-## Schema Patterns
-
-### Basic Model
-
-```prisma
-model Product {
-  id          String   @id @default(cuid())
-  name        String
-  description String?
-  price       Decimal  @db.Decimal(10, 2)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-
-  // Relations
-  categoryId  String
-  category    Category @relation(fields: [categoryId], references: [id])
-  orderItems  OrderItem[]
-
-  @@index([categoryId])
-  @@map("products")
-}
-```
-
-### Enums
-
-```prisma
-enum OrderStatus {
-  PENDING
-  PROCESSING
-  SHIPPED
-  DELIVERED
-  CANCELLED
-}
-```
-
-### PostGIS Geometry Support
-
-```prisma
-model Location {
-  id    String @id @default(cuid())
-  name  String
-  // PostGIS geometry stored as Unsupported type
-  point Unsupported("geometry(Point, 4326)")
-
-  @@map("locations")
-}
-```
-
----
-
-## Repository Pattern
-
-```typescript
-// packages/db/src/lib/product/product-repository.service.ts
-import { Injectable } from '@nestjs/common';
-import { PrismaService } from '../prisma.service';
-import { Prisma, Product } from '@prisma/client';
-
-@Injectable()
-export class ProductRepositoryService {
-  constructor(private readonly prisma: PrismaService) {}
-
-  async findAll(params?: {
-    skip?: number;
-    take?: number;
-    cursor?: Prisma.ProductWhereUniqueInput;
-    where?: Prisma.ProductWhereInput;
-    orderBy?: Prisma.ProductOrderByWithRelationInput;
-  }): Promise<Product[]> {
-    return this.prisma.product.findMany(params);
-  }
-
-  async findById(id: string): Promise<Product | null> {
-    return this.prisma.product.findUnique({
-      where: { id },
-      include: { category: true },
-    });
-  }
-
-  async create(data: Prisma.ProductCreateInput): Promise<Product> {
-    return this.prisma.product.create({ data });
-  }
-
-  async update(id: string, data: Prisma.ProductUpdateInput): Promise<Product> {
-    return this.prisma.product.update({
-      where: { id },
-      data,
-    });
-  }
-
-  async delete(id: string): Promise<Product> {
-    return this.prisma.product.delete({ where: { id } });
-  }
-}
-```
-
----
-
-## Query Patterns
-
-### Filtering and Pagination
-
-```typescript
-const products = await prisma.product.findMany({
-  where: {
-    name: { contains: 'shirt', mode: 'insensitive' },
-    price: { gte: 10, lte: 100 },
-    category: { name: 'Clothing' },
-  },
-  skip: 0,
-  take: 20,
-  orderBy: { createdAt: 'desc' },
-  include: { category: true },
-});
-```
-
-### Transactions
-
-```typescript
-const [order, inventory] = await prisma.$transaction([
-  prisma.order.create({ data: orderData }),
-  prisma.inventory.update({
-    where: { productId },
-    data: { quantity: { decrement: quantity } },
-  }),
-]);
-```
-
-### Raw SQL (PostGIS)
-
-```typescript
-const nearbyLocations = await prisma.$queryRaw`
-  SELECT id, name, ST_AsGeoJSON(point) as geojson
-  FROM locations
-  WHERE ST_DWithin(
-    point,
-    ST_SetSRID(ST_MakePoint(${lng}, ${lat}), 4326)::geography,
-    ${radiusMeters}
-  )
-`;
-```
-
----
-
-## Migration Workflow
-
-1. Modify `schema.prisma` with changes
-2. Generate migration: `pnpm prisma:migrate:dev --name descriptive_name`
-3. Review migration in `prisma/migrations/`
-4. Test locally before committing
-5. Apply in production: `pnpm prisma:migrate`
-
----
-
-## Seeding
-
-```typescript
-// packages/db/prisma/seed.ts
-import { PrismaClient } from '@prisma/client';
-
-const prisma = new PrismaClient();
-
-async function main() {
-  // Upsert to avoid duplicates
-  await prisma.category.upsert({
-    where: { slug: 'electronics' },
-    update: {},
-    create: {
-      name: 'Electronics',
-      slug: 'electronics',
-    },
-  });
-}
-
-main()
-  .catch(console.error)
-  .finally(() => prisma.$disconnect());
-```
-
----
-
-## Best Practices
-
-1. **`@@map`** — explicit table names เสมอ
-2. **Indexes** — `@@index` สำหรับ fields ที่ query บ่อย
-3. **Migration names** — descriptive (e.g., `add_product_inventory`)
-4. **Validate** — application layer ก่อน database operations
+- `@@map` / `@map` for explicit table and column names; `@@index` for FKs (not auto-indexed on Postgres) and frequently filtered fields. `Decimal` for money, never `Float`.
+- N+1: use `include`/`select` (or `relationLoadStrategy: 'join'` where supported) instead of per-row queries. Prefer `select` to avoid over-fetching sensitive fields.
+- Pagination: cursor for large sets; always cap `take`.
+- `update`/`delete` need a unique `where`; use `updateMany`/`deleteMany` knowingly (an empty `where` hits every row).
+- `$transaction([...])` (batch) for independent writes; interactive `$transaction(async tx => ...)` when logic depends on prior results (set `timeout`; use `tx`, not the outer client).
+- Raw SQL: only tagged-template `$queryRaw` / `$executeRaw` (parameterized). `$queryRawUnsafe`/`$executeRawUnsafe` with user input is SQL injection. PostGIS columns use `Unsupported(...)` and are only reachable via raw SQL.
+- One PrismaClient per process (singleton / DI); new instances per request or per hot reload exhaust connections. In serverless use a pooled connection string.
+- Seeds must be idempotent (`upsert`). Validate input in the application layer before DB operations.
+- Do not return Prisma model types across layers; map to domain entities / DTOs.

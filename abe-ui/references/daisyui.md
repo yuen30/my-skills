@@ -1,90 +1,19 @@
 Read when a project uses daisyUI (plugin, semantic classes like btn/card, data-theme themes).
 
-# daisyUI
+Docs: https://daisyui.com/docs (components: /components/, themes: /docs/themes/). Check `npm ls daisyui` first; v4 and v5 differ.
 
-daisyUI is a Tailwind CSS plugin that adds semantic component class names (`btn`, `card`, `modal`, `navbar`, ...) styled via CSS variables and swappable themes. This is a fundamentally different approach from shadcn/ui (unstyled Radix primitives copy-pasted into `components/ui/` and styled with raw utility classes) — the two are usually not combined in the same project.
+## Rules
 
-## Core Concepts (daisyUI v5)
+- Never mix daisyUI and shadcn/ui in one project. If heavy per-component overrides are needed everywhere, raise it as a decision (shadcn's copy-in-source fits better) instead of layering both.
+- v5 on Tailwind v4: register with `@plugin "daisyui";` in CSS after `@import "tailwindcss";`. v4 style `plugins: [require("daisyui")]` in `tailwind.config.js` is wrong for v5.
+- Options go inline: `@plugin "daisyui" { themes: light --default, dark --prefersdark; }`. Only list themes actually used.
+- Prefer semantic classes (`btn`, `card`, `input`) over hand-built utility stacks; plain Tailwind utilities still compose alongside.
+- Use theme colors (`bg-base-100`, `text-base-content`, `btn-primary`), never hardcoded Tailwind palette colors or hex, or theme switching breaks.
+- Don't fight the plugin with `!` overrides on daisyUI classes.
+- Custom themes: CSS variable blocks (`--color-primary`, `--radius-box`, `--size-field`) in a dedicated CSS file or the plugin block, not inline styles.
 
-### Installation (Tailwind v4)
+## Gotchas
 
-daisyUI v5 targets Tailwind CSS v4 and registers as a CSS `@plugin`, not a `tailwind.config.js` entry:
-
-```shell
-npm install -D daisyui@latest
-```
-
-```css
-/* app.css */
-@import "tailwindcss";
-@plugin "daisyui";
-```
-
-Optional config (theme list, base styles, logs) is passed inline in CSS:
-
-```css
-@plugin "daisyui" {
-  themes: light --default, dark --prefersdark, cupcake;
-  logs: false;
-}
-```
-
-### Semantic component classes
-
-Instead of composing raw utilities for every component, apply a semantic class and optional style/color/size modifiers:
-
-```html
-<button class="btn btn-primary btn-sm">Save</button>
-<div class="card bg-base-100 shadow-md">
-  <div class="card-body">
-    <h2 class="card-title">Title</h2>
-    <p>Body text</p>
-  </div>
-</div>
-<input type="text" class="input input-bordered w-full" placeholder="Email" />
-```
-
-Common component classes to know: `btn`, `card`, `modal`, `navbar`, `drawer`, `dropdown`, `input`, `select`, `checkbox`, `toggle`, `badge`, `alert`, `tabs`, `table`, `avatar`, `menu`, `steps`, `loading`, `progress`, `tooltip`. Full list: `https://daisyui.com/components/`.
-
-Modifier conventions:
-- Color: `-primary`, `-secondary`, `-accent`, `-neutral`, `-info`, `-success`, `-warning`, `-error`
-- Size: `-xs`, `-sm`, `-md`, `-lg`, `-xl`
-- Style: e.g. `btn-outline`, `btn-ghost`, `btn-link` for buttons
-
-Semantic classes are just Tailwind utility groups under the hood — regular Tailwind utilities (`flex`, `gap-4`, `p-4`) still compose fine alongside them.
-
-### Theming
-
-Themes are CSS variable sets (`base-100`, `primary`, `secondary`, etc.) selected via `data-theme` on `<html>` or any ancestor element — no `darkMode` config or `.dark` class wiring required (daisyUI handles it if a `--prefersdark` theme is registered):
-
-```html
-<html data-theme="light">
-```
-
-```html
-<!-- Scoped theme override on a subtree -->
-<div data-theme="cupcake">...</div>
-```
-
-Switch themes at runtime by setting the `data-theme` attribute via JS — no rebuild needed since themes are pure CSS.
-
-Built-in themes: `light`, `dark`, `cupcake`, `bumblebee`, `emerald`, `corporate`, `synthwave`, `retro`, `cyberpunk`, and more — full list and a live picker at `https://daisyui.com/docs/themes/`. Custom themes can be defined as CSS variable blocks; see docs for the token list (`--color-primary`, `--radius-box`, `--size-field`, etc.).
-
-### Accessibility notes
-
-daisyUI provides styling only, not JS behavior/ARIA wiring for interactive components (`modal`, `dropdown`, `tabs`) — verify the markup pattern in the docs example includes correct roles/`aria-*`/keyboard handling (e.g. the `modal` component relies on a `<dialog>` element with native focus-trap behavior); do not assume a semantic class name alone makes a component accessible.
-
-## Best Practices
-
-- Prefer daisyUI semantic classes over hand-rolled utility compositions for standard components (buttons, cards, forms, alerts) — that's the point of the library.
-- Use theme CSS variables (`bg-base-100`, `text-base-content`, etc.) rather than hardcoded Tailwind colors so components respect theme switching.
-- Don't fight the plugin by overriding every daisyUI class with `!important`-style utility overrides — if heavy customization is needed on most components, shadcn/ui's copy-in-source model may be a better fit for that project; raise it as a decision point rather than layering both.
-- Keep custom theme definitions in the CSS `@plugin "daisyui" { ... }` block or a dedicated theme CSS file, not scattered inline styles.
-
-## Canonical Source
-
-`https://daisyui.com/docs` — verify component class names, modifiers, and theme tokens here; daisyUI has changed conventions between v4 (`tailwind.config.js` plugin registration) and v5 (`@plugin` CSS directive) — confirm the installed major version before assuming installation syntax:
-
-```shell
-npm ls daisyui
-```
+- Themes switch with `data-theme` on `<html>` or any ancestor (scoped subtree works). No `.dark` class or `@custom-variant dark` wiring. `dark:` utilities do not follow `data-theme` unless you add a matching `@custom-variant`; prefer theme tokens instead.
+- v5 renamed things: `input-bordered`, `btn-group`, `form-control` and `label-text` from v4 are gone or changed. Check docs before copying v4 snippets. Input/select are bordered by default in v5.
+- Daisy gives styling only, not ARIA or keyboard behavior. `modal` should use native `<dialog>` (focus trap built in); `dropdown`, `tabs` need correct roles/`aria-*`. A class name does not make a component accessible.

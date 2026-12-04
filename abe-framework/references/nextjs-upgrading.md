@@ -1,49 +1,34 @@
 Read when bumping a Next.js major version, running codemods, or fixing upgrade breakage.
 
-# Next.js Upgrading
+# Next.js upgrading
 
 ## Prepare
 
-1. Require a clean or clearly understood working tree.
-2. Identify every Next.js app in the workspace and its package manager.
-3. Record installed versions of Next.js, React, React DOM, TypeScript, lint tooling, adapters, and major integrations.
-4. Inventory App Router, Pages Router, hybrid routes, custom server, runtime targets, experimental flags, and deprecated APIs.
-5. Read the migration guides under each installed `node_modules/next/dist/docs/`.
-6. Define the target version and verify its official requirements before changing dependencies.
+- Clean or understood working tree; find every Next app in the workspace and its package manager.
+- Record versions: Next, React, React DOM, TypeScript, lint tooling, adapters, major integrations. Inventory App/Pages/hybrid routes, custom server, runtime targets, experimental flags, deprecated APIs.
+- Read migration guides in each installed `node_modules/next/dist/docs/` and the official upgrade guide for the target; verify the target's requirements (Node, React, TS) first.
 
-## Execute incrementally
+## Execute
 
-1. Upgrade framework dependencies with the repository's package manager.
-2. Review available official codemods for the exact source and target versions.
-3. Inspect codemod diffs before accepting them; never combine them blindly with unrelated refactors.
-4. Resolve compiler and type errors in bounded groups.
-5. Update configuration, runtime, CI, containers, and deployment adapters only where required.
-6. Keep compatibility shims temporary and document their removal condition.
+1. Upgrade deps with the repo's package manager (Next and React together).
+2. Run official codemods for the exact source/target (`npx @next/codemod@latest ...`); inspect diffs; never mix with unrelated refactors.
+3. Fix compiler/type errors in bounded groups; change config/CI/containers/adapters only where required. Temporary shims get a documented removal condition.
+4. Run dev and check whether the managed `nextjs-agent-rules` block was refreshed; keep it intact and commit generated changes with the upgrade.
 
-Run the relevant development workflow and inspect whether Next.js created or refreshed the `nextjs-agent-rules` block. Keep the managed block intact and commit legitimate generated changes with the upgrade.
+## Commonly missed breakages (verify against the bundled migration guide)
 
-## Verification ladder
+- Next 15: `params`, `searchParams`, `cookies()`, `headers()`, `draftMode()` are async (must `await`); fetch/GET Route Handler caching defaults changed to uncached.
+- Next 16: `middleware` convention renamed to `proxy`; check removed/renamed config and experimental flags.
+- Peer-dependency warnings on React or auth/UI libraries are not harmless; check the library's support for the new React.
 
-Use repository-defined commands in this order where available:
+## Verification order
 
-1. install from lockfile
-2. focused tests for migrated behavior
-3. typecheck and lint
-4. full test suite
-5. production build and production-like start
-6. critical E2E journeys
-7. deployment smoke tests and observability checks
-
-Compare routing, rendering, caching, authentication, mutations, error handling, and asset behavior before and after the upgrade.
+Install from lockfile; focused tests; typecheck and lint; full tests; production build and start; critical E2E; deploy smoke and observability. Compare routing, rendering, caching, auth, mutations, errors, assets before/after.
 
 ## Risk controls
 
-- Separate framework upgrade commits from product refactors when practical.
-- Do not adopt canary or experimental features in production without explicit scope and rollback.
-- Preserve lockfile integrity and review transitive dependency changes.
-- Check third-party compatibility rather than assuming peer dependency warnings are harmless.
-- Stop when migration documentation conflicts with observed runtime behavior; reproduce and narrow the discrepancy first.
+Separate upgrade commits from product refactors. No canary/experimental features in production without scope and rollback. Review lockfile and transitive changes. Stop and reproduce when docs conflict with observed behavior.
 
 ## Handover
 
-Report source and target versions, migration guides used, codemods applied, manual changes, verification evidence, remaining deprecations, rollback path, and known risks.
+Source/target versions, guides used, codemods, manual changes, evidence, remaining deprecations, rollback path, risks.

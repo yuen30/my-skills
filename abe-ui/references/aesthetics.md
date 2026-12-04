@@ -1,164 +1,45 @@
 Read when designing a new look, landing page, or anything that should feel distinctive rather than default — typography, color, motion, layout.
 
-# Frontend Aesthetics & Creative UI
+## Core Philosophy
 
-Guide for creating distinctive, production-grade frontend interfaces that avoid generic AI aesthetics — bold design thinking, typography, color, motion, spatial composition, and visual details.
+สร้าง UI ที่ **unforgettable** ไม่ใช่ generic "AI slop" ที่ดูเหมือนกันทุกที่ ทุก design ต้องมี **clear conceptual direction** และ execute ด้วย **precision**
 
-## 🎯 Core Philosophy
+**Bold maximalism** และ **refined minimalism** ทั้งคู่ใช้ได้ key คือ **intentionality** ไม่ใช่ intensity
 
-สร้าง UI ที่ **unforgettable** — ไม่ใช่ generic "AI slop" ที่ดูเหมือนกันทุกที่ ทุก design ต้องมี **clear conceptual direction** และ execute ด้วย **precision**
+Every design must answer: **"What's the ONE thing someone will remember?"**
 
-**Bold maximalism** และ **refined minimalism** ทั้งคู่ใช้ได้ — key คือ **intentionality** ไม่ใช่ intensity
+Scope: this applies to new or marketing/brand surfaces. In an existing product, an established design system or shadcn/daisyUI theme wins over these opinions; express the direction through tokens, not by overriding components.
 
----
-
-## ⚠️ Strict Rules — NEVER Do These
-
-### ❌ Generic AI Aesthetics (BANNED)
+## NEVER (generic AI aesthetics)
 
 | Banned | Why |
 |--------|-----|
-| Inter, Roboto, Arial, system fonts | Overused, zero personality |
+| Inter, Roboto, Arial, system fonts as the display/brand face | Overused, zero personality |
 | Purple gradients on white backgrounds | Cliché AI-generated look |
 | Predictable card grids with rounded corners | Cookie-cutter, no context |
 | Space Grotesk as default | Converging on same choice |
 | Evenly-distributed pastel palettes | Timid, forgettable |
 | Generic hero + 3-column features layout | Template aesthetic |
 
-### ✅ Instead — Be Intentional
+## Design thinking (before coding)
 
-Every design must answer: **"What's the ONE thing someone will remember?"**
+1. **Context:** purpose, audience (what they expect and don't), constraints (framework, performance, accessibility).
+2. **Commit to a BOLD direction.** Pick an extreme and commit fully: brutally minimal, maximalist chaos, retro-futuristic, organic/natural, luxury/refined, playful/toy-like, editorial/magazine, brutalist/raw, art deco/geometric, soft/pastel, industrial/utilitarian, cyberpunk/glitch.
+3. **ONE signature element:** a dramatic typographic moment, an unexpected color combination, a surprising interaction, an unconventional layout, or a distinctive texture.
 
----
+Match implementation to vision: maximalist means elaborate code and layered effects; minimalist means restraint, precision, few elements done perfectly; editorial means a strong type system and grid; brutalist means raw HTML and intentional ugliness.
 
-## 🧠 Design Thinking Process (Before Coding)
+## Typography
 
-### Step 1: Understand Context
+- NEVER default to Inter, Roboto, Arial, system-ui. ALWAYS pair a distinctive display font with a refined body font. Vary choices between projects.
+- Pairings as direction, not defaults: Playfair Display + Source Serif 4 (editorial luxury), Clash Display + Satoshi (bold geometric), Space Mono + JetBrains Mono (retro-technical).
+- Define fonts as tokens (`--font-display`, `--font-body` via `@theme`), not per-component.
+- Dramatic scale makes hierarchy: hero `clamp(3rem, 8vw, 8rem)`, weight 900, line-height 0.9, tracking -0.03em; section `clamp(2rem, 4vw, 4rem)`, 700, 1.1; body `clamp(1rem, 1.2vw, 1.25rem)`, 1.6.
+- Load web fonts with `font-display: swap` and subset; limit weights (CLS/LCP). For Thai content pick a font that has Thai glyphs (e.g. Noto Sans Thai, IBM Plex Sans Thai, Prompt, Sarabun) and test line-height.
 
-- **Purpose:** What problem does this interface solve?
-- **Audience:** Who uses it? What do they expect/not expect?
-- **Constraints:** Framework, performance, accessibility requirements
+## Color & theme
 
-### Step 2: Commit to a BOLD Aesthetic Direction
-
-Pick an extreme and commit fully:
-
-| Direction | Characteristics |
-|-----------|----------------|
-| Brutally minimal | Extreme whitespace, single typeface, monochrome |
-| Maximalist chaos | Layered, dense, colorful, overwhelming intentionally |
-| Retro-futuristic | CRT effects, neon, monospace, dark backgrounds |
-| Organic/natural | Flowing shapes, earth tones, hand-drawn elements |
-| Luxury/refined | Serif fonts, gold accents, generous spacing, restraint |
-| Playful/toy-like | Rounded, bouncy animations, bright primaries |
-| Editorial/magazine | Strong grid, dramatic typography scale, pull quotes |
-| Brutalist/raw | System fonts at extremes, borders, no decoration |
-| Art deco/geometric | Symmetry, gold lines, angular patterns |
-| Soft/pastel | Gentle gradients, rounded, light, airy |
-| Industrial/utilitarian | Monospace, yellow/black, functional, no frills |
-| Cyberpunk/glitch | Neon on dark, glitch effects, scanlines |
-
-### Step 3: Define Differentiation
-
-What makes this **UNFORGETTABLE**? Commit to ONE signature element:
-- A dramatic typographic moment
-- An unexpected color combination
-- A surprising interaction pattern
-- An unconventional layout structure
-- A distinctive texture or atmosphere
-
----
-
-## 🔤 Typography
-
-### Rules
-
-- **NEVER** use generic fonts (Inter, Roboto, Arial, system-ui)
-- **ALWAYS** pair a distinctive display font with a refined body font
-- **Vary** between projects — never converge on the same choice
-
-### Approach
-
-```css
-/* ✅ CORRECT — Distinctive, intentional pairing */
-:root {
-  --font-display: 'Playfair Display', serif;    /* Editorial luxury */
-  --font-body: 'Source Serif 4', serif;
-}
-
-/* ✅ CORRECT — Bold geometric */
-:root {
-  --font-display: 'Clash Display', sans-serif;  /* Sharp, modern */
-  --font-body: 'Satoshi', sans-serif;
-}
-
-/* ✅ CORRECT — Retro-futuristic */
-:root {
-  --font-display: 'Space Mono', monospace;      /* Technical */
-  --font-body: 'JetBrains Mono', monospace;
-}
-
-/* ❌ WRONG — Generic, forgettable */
-:root {
-  --font-display: 'Inter', sans-serif;
-  --font-body: 'Inter', sans-serif;
-}
-```
-
-### Typography Scale
-
-```css
-/* Dramatic scale creates hierarchy */
-.hero-title {
-  font-size: clamp(3rem, 8vw, 8rem);
-  font-weight: 900;
-  line-height: 0.9;
-  letter-spacing: -0.03em;
-}
-
-.section-title {
-  font-size: clamp(2rem, 4vw, 4rem);
-  font-weight: 700;
-  line-height: 1.1;
-}
-
-.body {
-  font-size: clamp(1rem, 1.2vw, 1.25rem);
-  line-height: 1.6;
-}
-```
-
----
-
-## 🎨 Color & Theme
-
-### Rules
-
-- **Commit** to a cohesive palette — not scattered colors
-- **Dominant colors** with sharp accents outperform timid, evenly-distributed palettes
-- **Vary** between light and dark themes across projects
-
-### Approach
-
-```css
-/* ✅ Bold, intentional palette */
-:root {
-  --color-bg: #0a0a0a;
-  --color-surface: #141414;
-  --color-text: #fafafa;
-  --color-text-muted: #737373;
-  --color-accent: #ff3d00;        /* ONE dominant accent */
-  --color-accent-subtle: #ff3d0020;
-}
-
-/* ✅ Refined, restrained palette */
-:root {
-  --color-bg: #fdf6e3;
-  --color-surface: #fff;
-  --color-text: #1a1a1a;
-  --color-text-muted: #6b6b6b;
-  --color-accent: #c41e3a;        /* Deep, intentional red */
-  --color-border: #e8e0d4;
-}
-```
-
+- Commit to a cohesive palette. Dominant colors with ONE sharp accent beat timid evenly-distributed palettes. Alternate light and dark across projects.
+- Bold example: near-black bg, slightly lighter surface, off-white text, muted gray text, one hot accent (orange-red). Refined example: cream bg, white surface, near-black text, one deep red accent, warm border.
+- Define the palette as theme tokens in OKLCH (see theming.md / tailwind-v4.md), never hex literals in components or CSS.
+- Accessibility: text 4.5:1, large text/UI 3:1 on every surface, including muted text and accent-on-surface. Boldness never justifies failing contrast.

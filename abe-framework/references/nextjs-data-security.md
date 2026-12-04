@@ -1,57 +1,37 @@
 Read when implementing or auditing Next.js security (authn/authz, Server Actions, Route Handlers, env vars, caching, CSP).
 
-# Next.js Data Security Review
+# Next.js data security
 
-## Review workflow
-
-1. Resolve the installed `next` package from the affected app.
-2. Read the relevant bundled guides for authentication, data security, Server Actions, Route Handlers, environment variables, caching, proxy behavior, and CSP.
-3. Map every external entry point and trust boundary.
-4. Trace sensitive data from request to storage, cache, logs, and client output.
-5. Report findings with file evidence, impact, exploit path, and smallest safe remediation.
+Workflow: resolve installed `next`; read its bundled guides (auth, data security, Server Actions, Route Handlers, env vars, caching, proxy, CSP); map every entry point and trust boundary; trace sensitive data from request to storage, cache, logs, client output; report findings with file evidence, impact, exploit path, smallest fix.
 
 ## Required invariants
 
-- Authenticate identity and authorize the requested resource or action separately.
-- Re-authorize every mutation inside its Server Action, Route Handler, or use case.
-- Treat route params, search params, headers, cookies, form data, and JSON bodies as untrusted input.
-- Validate shape, size, allowed values, and ownership before side effects.
+- Authenticate identity and authorize the resource/action separately.
+- Re-authorize every mutation inside its Server Action, Route Handler, or use case. Server Actions are public HTTP endpoints; hiding the button is not protection.
+- Authorization lives in the use case or data-access boundary, not only in layouts, Proxy/middleware, or hidden UI.
+- Treat params, search params, headers, cookies, form data, JSON bodies as untrusted. Validate shape, size, allowed values, ownership before side effects.
 - Return minimal DTOs; never pass raw ORM records or vendor responses to Client Components.
-- Keep secrets and privileged clients server-only.
-- Never place secrets in browser-exposed environment variables.
-- Keep authorization in the use case or data-access boundary, not only in layouts, Proxy, middleware, or hidden UI.
-- Isolate user-specific cached data by identity and authorization context, or do not cache it.
-- Apply rate limits and idempotency where expensive or repeatable mutations create risk.
+- Secrets and privileged clients are server-only; never in browser-exposed env vars (`NEXT_PUBLIC_*` is inlined into the bundle).
+- Isolate user-specific cached data by identity/authorization context, or do not cache it.
+- Rate limit and make idempotent expensive or repeatable mutations.
 
-## Boundary inventory
+## Boundary inventory (audit at least)
 
-Audit at least:
+Server Actions/form actions; Route Handlers and legacy API Routes; dynamic/search params; auth callbacks and session refresh; redirects, rewrites, Proxy/middleware; uploads, downloads, webhooks, third-party callbacks; env var reads; server-to-client props and serialized errors; caches, revalidation, logs, analytics, traces.
 
-- Server Actions and form actions
-- Route Handlers and legacy API Routes
-- dynamic route params and search params
-- authentication callbacks and session refresh
-- redirects, rewrites, Proxy, and middleware
-- uploads, downloads, webhooks, and third-party callbacks
-- environment variable reads
-- server-to-client props and serialized errors
-- caches, revalidation, logs, analytics, and traces
+## Defense in depth
 
-## Defense-in-depth
-
-- Use server-only import guards where supported by the installed version.
-- Use CSP appropriate to the deployment and rendering model.
-- Treat tainting or framework-generated action protections as additional controls, not substitutes for validation and authorization.
-- Avoid exposing internal identifiers when a public identifier or scoped lookup is sufficient.
-- Map errors to stable public responses without leaking stack traces, queries, tokens, or private records.
+- `server-only` import guards where supported; CSP suited to the deployment/rendering model.
+- Tainting and built-in action protections are extra controls, not substitutes for validation and authorization.
+- Prefer public identifiers or scoped lookups over exposing internal IDs.
+- Map errors to stable public responses; no stack traces, queries, tokens, private records.
 
 ## Verification
 
-- Add or run negative tests for unauthenticated, unauthorized, cross-tenant, malformed, replayed, and oversized requests.
-- Verify secrets are absent from client bundles and generated output.
-- Verify cached responses cannot cross users or tenants.
-- Re-run repository-defined typecheck, tests, lint, and build commands.
+- Negative tests: unauthenticated, unauthorized, cross-tenant, malformed, replayed, oversized.
+- Secrets absent from client bundles/generated output; cached responses cannot cross users/tenants.
+- Run repo typecheck, tests, lint, build.
 
-## Report format
+## Report
 
-Order findings by severity. For each finding include location, violated invariant, realistic impact, evidence, and remediation. Distinguish confirmed vulnerabilities from hardening suggestions.
+Order by severity: location, violated invariant, realistic impact, evidence, remediation. Separate confirmed vulnerabilities from hardening suggestions.

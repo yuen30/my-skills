@@ -63,14 +63,10 @@ python3 evals/haiku/run.py --effort low            # ให้ตรง effort �
 
 | Skill | Description |
 |-------|-------------|
-| [docker](./docker/) | Docker & Docker Compose best practices, templates, and troubleshooting |
-| [redis](./redis/) | Redis as a cache layer — connection setup (Node/Python/Go), cache-aside, TTL, invalidation, distributed locks, pub/sub, docker-compose |
-| [rabbitmq](./rabbitmq/) | RabbitMQ as a message broker — exchange types, ack/prefetch, dead-letter exchanges, docker-compose, idempotent consumers |
 | [abe-ui](./abe-ui/) | UI kit skill on Tailwind CSS v4 — shadcn/ui or daisyUI (auto-detect), theming, dark mode, MCP/registry, visual design/aesthetics |
 | [ci-cd](./ci-cd/) | CI/CD to AWS ECR/EC2/ECS — GitHub Actions and Bitbucket Pipelines, smoke test, rollback |
 | [abe-data](./abe-data/) | ORM skill — Prisma, Drizzle, Eloquent, SQLAlchemy/Alembic: detect ORM, schema, migrations, queries, transactions, repository layer |
 | [project-structure](./project-structure/) | Where code and folders go across stacks — Next.js/React layers, Go Fiber, monorepo, Astro, Django, Odoo, Frappe |
-| [monorepo-scaffold-nextjs-go](./monorepo-scaffold-nextjs-go/) | Monorepo scaffold for Next.js 16+ App Router + Go 1.20+ microservices with shared infrastructure and swappable API adapters |
 
 ### Frameworks
 
