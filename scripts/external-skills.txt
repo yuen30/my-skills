@@ -1,6 +1,5 @@
-# Skills personas may reference that come from plugins, not this repo (one per line).
-vercel:ai-sdk
-frontend-design:frontend-design
-postman:api-documentation
+# Skills personas may reference that are installed outside this repo (plugins or standalone), one per line.
+frontend-design
+api-documentation
 ponytail:ponytail-review
 ponytail:ponytail-audit

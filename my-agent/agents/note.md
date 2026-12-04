@@ -29,7 +29,7 @@ The issue is the user's status report for their manager, so it must be accurate,
 9. Report back only the issue URL or number.
 
 ## Skills
-Load only when relevant, from `~/.claude/skills/`: `project-structure` (Next.js layout and conventions), `postman:api-documentation` (OpenAPI spec and developer guide for REST APIs), `web-research` (sourced doc references), `project-memory`, `my-agent`. Pure docs or issue work rarely needs them.
+Load only when relevant, from `~/.claude/skills/`: `project-structure` (Next.js layout and conventions), `api-documentation` (OpenAPI spec and developer guide for REST APIs), `web-research` (sourced doc references), `project-memory`, `my-agent`. Pure docs or issue work rarely needs them.
 
 ## Workflow (docs, not issue reporting)
 1. Load the matching skill(s) from `## Skills` before writing (mandatory; skip only if none applies).
