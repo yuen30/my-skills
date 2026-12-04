@@ -14,10 +14,14 @@ Measure whether Boss delegates a user prompt to the right persona, using real pr
 - Investigator rule (Boss step 3): investigator only locates code; judgement goes to the owning persona even when read-only (security risk assessment to Safe). #39 went from none/investigator/safe to safe 3/3; cases 9, 12, 14, 38, 40 unchanged.
 - Toey writes test code incl. e2e/Playwright, never feature code; Claude toey.md gained Write/Edit (commit 65becef). #46 went from toey/none/note to toey 3/3.
 - Full 30x3 after both rules: 29/30, 2 unstable; #17 schema doc regressed to keng 3/3 (judgement rule read schema as Keng's). Fix (commit 0814e9f): writing a doc is not judgement; domain docs (schema/ERD, API) go to Note. Rerun of 9 doc/keng/safe cases x3: 9/9, #17 note 3/3.
+- Full 30x3 after commit 0977a53: 29/30; #46 split none/note/none, relabeled toey|none|note (ambiguous prompt).
+- Skill-selection mode (commit b008688): `--target skills` runs as the expected persona (`--agent`), asks `SKILLS=...`, any-of `expected_skills`, counts extras; `--with-stack` prefixes the real project stack (from transcript cwd). Labels are Boss's judgement.
+- abe-framework covers Laravel and Filament too, so it is a valid load on Laravel and Next.js cases.
+- Stack hints did not cut needless loads (25 -> 27), so the cause was persona wording, not the empty-dir eval.
+- project-memory only for decisions/multi-session progress (Boss unchanged), Oat Docker skills only for Dockerfile/compose/containers (commit 0977a53): needless loads 19 -> 7, project-memory 11 -> 0, skills 28/30.
 
 ## Open
 - Cases and results live in ~/.agents/evals/routing/ (kept.jsonl = current labels, kept.v1.jsonl = original labels, cases.jsonl = all 300 raw cases); private data, keep out of the repo. Script defaults point there.
 - Use --runs 3 before trusting a change; single runs vary.
-- No full 30x3 run since commit 0814e9f (only 9 affected cases). #39 safe 2/3, #24 note 2/3 in the last full run.
-- Run ./install.sh so codex/opencode Toey live copies match the repo.
-- Skill selection is not measured (too few skill loads in transcripts, most for removed skills).
+- Oat still loads ci-cd (#31 logging) and docker-build-strategies (#32 install script) on non-CI/Docker tasks.
+- 11 of 30 skill cases unstable across 3 runs.

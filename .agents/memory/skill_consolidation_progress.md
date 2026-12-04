@@ -25,4 +25,4 @@ Fewer, non-overlapping skills with references/; personas reference only existing
 
 ## Next
 - Confirm a new session no longer loads the 6 plugins above (no mcp__plugin_activecampaign_*, qt-docs, figma tools).
-- Verify skill selection in a real session (headless `claude -p` test was inconclusive).
+- Skill selection now measured by the routing eval skills mode (see routing_eval_progress.md); a real-session check is still open.
