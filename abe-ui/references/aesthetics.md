@@ -24,12 +24,49 @@ Scope: this applies to new or marketing/brand surfaces. In an existing product, 
 ## Typography
 
 - Pair a distinctive display font with a refined body font; vary between projects. Define as tokens (`--font-display`, `--font-body` in `@theme`).
-- Load web fonts with `font-display: swap`, subset, few weights (CLS/LCP). For Thai pick a font with Thai glyphs (Noto Sans Thai, IBM Plex Sans Thai, Prompt, Sarabun) and test line-height.
+- Load web fonts with `font-display: swap`, subset, few weights (CLS/LCP).
+- Latin pairings to start from (vary per project): Playfair Display + Source Serif 4 (editorial), Clash Display + Satoshi (geometric), Space Mono + JetBrains Mono (technical).
+
+### Thai fonts (ฟอนต์ไทย)
+
+| Use | Font | Note |
+|---|---|---|
+| Headline, modern UI (loopless) | Prompt, Kanit | Strong, geometric; avoid for long body text |
+| Body, app UI | IBM Plex Sans Thai, Noto Sans Thai | Pairs with IBM Plex Sans / Noto Sans Latin |
+| Long-form, formal documents (looped) | Sarabun, IBM Plex Sans Thai Looped, Noto Sans Thai Looped | Most readable for paragraphs; government/official tone |
+
+- Mixed Thai + Latin: put the Latin display face first and the Thai font as fallback, e.g. `--font-display: 'Clash Display', 'Prompt', sans-serif;` `--font-body: 'IBM Plex Sans Thai', 'Noto Sans Thai', sans-serif;`. Check Thai glyphs render from the intended font, not the system fallback.
+- Load only the `thai` + `latin` subsets and 2–3 weights.
+
+### Type scale (default)
+
+| Role | font-size | weight | line-height | letter-spacing |
+|---|---|---|---|---|
+| Hero | `clamp(3rem, 8vw, 8rem)` | 900 | 0.9 (Latin) / 1.25 (Thai) | -0.03em (Latin) / 0 (Thai) |
+| Section title | `clamp(2rem, 4vw, 4rem)` | 700 | 1.1 (Latin) / 1.35 (Thai) | 0 |
+| Body | `clamp(1rem, 1.2vw, 1.25rem)` | 400 | 1.6 (Latin) / 1.75 (Thai) | 0 |
+
+- Thai pitfall: tight line-height (< 1.2) clips stacked vowels and tone marks (สระบน/ล่าง, วรรณยุกต์), and negative letter-spacing breaks Thai clusters. Use the Thai values above for any text that may contain Thai.
+- Define the scale as tokens in `@theme` (`--text-hero`, `--text-section`, `--text-body`), not per-component values.
 
 ## Color
 
 - Dominant colors with ONE sharp accent beat evenly-distributed palettes.
 - Contrast: text 4.5:1, large text/UI 3:1 on every surface, including muted text and accent-on-surface. Boldness never justifies failing contrast.
+- Brand palettes below override the "distinctive palette" advice: every project belongs to TOA or Captain, so always use that company's palette and spend creativity on type, layout and motion instead.
+- Before choosing or applying any colors, ASK the user which company the work is for (TOA or Captain). Do not infer it from the logo, repo name or existing styles, and do not pick a default. Wait for the answer before writing color tokens.
+
+### Company palettes (TOA, Captain)
+
+| Company (logo file) | Primary (dominant) | Accent | Neutral | Use |
+|---|---|---|---|---|
+| TOA (`logo.svg`) | `#003E92` blue | `#E50019` red | `#FFFFFF` | Blue surfaces/headers, red for one CTA or highlight per view |
+| Captain (`logo_ct.svg`) | `#062D5D` navy | `#FEC500` yellow | `#FCFCFD` | Navy surfaces/text, yellow for CTA, badges, highlights |
+
+- Define as tokens (`--color-brand`, `--color-brand-accent`, `--color-brand-fg`) in `@theme`; derive tints/shades with `color-mix()`, not new hex values. Pick the palette by company.
+- Contrast (WCAG, measured): white on `#003E92` 9.98:1, white on `#E50019` 4.83:1 (AA body text, barely), white on `#062D5D` 13.63:1, `#062D5D` on `#FEC500` 8.57:1.
+- Never: yellow `#FEC500` text on white (1.59:1), blue on red or red on blue (2.07:1). Yellow is a fill with navy text, not a text color on light backgrounds.
+- Red `#E50019` is for accents and errors in the TOA palette; when red is the brand accent, give error states an icon/label too so they aren't confused with branding.
 - Gradients/overlays use `color-mix()` on tokens so dark mode and themes still work. Keep text contrast over gradients and images; decoration is `aria-hidden`/CSS background, never content.
 
 ## Motion and layout pitfalls

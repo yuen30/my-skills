@@ -26,6 +26,7 @@ Never mix daisyUI classes into a shadcn/ui project or the reverse. They are alte
 ## Shared Rules (both kits)
 
 - Use theme tokens (`bg-background`, `text-foreground` in shadcn; `bg-base-100`, `text-base-content` in daisyUI), never hex or raw palette colors. Colors are OKLCH. Theme and dark mode depend on this.
+- Brand colors: before choosing or applying colors, ask the user which company the work is for (TOA or Captain) and wait for the answer; then use that company's palette from [references/aesthetics.md](references/aesthetics.md). Never infer the company or pick a default.
 - Compose the kit's component, don't fork or hand-roll markup.
 - Accessibility is not automatic: check roles, `aria-*`, focus and keyboard behavior on interactive parts.
 - Confirm installed versions (`npm ls tailwindcss daisyui`) before using version-specific syntax.
