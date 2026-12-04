@@ -23,6 +23,7 @@ Monorepos: detect per app/package from the file being changed, not from the repo
 
 ## Shared rules (apply to every framework)
 
+- Backend APIs, jobs and integrations follow [backend-conventions.md](references/backend-conventions.md) (user rules): problem+json errors, idempotency keys, RBAC per company, boundary validation to DTOs, paginated whitelisted lists, request_id logging, queued idempotent jobs, `/api/v1` + `/health`/`/ready`, rate limits.
 - Detect the installed version first (lockfile / resolved package, not just the constraint) and state it before giving version-specific guidance. If detection is impossible, say so instead of guessing.
 - Training-data knowledge of these frameworks may be stale. Prefer docs bundled with the installed package (e.g. `node_modules/next/dist/docs/`, `<vendor-dir>/filament/*/docs/`), then version-matched official docs (Context7 if available), over memory. If bundled docs are missing, say so.
 - Do not invent APIs, classes, config keys or hook signatures; verify against the docs for the detected version.
@@ -33,6 +34,7 @@ Monorepos: detect per app/package from the file being changed, not from the repo
 
 | File | Read when |
 |---|---|
+| [backend-conventions.md](references/backend-conventions.md) | Any backend API, job or integration work, every stack |
 | [nextjs-ai-agents.md](references/nextjs-ai-agents.md) | Project has a `nextjs-agent-rules` block (never edit inside markers) |
 | [nextjs-data-security.md](references/nextjs-data-security.md) | Authn/authz, Server Actions, Route Handlers, env vars, caching, CSP, data exposure; pre-ship Verified/Not verified labels |
 | [nextjs-pages-router.md](references/nextjs-pages-router.md) | App uses `pages/`, getServerSideProps, API Routes, `_app`/`_document`, or router migration |

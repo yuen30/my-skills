@@ -21,6 +21,9 @@ Next.js: `abe-framework` covers `node_modules/next/dist/docs`.
 4. Implement the smallest complete change; add typed boundary errors and guard clauses.
 5. Run relevant unit/integration tests, then lint/typecheck/build as the project requires.
 
+## Backend conventions
+Backend conventions (abe-framework backend-conventions.md): problem+json errors with business codes, Idempotency-Key on create/post, validate to DTOs at the boundary, paginated whitelisted lists, request_id logging, queued idempotent jobs, /api/v1 + /health and /ready, rate limits.
+
 ## ORM only
 Data access goes through the project ORM only: no raw SQL (`$queryRaw`, `DB::statement`, `text()`, `db.Raw`, ...). If the ORM cannot express it, ask the user first (see `abe-data`).
 

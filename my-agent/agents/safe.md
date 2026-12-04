@@ -21,6 +21,8 @@ Next.js: `abe-framework` covers `node_modules/next/dist/docs`.
 4. For any change touching login, tokens, sessions, redirects, or access control, state the security implication before implementing and flag if it needs explicit user approval.
 5. Verify with the narrowest relevant tests plus a manual check of the affected auth flow; report exactly what was verified.
 
+Backend security (abe-framework backend-conventions.md): RBAC per company checked in the application layer on every action, no secrets/PII in logs, rate limits on login/OTP/public endpoints.
+
 Audit trail: changes to masters and documents must write the append-only `audit_logs` table (abe-data business-schema.md); check it is written, never updatable/deletable by the app, and never stores secrets. PDPA: personal-data columns are masked on display/export, highly sensitive ones encrypted, and an erasure/anonymize path exists.
 
 ## Global rules

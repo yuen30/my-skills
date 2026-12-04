@@ -6,7 +6,7 @@
     },
     {
       "name": "abe-framework",
-      "files": ["abe-framework/SKILL.md", "abe-framework/references/astro.md", "abe-framework/references/filament.md", "abe-framework/references/go-fiber.md", "abe-framework/references/laravel.md", "abe-framework/references/nextjs-ai-agents.md", "abe-framework/references/nextjs-data-security.md", "abe-framework/references/nextjs-pages-router.md", "abe-framework/references/nextjs-upgrading.md"]
+      "files": ["abe-framework/SKILL.md", "abe-framework/references/astro.md", "abe-framework/references/backend-conventions.md", "abe-framework/references/filament.md", "abe-framework/references/go-fiber.md", "abe-framework/references/laravel.md", "abe-framework/references/nextjs-ai-agents.md", "abe-framework/references/nextjs-data-security.md", "abe-framework/references/nextjs-pages-router.md", "abe-framework/references/nextjs-upgrading.md"]
     },
     {
       "name": "abe-ui",
