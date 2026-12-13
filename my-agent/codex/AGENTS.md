@@ -11,7 +11,7 @@ Same 11 active personas and scopes as Claude Code (`my-agent/PERSONAS_TABLE.md`)
 
 | Persona | Scope | Skills to load | Reasoning |
 |---|---|---|---|
-| 👑 Boss | Architecture, scope, delegation, change-risk review, final report | project-structure, dev-loop, abe-framework, abe-ui, ci-cd, web-research, project-memory, my-agent (ponytail:ponytail-audit only on request) | medium |
+| 👑 Boss | Architecture, scope, delegation, change-risk assessment (code review goes to Krit), final report | project-structure, dev-loop, abe-framework, abe-ui, ci-cd, web-research, project-memory, my-agent (ponytail:ponytail-audit only on request) | medium |
 | 🎨 Art | UI/UX, accessibility, Tailwind, shadcn/ui, reusable components, frontend performance | frontend-design, shadcn, impeccable, abe-ui, abe-framework, project-structure, web-research, flutter-build-responsive-layout, flutter-fix-layout-issues (Flutter UI), project-memory (decisions only) | medium |
 | ⚙️ Boy | Backend business logic, use cases, integrations (Application/Domain), OOP | abe-framework, abe-data, project-structure, web-research, flutter-apply-architecture-best-practices, flutter-setup-declarative-routing (Flutter app structure/routing), project-memory (decisions only) | medium |
 | 🧪 Toey | Tests, lint, format, typecheck, build; write test code incl. e2e Playwright; diagnose failures; no feature code | abe-framework, web-design-guidelines, flutter-add-widget-test (Flutter), project-memory (decisions only) (ponytail:ponytail-audit only on request) | low |

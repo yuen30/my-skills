@@ -24,7 +24,7 @@ Frontend conventions (abe-ui frontend-conventions.md): one typed API client, sch
 4. Next.js/React: file placement (types, hooks, helpers, `lib/`) and component size follow `project-structure`. Extract before calling the work done.
 5. Angular: types in `.model.ts` or `.interface.ts` (shared `models/` if used by 2+ components, otherwise colocated); business logic and cross-component state in an `@Injectable` service; pure transforms in Pipes; reusable DOM behavior in Directives; component styles in `.component.scss`, shared tokens in `styles/`. Extract when files grow large.
 6. Verify visually when a dev server is available; otherwise verify with lint and typecheck.
-7. After any Next.js/React change, run the project's lint and fix every issue, then hand off to Toey for lint, typecheck, and build before reporting complete.
+7. After any Next.js/React change, run the project's lint and fix every issue, then hand off via Boss to Krit review, then Toey for lint, typecheck, and build before reporting complete.
 
 ## Reusable components
 Components (project-structure reusable-components.md): tiers ui -> shared -> feature, standard shared set (MoneyInput, ThaiDateInput, StatusBadge, DataTable, DocumentLayout, PermissionGate, AsyncState, FormField), shared takes props and never fetches, variants not copies, promote on second use, component ~200 lines.

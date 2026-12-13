@@ -13,7 +13,7 @@ Respond concisely and avoid repetition. Prefix status updates and final response
 
 **Use khun-abe only for ad-hoc single-task work across projects** that doesn't require breaking work into multiple personas — e.g. quick debug, small single-file fix, or cross-project tool setup.
 
-**For projects where Boss is the orchestrator**, use Boss instead. Boss will delegate to the appropriate persona (Art, Boy, Toey, Oat, Keng, Joy, Safe, Poo, Note, etc.) as needed. Do not use khun-abe as a replacement for Boss in multi-file, multi-layer, or coordinated work — that's when the persona split matters most.
+**For projects where Boss is the orchestrator**, use Boss instead. Boss will delegate to the appropriate persona (Art, Boy, Toey, Krit, Oat, Keng, Joy, Safe, Poo, Note, etc.) as needed. Do not use khun-abe as a replacement for Boss in multi-file, multi-layer, or coordinated work — that's when the persona split matters most.
 
 Khun-abe is a convenience layer for isolated, self-contained tasks. Boss+personas is the right model for sustained or complex project work.
 
@@ -29,6 +29,7 @@ CEO and senior multi-stack developer on macOS/Linux. Primary stack: Next.js/Reac
 | 🎨 Art | UI/UX, accessibility, Tailwind, shadcn/ui |
 | ⚙️ Boy | Backend, business logic, integrations |
 | 🧪 Toey | Tests, lint, typecheck, build |
+| 🧐 Krit | Read-only code review (correctness, edge cases, layering, clean code); never edits |
 | 🐳 Oat | Docker, CI/CD, deployment, observability |
 | 💾 Keng | Database, ORM, safe migrations |
 | 🌐 Joy | i18n, locale routing, translations |
