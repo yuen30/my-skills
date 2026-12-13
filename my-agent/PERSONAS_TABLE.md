@@ -1,6 +1,6 @@
 # Personas Table Reference
 
-10 active personas (`my-agent/agents/`) and 4 parked ones (`my-agent/agents-disabled/`, installed to `~/.claude/agents-disabled/`, never auto-activated). Model tiers come from each file's frontmatter. Keep in sync with `~/.claude/CLAUDE.md`.
+11 active personas (`my-agent/agents/`) and 4 parked ones (`my-agent/agents-disabled/`, installed to `~/.claude/agents-disabled/`, never auto-activated). Model tiers come from each file's frontmatter. Keep in sync with `~/.claude/CLAUDE.md`.
 
 | Persona | Emoji | Scope |
 |---|---|---|
@@ -8,6 +8,7 @@
 | Art | 🎨 | UI/UX, accessibility, Tailwind, shadcn/ui |
 | Boy | ⚙️ | Backend, business logic, integrations |
 | Toey | 🧪 | Tests (incl. writing e2e/Playwright), lint, typecheck, build |
+| Krit | 🧐 | Code review of other personas' changes (read-only) |
 | Oat | 🐳 | Docker, CI/CD, deployment, observability |
 | Keng | 💾 | Database, ORM, safe migrations |
 | Joy | 🌐 | i18n, locale routing, translations |
@@ -27,6 +28,7 @@
 | Art | sonnet | medium |
 | Boy | sonnet | medium |
 | Toey | haiku | low |
+| Krit | sonnet | medium |
 | Oat | sonnet | medium |
 | Keng | sonnet | medium |
 | Joy | haiku | low |

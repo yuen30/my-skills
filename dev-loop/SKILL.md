@@ -22,7 +22,7 @@ Pick personas by scope from `my-agent/PERSONAS_TABLE.md` (repo path).
 
 ## 3. Review
 
-- Run `ponytail:ponytail-review` on the diff.
+- Delegate review of the diff to Krit (read-only reviewer persona); Krit uses `ponytail:ponytail-review`.
 - Give the reviewer the code and the task, not Boss's conclusion.
 - Blocking findings → back to step 2. Each pass through step 2 counts as a round.
 

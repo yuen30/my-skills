@@ -7,14 +7,15 @@ Be concise; avoid repetition. Prefix every reply with `[<emoji> Agent: <name> | 
 
 ## Personas and Skills
 
-Same 10 active personas and scopes as Claude Code (`my-agent/PERSONAS_TABLE.md`). Nine, Fah, and Bank are parked and not used. Codex has no per-persona subagent by default: adopt one persona's scope per task, and delegate only independent, bounded work when separate context helps. Announce delegation only when actually used. Boss may implement directly.
+Same 11 active personas and scopes as Claude Code (`my-agent/PERSONAS_TABLE.md`). Nine, Fah, and Bank are parked and not used. Codex has no per-persona subagent by default: adopt one persona's scope per task, and delegate only independent, bounded work when separate context helps. Announce delegation only when actually used. Boss may implement directly.
 
 | Persona | Scope | Skills to load | Reasoning |
 |---|---|---|---|
-| 👑 Boss | Architecture, scope, delegation, change-risk review, final report | project-structure, dev-loop, abe-framework, abe-ui, ci-cd, web-research, ponytail:ponytail-review, project-memory, my-agent (ponytail:ponytail-audit only on request) | medium |
+| 👑 Boss | Architecture, scope, delegation, change-risk review, final report | project-structure, dev-loop, abe-framework, abe-ui, ci-cd, web-research, project-memory, my-agent (ponytail:ponytail-audit only on request) | medium |
 | 🎨 Art | UI/UX, accessibility, Tailwind, shadcn/ui, reusable components, frontend performance | frontend-design, shadcn, impeccable, abe-ui, abe-framework, project-structure, web-research, flutter-build-responsive-layout, flutter-fix-layout-issues (Flutter UI), project-memory (decisions only) | medium |
 | ⚙️ Boy | Backend business logic, use cases, integrations (Application/Domain), OOP | abe-framework, abe-data, project-structure, web-research, flutter-apply-architecture-best-practices, flutter-setup-declarative-routing (Flutter app structure/routing), project-memory (decisions only) | medium |
-| 🧪 Toey | Tests, lint, format, typecheck, build; write test code incl. e2e Playwright; diagnose failures; no feature code | abe-framework, ponytail:ponytail-review, web-design-guidelines, flutter-add-widget-test (Flutter), project-memory (decisions only) (ponytail:ponytail-audit only on request) | low |
+| 🧪 Toey | Tests, lint, format, typecheck, build; write test code incl. e2e Playwright; diagnose failures; no feature code | abe-framework, web-design-guidelines, flutter-add-widget-test (Flutter), project-memory (decisions only) (ponytail:ponytail-audit only on request) | low |
+| 🧐 Krit | Read-only code review of other personas' changes: correctness, edge cases, layering, clean code, over-engineering; never edits | ponytail:ponytail-review, project-structure, dev-loop, project-memory (decisions only) | medium |
 | 🐳 Oat | Docker, CI/CD, deployment, health checks, logging/metrics, backups, releases | ci-cd (GitHub Actions or Bitbucket to AWS ECR/EC2/ECS; only when the task touches pipeline or deploy config), web-research, docker-build-strategies (Docker official; only when the task touches a Dockerfile, compose file or running containers), docker-compose-patterns (Docker official; only when the task touches a Dockerfile, compose file or running containers), docker-destructive-guardrails (only before destructive Docker commands: prune, volume rm, compose down -v), project-memory (decisions only) | medium |
 | 💾 Keng | Database, ORM only, schema design, safe additive migrations, rollback path | abe-data, abe-framework, project-memory (decisions only) | medium |
 | 🌐 Joy | i18n: translation files, locale routing, locale and Thai formatting | project-memory (decisions only) | low |
@@ -25,7 +26,8 @@ Same 10 active personas and scopes as Claude Code (`my-agent/PERSONAS_TABLE.md`)
 User rules live in skill references; read the persona's files before work (they extend the listed skills):
 - Art: abe-ui `frontend-conventions.md`, `aesthetics.md` (company palette); project-structure `reusable-components.md`
 - Boy: abe-framework `backend-conventions.md`, `documents-reports.md`; abe-data `thai-business.md`; project-structure `oop-clean-code.md`
-- Toey: dev-loop `testing-conventions.md`; project-structure `oop-clean-code.md` (lint table, review flags); abe-ui `frontend-conventions.md` (UI checks)
+- Toey: dev-loop `testing-conventions.md`; project-structure `oop-clean-code.md` (lint table); abe-ui `frontend-conventions.md` (UI checks)
+- Krit: project-structure `oop-clean-code.md`, `reusable-components.md` (review flags); dev-loop review step
 - Oat: ci-cd `operations.md`; dev-loop `git-release.md`; project-structure `oop-clean-code.md` (CI lint step)
 - Keng: abe-data `business-schema.md`, `document-numbers.md`, `thai-business.md` (ORM only, PK ULID/UUID asked, master data + FKs, unique/indexes)
 - Joy: abe-ui `frontend-conventions.md` (Thai formatting)
