@@ -10,6 +10,7 @@ Detail for the my-agent backup. Read on demand; the core steps are in SKILL.md.
 | Claude Code, 4 parked personas | `my-agent/agents-disabled/*.md` | `~/.claude/agents-disabled/` | `install.sh` |
 | Codex CLI (one unified file) | `my-agent/codex/AGENTS.md` | `~/.codex/AGENTS.md` and `~/.agents/agents/AGENTS.md` (keep identical) | `install.sh` via `restore_personas.sh` |
 | Claude Code slash commands | `my-agent/commands/*.md` | `~/.claude/commands/` | `install.sh` |
+| Claude Code persona hooks (Krit Bash guard; tests excluded) | `my-agent/hooks/*.py` | `~/.claude/hooks/` | `install.sh` |
 | opencode | `my-agent/opencode/AGENTS.md`, `my-agent/opencode/agents/*.md` | `~/.config/opencode/` | `install.sh` via `restore_personas.sh` |
 
 - Active: boss, art, boy, toey, krit, oat, keng, joy, safe, poo, note.

@@ -24,7 +24,7 @@ if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
 else
   C_B="" C_D="" C_R="" C_CY="" C_GR="" C_YE="" C_RE=""
 fi
-TOTAL_STEPS=9
+TOTAL_STEPS=10
 STEP_N=0
 step() { STEP_N=$((STEP_N + 1)); printf '\n%s[%d/%d]%s %s%s%s\n' "$C_CY$C_B" "$STEP_N" "$TOTAL_STEPS" "$C_R" "$C_B" "$*" "$C_R"; }
 ok()   { printf '  %s✔%s %s\n' "$C_GR" "$C_R" "$*"; }
@@ -169,6 +169,28 @@ fi
 
 ok "$command_count commands copied to ~/.claude/commands"
 
+# --- 4b. Persona hooks (repo my-agent/hooks/*.py, minus tests -> ~/.claude/hooks/) ---
+step "Persona hooks"
+hook_count=0
+mkdir -p "$HOME/.claude/hooks"
+for hook_py in "$SCRIPT_DIR"/my-agent/hooks/*.py; do
+  [ -e "$hook_py" ] || continue
+  name="$(basename "$hook_py")"
+  case "$name" in test_*) continue ;; esac
+  live="$HOME/.claude/hooks/$name"
+  if [ ! -e "$live" ]; then
+    cp "$hook_py" "$live"
+    hook_count=$((hook_count + 1))
+  elif ! cmp -s "$hook_py" "$live"; then
+    cp "$live" "$live.bak"
+    cp "$hook_py" "$live"
+    echo "  backed up $live -> $live.bak"
+    hook_count=$((hook_count + 1))
+  fi
+  chmod +x "$live"
+done
+ok "$hook_count hooks copied to ~/.claude/hooks"
+
 step "Codex / opencode personas"
 bash "$SCRIPT_DIR/my-agent/scripts/restore_personas.sh" --force
 
@@ -297,6 +319,7 @@ summary_box \
   "Agents|$agent_count" \
   "Parked|$parked_count" \
   "Commands|$command_count" \
+  "Hooks|$hook_count" \
   "External|$external" \
   "Plugins|$savers" \
   "Persona skill check|$check" \
