@@ -202,7 +202,7 @@ else
   reg="$(python3 "$SCRIPT_DIR/my-agent/scripts/register_session_hook.py" "$SETTINGS" 2>/dev/null)" || reg="invalid"
   case "$reg" in
     added)   ok "SessionStart hook registered in $SETTINGS (backup: settings.json.bak)" ;;
-    present) ok "SessionStart hook already registered" ;;
+    present) ok "SessionStart hook already registered"; session_hook="present" ;;
     *)       warn "$SETTINGS is not valid settings JSON, SessionStart hook not registered"; session_hook="skipped" ;;
   esac
 fi
