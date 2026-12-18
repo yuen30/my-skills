@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="853" height="316" viewBox="0 0 853 316" role="img" aria-label="SessionStart hook → context">
+<rect width="853" height="316" rx="10" fill="#1e1e2e"/><path d="M0 10a10 10 0 0 1 10-10h833a10 10 0 0 1 10 10v26H0z" fill="#2a2a3c"/>
+<circle cx="20" cy="18" r="6" fill="#ff5f56"/><circle cx="40" cy="18" r="6" fill="#ffbd2e"/><circle cx="60" cy="18" r="6" fill="#27c93f"/>
+<text x="426" y="23" text-anchor="middle" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="13" fill="#a6adc8">SessionStart hook → context</text>
+<g font-family="SF Mono, Menlo, Consolas, 'Noto Sans Mono', 'Noto Sans Thai', monospace" font-size="14" fill="#cdd6f4" xml:space="preserve">
+<text x="24" y="76">Project memory (.agents/memory/MEMORY.md) — open only the progress files relevant to the</text>
+<text x="24" y="96">  request; check against git before trusting:</text>
+<text x="24" y="116"># Project Memory Index</text>
+<text x="24" y="156">- [Skill consolidation](skill_consolidation_progress.md) — done: 9 skills, checks + install</text>
+<text x="24" y="176">  prune; next: confirm synced plugins gone in a new session, skill selection in a real session</text>
+<text x="24" y="196">- [Skill version audit](skill_version_audit_progress.md) — done (2026-06); superseded by</text>
+<text x="24" y="216">  consolidation</text>
+<text x="24" y="236">- [Persona routing eval](routing_eval_progress.md) — in progress: persona 29/30, skills 28/30</text>
+<text x="24" y="256">  (needless loads 19 -&gt; 7) over 3 runs; next: Oat ci-cd/docker over-load</text>
+<text x="24" y="276">- [Project memory write + project skills](memory_learning_progress.md) — in progress: end-of-</text>
+<text x="24" y="296">  work write, SessionStart hook, project skills; next: confirm hook in a new session</text>
+</g></svg>

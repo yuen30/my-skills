@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="962" height="936" viewBox="0 0 962 936" role="img" aria-label="./install.sh">
+<rect width="962" height="936" rx="10" fill="#1e1e2e"/><path d="M0 10a10 10 0 0 1 10-10h942a10 10 0 0 1 10 10v26H0z" fill="#2a2a3c"/>
+<circle cx="20" cy="18" r="6" fill="#ff5f56"/><circle cx="40" cy="18" r="6" fill="#ffbd2e"/><circle cx="60" cy="18" r="6" fill="#27c93f"/>
+<text x="481" y="23" text-anchor="middle" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="13" fill="#a6adc8">./install.sh</text>
+<g font-family="SF Mono, Menlo, Consolas, 'Noto Sans Mono', 'Noto Sans Thai', monospace" font-size="14" fill="#cdd6f4" xml:space="preserve">
+<text x="24" y="76">+----------------------------------------+</text>
+<text x="24" y="96">|          my-skills installer           |</text>
+<text x="24" y="116">+----------------------------------------+</text>
+<text x="24" y="136">| พัฒนาโดย คุณเอฟ ทวีชัย</text>
+<text x="24" y="156">| Developed by F Taweechai</text>
+<text x="24" y="216">[1/10] Skills</text>
+<text x="24" y="236">  <tspan fill="#a6e3a1">✔</tspan> 9 skills copied to /Users/taweechai_y/.agents/skills (symlinked from /Users/taweechai_y/.claude/skills)</text>
+<text x="24" y="256">[2/10] Prune old skills</text>
+<text x="24" y="276">  <tspan fill="#a6e3a1">✔</tspan> 0 old skills pruned</text>
+<text x="24" y="296">[3/10] Claude personas</text>
+<text x="24" y="316">  <tspan fill="#a6e3a1">✔</tspan> 11 agent files copied to /Users/taweechai_y/.claude/agents</text>
+<text x="24" y="336">[4/10] Parked personas</text>
+<text x="24" y="356">  <tspan fill="#a6e3a1">✔</tspan> 4 parked personas copied to ~/.claude/agents-disabled</text>
+<text x="24" y="376">[5/10] Slash commands</text>
+<text x="24" y="396">  <tspan fill="#a6e3a1">✔</tspan> 0 commands copied to ~/.claude/commands</text>
+<text x="24" y="416">[6/10] Persona hooks</text>
+<text x="24" y="436">  <tspan fill="#a6e3a1">✔</tspan> 0 hooks copied to ~/.claude/hooks</text>
+<text x="24" y="456">[7/10] Codex / opencode personas</text>
+<text x="24" y="476">codex: 0 created, 2 unchanged, 0 skipped-differs, 0 overwritten</text>
+<text x="24" y="496">[8/10] External skills</text>
+<text x="24" y="516">  <tspan fill="#a6e3a1">✔</tspan> frontend-design already installed (anthropics/skills)</text>
+<text x="24" y="536">[9/10] Plugins (caveman, token-optimizer, ponytail)</text>
+<text x="24" y="556">  <tspan fill="#a6e3a1">✔</tspan> caveman (Claude Code, Codex, opencode where installed)</text>
+<text x="24" y="576">[10/10] Persona skill check</text>
+<text x="24" y="596">ok: 59 persona skill refs available</text>
+<text x="24" y="616">  …</text>
+<text x="24" y="656">+----------------------------------------+</text>
+<text x="24" y="676">| Skills                               9 |</text>
+<text x="24" y="696">| Pruned                               0 |</text>
+<text x="24" y="716">| Agents                              11 |</text>
+<text x="24" y="736">| Parked                               4 |</text>
+<text x="24" y="756">| Commands                             0 |</text>
+<text x="24" y="776">| Hooks                                0 |</text>
+<text x="24" y="796">| SessionStart hook              present |</text>
+<text x="24" y="816">| External                         15 ok |</text>
+<text x="24" y="836">| Plugins                           4 ok |</text>
+<text x="24" y="856">| Persona skill check                 ok |</text>
+<text x="24" y="876">| Elapsed                            12s |</text>
+<text x="24" y="896">+----------------------------------------+</text>
+<text x="24" y="916">| เรียบร้อยแล้วครับ ขอให้สนุกกับการโค้ดนะครับ</text>
+</g></svg>
