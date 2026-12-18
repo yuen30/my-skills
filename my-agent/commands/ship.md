@@ -11,8 +11,7 @@ Do the following, in order, respecting this project's/user's existing git-safety
 
 1. Run `git status --short` and `git diff` to see what is staged/unstaged. Identify exactly which files belong to the unit of work just completed (the task discussed immediately before this command was invoked) — do not sweep in unrelated pending changes from other tasks.
 2. Stage only those specific files by name.
-3. Create a new commit (never amend) with a concise conventional-commit-style message describing why the change was made. Resolve the target issue now, using the rules in step 5; if one exists, add a `Refs #N` line in the body. End with:
-   Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+3. Create a new commit (never amend) with a concise conventional-commit-style message describing why the change was made. Resolve the target issue now, using the rules in step 5; if one exists, add a `Refs #N` line in the body. End with the commit attribution line the harness gives for this session (e.g. `Co-Authored-By: <current model name> <noreply@anthropic.com>`); never hardcode a model name.
 4. Push the current branch to its remote. If the branch has no upstream yet, push with `-u origin <current-branch>`. Never force-push.
 5. Determine the target repo (`gh repo view --json nameWithOwner` or infer from `git remote -v`) and the target issue (from $ARGUMENTS or the most recent one filed this session).
 6. Post a comment on that issue via `gh issue comment <number> --body "..."` in Thai, summarizing: files committed, commit hash/message, and confirmation that it was pushed.
