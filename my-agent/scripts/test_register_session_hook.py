@@ -42,4 +42,12 @@ for i, raw in enumerate(["{bad", "[]", '{"hooks": []}', '{"hooks": {"SessionStar
 p = mk("d.json", {"hooks": {"SessionStart": [{"hooks": None}, "str", None, {"hooks": [1, None]}]}})
 assert register(p) == "added" and load(p)["hooks"]["SessionStart"][:4] == [{"hooks": None}, "str", None, {"hooks": [1, None]}]
 assert register(p) == "present"
+# mode 600 preserved; symlink stays a symlink, real file edited
+p = mk("m.json", {"k": 1})
+os.chmod(p, 0o600)
+assert register(p) == "added" and os.stat(p).st_mode & 0o777 == 0o600
+real = mk("real.json", {"k": 1})
+link = os.path.join(tmp.name, "link.json")
+os.symlink(real, link)
+assert register(link) == "added" and os.path.islink(link) and count(real) == 1
 print("ok")

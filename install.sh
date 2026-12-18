@@ -307,9 +307,15 @@ if command -v codex >/dev/null 2>&1; then
     warn "token-optimizer marketplace add failed (Codex)"; saver_warn=$((saver_warn + 1))
   fi
 fi
-if [ -d "$HOME/.config/opencode" ] && ! grep -qs "token-optimizer-opencode" "$HOME"/.config/opencode/opencode.json*; then
-  # Not edited by script: opencode.jsonc may hold comments and user settings
-  warn "opencode: add \"token-optimizer-opencode\" to the \"plugin\" array in ~/.config/opencode/opencode.jsonc"
+# opencode: add the npm plugin entry via script (idempotent; .bak before change; JSON with comments is left for manual edit)
+if [ -d "$HOME/.config/opencode" ] && command -v python3 >/dev/null 2>&1; then
+  oc="$(python3 "$SCRIPT_DIR/my-agent/scripts/register_opencode_plugin.py" "$HOME/.config/opencode" 2>/dev/null)" || oc="invalid"
+  case "$oc" in
+    added)   ok "token-optimizer-opencode added to opencode config (backup .bak)"; saver_ok=$((saver_ok + 1)) ;;
+    present) ok "token-optimizer-opencode already in opencode config"; saver_ok=$((saver_ok + 1)) ;;
+    bundle)  ok "opencode offline bundle present, npm entry not added"; saver_ok=$((saver_ok + 1)) ;;
+    *)       warn "opencode: add \"token-optimizer-opencode\" to the \"plugin\" array in ~/.config/opencode/opencode.jsonc"; saver_warn=$((saver_warn + 1)) ;;
+  esac
 fi
 savers="$saver_ok ok"
 [ "$saver_warn" -eq 0 ] || savers="$savers, $saver_warn warn"
