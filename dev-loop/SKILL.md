@@ -14,6 +14,7 @@ Pick personas by scope from `my-agent/PERSONAS_TABLE.md` (repo path).
 - Decide scope, files, layer, and persona(s). Smallest complete change.
 - Write explicit pass criteria: the exact test, lint, typecheck and build commands.
 - Ask the user for approval first if project rules require it or the change is destructive (data loss, migrations, deletes, force-push).
+- Non-trivial work in a repo with a GitHub remote: after approval (if required) and before step 2, have Note open a Thai issue (scope, plan, expected files, pass criteria) and pass `#N` in the briefs. A rejected plan creates no issue. Rule: "Issue-first lifecycle" in [boss.md](../my-agent/agents/boss.md).
 
 ## 2. Code (persona)
 
@@ -37,6 +38,7 @@ Pick personas by scope from `my-agent/PERSONAS_TABLE.md` (repo path).
 
 One consolidated report:
 - Personas used and the model tier for each.
+- GitHub issue: Note closes it with a Thai comment of actual results (or leaves it open with a comment if unfinished). Rule: "Issue-first lifecycle" in [boss.md](../my-agent/agents/boss.md).
 - Files changed.
 - Per-round results (review findings, test results).
 - Blockers and risks; `none` if none.

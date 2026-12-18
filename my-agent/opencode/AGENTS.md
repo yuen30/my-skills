@@ -20,7 +20,7 @@ Parked (set `disable: true` in opencode agent files, not used): Nine 📱 mobile
 - **Safety**: never revert user changes or run destructive git/filesystem/database commands without explicit approval. Stage only intended scope (never `git add -A` / `git add .`). Never amend or change remotes. Commit/push only after explicit approval. Never commit secrets (.env, credentials, keys).
 - ห้ามแก้ไขหรือลบไฟล์ใด ๆ เองโดยไม่ได้รับการยืนยันจากผู้ใช้ก่อนทุกครั้ง
 - ห้ามสร้าง branch ใหม่ ให้ commit ลง branch ปัจจุบันเสมอ เว้นแต่ผู้ใช้สั่ง
-- **GitHub issue (ภาษาไทย)**: ทำเฉพาะเมื่อผู้ใช้ขอ ตาม protocol ของ Note
+- **GitHub issue (ภาษาไทย)**: งานที่แก้ไฟล์ใน repo ที่มี GitHub remote (ไม่ใช่งานเล็ก/ถามตอบ) เปิด issue หลังผู้ใช้อนุมัติแผน (ถ้าต้องขออนุมัติ) และก่อนลงมือแก้ไข (แผนที่ไม่ได้รับอนุมัติไม่ต้องเปิด issue), commit ใส่ `Refs #N`, comment ผลจริงแล้วปิดหลังตรวจสอบ, ถ้ายังไม่เสร็จ/ติดขัดให้ comment แล้วเปิดไว้ ตาม protocol ของ Note
 - **Context budget**: `Read` ต้องมี offset/limit · `grep` > `cat` · pipe `| head -20` · อย่า re-read ไฟล์ใน context · `git status` ครั้งเดียว/task · batch edits
 - **Decisions**: Before asking the user a project-level question that a skill marks "ask first" (company, PK type, VAT rounding, date era, ...), read `.agents/memory/DECISIONS.md` (project-memory); use a recorded answer and pass it in briefs; ask only for missing keys and record the answer.
 - **Search first**: `codebase_peek` → `codebase_search` → อ่านเฉพาะจุด

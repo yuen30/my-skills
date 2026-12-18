@@ -61,21 +61,26 @@ Parked: Nine (mobile), Fah (SRE), Bank (ML), khun-abe (catch-all)
 
 ### Dev Loop Flow
 
-งาน feature, bugfix หรือ refactor จะวิ่งผ่าน dev-loop: Boss วางแผนและมอบหมายให้ persona, Krit review (REQUEST CHANGES จะวนกลับไปที่ persona เดิม), Toey verify ถ้า fail จะ retry หรือ escalate model ขึ้น 1 ระดับ (เกิน 3 round หรือ opus ยัง fail จะหยุดและรายงาน) และจะไม่ commit/push ถ้าไม่ได้รับการอนุมัติ
+งาน feature, bugfix หรือ refactor จะวิ่งผ่าน dev-loop: Boss วางแผนและมอบหมายให้ persona, Krit review (REQUEST CHANGES จะวนกลับไปที่ persona เดิม), Toey verify ถ้า fail จะ retry หรือ escalate model ขึ้น 1 ระดับ (เกิน 3 round หรือ opus ยัง fail จะหยุดและรายงาน) และจะไม่ commit/push ถ้าไม่ได้รับการอนุมัติ งานที่แก้ไฟล์ใน repo ที่มี GitHub remote จะมี issue ติดตาม: Note เปิด issue (มี label) หลังอนุมัติแผน และ comment ผลแล้วปิดเมื่องานเสร็จ ถ้างานค้างหรือหยุดกลางทาง issue จะเปิดค้างไว้
 
 ```mermaid
 flowchart TD
     A["คำขอจากผู้ใช้"] --> B["Boss วางแผน<br/>load skills + อ่าน memory"]
-    B --> C["Persona เขียนโค้ด<br/>haiku, sonnet, opus"]
+    B --> P{"ผู้ใช้อนุมัติแผน?"}
+    P -- "อนุมัติ หรือไม่ต้องขอ" --> N1["Note เปิด issue<br/>พร้อม label"]
+    P -- "ไม่อนุมัติ: ปรับแผน, ไม่เปิด issue" --> B
+    N1 --> C["Persona เขียนโค้ด<br/>haiku, sonnet, opus"]
     C --> D{"Krit review"}
     D -- "REQUEST CHANGES" --> C
     D -- "approve" --> E{"Toey verify"}
     E -- "fail" --> F{"รอบที่ 3 หรือ opus fail แล้ว?"}
     F -- "ไม่: retry, escalate หลัง fail 2 ครั้ง" --> C
-    F -- "ใช่" --> X["หยุดและรายงานผู้ใช้"]
+    F -- "ใช่" --> X["หยุดและรายงานผู้ใช้<br/>Note comment, issue เปิดค้างไว้"]
     E -- "pass" --> G["Boss รายงาน<br/>อัปเดต memory + project skills"]
     G --> H{"ผู้ใช้อนุมัติ"}
-    H -- "อนุมัติ" --> I["Commit / push"]
+    H -- "อนุมัติ" --> I["Commit (Refs #35;N) / push"]
+    I --> N2["Note comment ผลลัพธ์<br/>แล้วปิด issue"]
+    H -- "ไม่อนุมัติ" --> N2
 ```
 
 ## รายการ Skills

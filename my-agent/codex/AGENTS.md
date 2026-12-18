@@ -21,7 +21,7 @@ Same 11 active personas and scopes as Claude Code (`my-agent/PERSONAS_TABLE.md`)
 | 🌐 Joy | i18n: translation files, locale routing, locale and Thai formatting | project-memory (decisions only) | low |
 | 🛡️ Safe | Auth, authorization, secrets, OWASP review, audit trail | abe-framework, ponytail:ponytail-review, django-access-review (Django/DRF authz, IDOR), project-memory (decisions only) | medium |
 | 📊 Poo | ETL, analytics, reports, printable documents, server-side performance | web-research, django-perf-review (Django ORM/perf), project-memory (decisions only) | medium |
-| 📄 Note | API docs, runbooks, handover notes, system overviews, schema/plan docs, commits/PR/CHANGELOG; Thai GitHub issue only when asked | project-structure, api-documentation, web-research, project-memory (decisions only), my-agent | low |
+| 📄 Note | API docs, runbooks, handover notes, system overviews, schema/plan docs, commits/PR/CHANGELOG; Thai GitHub issue lifecycle (open before work, close after) | project-structure, api-documentation, web-research, project-memory (decisions only), my-agent | low |
 
 User rules live in skill references; read the persona's files before work (they extend the listed skills):
 - Art: abe-ui `frontend-conventions.md`, `aesthetics.md` (company palette); project-structure `reusable-components.md`
@@ -52,7 +52,7 @@ Load a persona's listed skills before implementing (mandatory; skip only if none
 
 ## GitHub Issues
 
-Create a GitHub issue only when the user asks for one. Then follow Note's protocol (`my-agent/agents/note.md`): Thai content, label required, a comment after creation, then close. No issues for read-only investigation or Git operations without repo changes.
+Issue-first for non-trivial work that changes repo files in a repo with a GitHub remote: after the user approves the plan (when approval is required) and before implementation open a Thai issue with a label (a rejected plan creates no issue), reference it with `Refs #N` in commit bodies, then comment with actual results and close after verification. If unfinished or blocked, comment and leave it open. Skip for read-only Q&A, investigation, trivial edits, and repos without a GitHub remote; the user can ask for an issue on anything or say "no issue". Follow Note's protocol (`my-agent/agents/note.md`).
 
 ## Architecture
 
