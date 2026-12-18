@@ -191,6 +191,22 @@ for hook_py in "$SCRIPT_DIR"/my-agent/hooks/*.py; do
 done
 ok "$hook_count hooks copied to ~/.claude/hooks"
 
+# Register the SessionStart memory hook in ~/.claude/settings.json (idempotent; backup first; skip if missing/invalid)
+SETTINGS="$HOME/.claude/settings.json"
+session_hook="registered"
+if ! command -v python3 >/dev/null 2>&1; then
+  warn "python3 not found, SessionStart hook not registered"; session_hook="skipped"
+elif [ ! -f "$SETTINGS" ]; then
+  warn "$SETTINGS missing, SessionStart hook not registered"; session_hook="skipped"
+else
+  reg="$(python3 "$SCRIPT_DIR/my-agent/scripts/register_session_hook.py" "$SETTINGS" 2>/dev/null)" || reg="invalid"
+  case "$reg" in
+    added)   ok "SessionStart hook registered in $SETTINGS (backup: settings.json.bak)" ;;
+    present) ok "SessionStart hook already registered" ;;
+    *)       warn "$SETTINGS is not valid settings JSON, SessionStart hook not registered"; session_hook="skipped" ;;
+  esac
+fi
+
 step "Codex / opencode personas"
 bash "$SCRIPT_DIR/my-agent/scripts/restore_personas.sh" --force
 
@@ -320,6 +336,7 @@ summary_box \
   "Parked|$parked_count" \
   "Commands|$command_count" \
   "Hooks|$hook_count" \
+  "SessionStart hook|$session_hook" \
   "External|$external" \
   "Plugins|$savers" \
   "Persona skill check|$check" \

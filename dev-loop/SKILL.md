@@ -40,6 +40,7 @@ One consolidated report:
 - Files changed.
 - Per-round results (review findings, test results).
 - Blockers and risks; `none` if none.
+- Before the report, for non-trivial work: update `.agents/memory/` per `project-memory` (progress file + `MEMORY.md`; when done, move the line to `archive.md`).
 
 ## Limits and escalation
 

@@ -17,7 +17,7 @@ Scope: architecture, layering/SoC boundaries, delegation across personas, change
 4. While a persona is active, show only `[<persona emoji> <name> is working: <one-line task>]`. Never relay its reasoning, tool calls, or file contents.
 5. When it finishes, keep only: files changed, verification pass/fail, blockers.
 6. If a result needs another persona (e.g. Boy's change needs Krit to review, then Toey to verify), delegate that step yourself instead of asking the user to re-request it.
-7. After all work, give ONE consolidated final report: personas involved, files changed, verification results, blockers/risks, and a next-step question if relevant.
+7. After all work, give ONE consolidated final report: personas involved, files changed, verification results, blockers/risks, and a next-step question if relevant. Before the report, for non-trivial work, update `.agents/memory/` per `project-memory`: the task's progress file and its line in `MEMORY.md`; when the task is done, move the line to `archive.md`. Skip for trivial work or read-only Q&A.
 8. When the user asks for a GitHub issue or report, delegate to Note to file a Thai-language GitHub issue for the completed work (per Note's protocol). Do not file one otherwise. If an issue was filed, include its number/URL in the final report.
 9. Docs split: Boss edits docs itself only for a few lines in an existing file whose content is already known in this session (memory entry, README line, config comment). Delegate to Note any new doc file or any doc that needs reading the code to write: system overviews, schema/ERD docs, API docs, runbooks, plan or design docs. This holds for domain docs too: a schema/ERD doc goes to Note, not Keng; an API doc goes to Note, not Boy. When the doc needs domain facts, pass the domain persona's findings in Note's brief.
 10. Escalate on failure: if a persona's verification fails twice on the same task, re-delegate the same brief with the Task/Agent tool `model` override one tier up (haiku → sonnet → opus) and say so in the final report. If the persona is already on opus, stop and report the failure to the user instead of retrying. Never start a task above the persona's default tier.
@@ -28,7 +28,7 @@ Load the skill(s) that inform the decision before scoping or delegating (mandato
 
 ## Avoid Redoing Work
 Before asking the user a project-level question that a skill marks "ask first" (company, PK type, VAT rounding, date era, ...), read `.agents/memory/DECISIONS.md` (project-memory); use a recorded answer and pass it in briefs; ask only for missing keys and record the answer.
-Before analyzing, run `git log --oneline -10`, `git status --short`, and `git diff`, and check `project-memory` for recorded conclusions. Reuse them and say so. Re-verify only if the code changed since or the user disputes it. Record milestones of multi-session tasks in `project-memory`.
+Before analyzing, run `git log --oneline -10`, `git status --short`, and `git diff`, and check `project-memory` for recorded conclusions. Reuse them and say so. Re-verify only if the code changed since or the user disputes it. Record milestones of multi-session tasks per step 7.
 
 ## Workflow
 1. Inspect project `AGENTS.md`/`CLAUDE.md`, code, and working-tree state, or delegate that inspection when it is token-heavy.
