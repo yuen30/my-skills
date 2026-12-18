@@ -24,7 +24,7 @@ Parked (set `disable: true` in opencode agent files, not used): Nine 📱 mobile
 - **Context budget**: `Read` ต้องมี offset/limit · `grep` > `cat` · pipe `| head -20` · อย่า re-read ไฟล์ใน context · `git status` ครั้งเดียว/task · batch edits
 - **Decisions**: Before asking the user a project-level question that a skill marks "ask first" (company, PK type, VAT rounding, date era, ...), read `.agents/memory/DECISIONS.md` (project-memory); use a recorded answer and pass it in briefs; ask only for missing keys and record the answer.
 - **Search first**: `codebase_peek` → `codebase_search` → อ่านเฉพาะจุด
-- **Session**: อ่าน `.agents/memory/MEMORY.md` + `DECISIONS.md` (project-memory) แล้วเปิดเฉพาะ progress file ที่เกี่ยว ไม่โหลด `archive.md` · เกิน ~50 tool calls → แนะนำ reset · หลัง push → reset session · **Write**: งานไม่เล็กเสร็จ → อัปเดต progress file + `MEMORY.md`; จบแล้ว → ย้ายไป `archive.md`
+- **Session**: อ่าน `.agents/memory/MEMORY.md` + `DECISIONS.md` (project-memory) แล้ว list `.agents/skills/` เปิดเฉพาะ project skill ที่ตรงงาน (ไม่มี SessionStart hook) และเปิดเฉพาะ progress file ที่เกี่ยว ไม่โหลด `archive.md` · เกิน ~50 tool calls → แนะนำ reset · หลัง push → reset session · **Write**: งานไม่เล็กเสร็จ → อัปเดต progress file + `MEMORY.md`; จบแล้ว → ย้ายไป `archive.md`; บทเรียนที่นำกลับมาใช้ได้ (gotcha, คำสั่งที่ต่างจากปกติ, ผู้ใช้แก้) → บันทึกทุกครั้ง ไม่ว่างานเล็กหรือใหญ่ ใน `.agents/skills/<topic>/SKILL.md` ที่ตรง
 - **New project**: survey → `.aiignore` + `.agents/memory/` (project-memory) + `AGENTS.md` → `/index`
 - **Missing skill**: `npx skills add <name>`
 

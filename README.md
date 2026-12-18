@@ -61,5 +61,5 @@ Tools and systems for managing this user's own Claude Code setup, agent configur
 | Skill | Description |
 |-------|-------------|
 | [my-agent](./my-agent/) | Backup and restore persona systems — Claude Code subagents, Codex CLI config, and opencode editor personas |
-| [project-memory](./project-memory/) | Per-project work progress — what is in flight and how far it has got |
+| [project-memory](./project-memory/) | Per-project work progress, DECISIONS answers, and reusable project skills (`<project>/.agents/skills/`) — what is in flight, what was decided, and lessons not to repeat |
 | [web-research](./web-research/) | Web research — pick bundled docs/Context7/WebSearch/browser/Exa, source priority, fetch budget, prompt-injection safety, sourced report |

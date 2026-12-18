@@ -40,7 +40,7 @@ One consolidated report:
 - Files changed.
 - Per-round results (review findings, test results).
 - Blockers and risks; `none` if none.
-- Before the report, for non-trivial work: update `.agents/memory/` per `project-memory` (progress file + `MEMORY.md`; when done, move the line to `archive.md`).
+- Before the report, for non-trivial work: update `.agents/memory/` per `project-memory` (progress file + `MEMORY.md`; when done, move the line to `archive.md`; new learnings from the `Learnings:` lines, if any, go to the matching project skill `.agents/skills/<topic>/SKILL.md`).
 
 ## Limits and escalation
 
